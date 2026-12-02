@@ -1,36 +1,5 @@
-/* ==========================================================================
-   Greenroots Collective — content data
-   Facts here come from the GRC Proposal & Dossier (Version 2.2) and the
-   team pages of that document. Prices and the replication model are the
-   working model stated in the dossier, not an offer.
-   ========================================================================== */
+// Content adapted from Greenroots Collective Proposal & Dossier v2.2.
 window.GRC = {
-  sections: [
-    ['#gap', 'The gap', 'Why the project exists'],
-    ['#origin', 'Origin', 'How one student started it'],
-    ['#build', 'The build', 'Plan, clear, build, plant'],
-    ['#garden', 'The garden', 'The finished space and its plan'],
-    ['#org', 'The team', 'Roles and structure'],
-    ['#join', 'Pathways', 'Four ways to take part'],
-    ['#club', 'The club', 'Weekly sessions'],
-    ['#systems', 'Systems', 'What keeps it running'],
-    ['#impact', 'Impact', 'Results so far'],
-    ['#next', 'What’s next', 'The replication plan'],
-    ['#gallery', 'Photo wall', 'In the garden'],
-    ['#library', 'Library', 'Documents and links'],
-    ['#cas', 'CAS', 'Learning outcomes']
-  ],
-
-  /* ---------- garden blueprint ---------- */
-  blueprint: {
-    center: ['Central bed', '4.4 m', 'About 60 cm wide and raised roughly 15 cm. It sits in the middle of the top half of the garden with its own drip line.'],
-    long:   ['Long bed', '11.4 m', 'The backbone of the garden: one long strip along the right wall, running from the entrance to the far end.'],
-    beds:   ['Small beds', '13 total', 'Smaller beds roughly 1.2 m long and 60 cm wide, aligned in rows so a whole class can work side by side.'],
-    compost:['Compost', '1 bin', 'Where garden waste turns into next season’s soil. Students add material after every session.'],
-    tables: ['Work tables', '2 tables', 'Where tools are laid out, seeds are counted and students sit to write, draw or reflect.'],
-    water:  ['Water point', 'Drip line', 'The water point feeds a drip line that runs along the beds, so watering takes minutes, not a lesson.']
-  },
-
   /* ---------- roles ---------- */
   roles: {
     dir:  ['Leadership', 'Executive Director', 'Founder. Sets the mission, designs the structure and approves every key decision.', ['Approves projects, partnerships and club operations', 'Writes the internal contracts and terms', 'Represents GRC to school leadership'], 'portrait'],
@@ -80,31 +49,9 @@ window.GRC = {
     ['04', 'Agreements', 'Team Member Agreements with an early-exit process, signed before anyone leads.', 'w3'],
     ['05', 'Recognition', 'Lanyards and certificates reward long-term commitment instead of one-off attendance.', 'w3'],
     ['06', 'The garden plan', 'Bed sizes, paths and the drip-line layout are documented and repeatable.', 'w2'],
-    ['07', 'Budget', 'Around €306 of materials for the first build, mostly soil, seeds and screws.', 'w2'],
+    ['07', 'Budget', 'The dossier lists an estimated €306.59 for the pilot, including soil, fasteners, seeds and stakes.', 'w2'],
     ['08', 'Hand-over', 'New leaders shadow for two weeks, so no single person is the system.', 'w2']
   ],
-
-  /* ---------- strategy ---------- */
-  strategy: {
-    SWOT: [
-      ['Strengths', ['Layered governance with clear roles', 'Strong system design: timetable, role descriptions, session flow', 'A clear brand filling a visible gap', 'Formal tools: sign-ups, records, communication', 'High potential to shape school culture']],
-      ['Weaknesses', ['Small core team carrying most of the work', 'Limited formal recognition for volunteers', 'Dependence on a few key people', 'Documentation takes time away from the garden']],
-      ['Opportunities', ['Globe Educate network for replication', 'School SDG policy support', 'Partner NGOs and local organisations', 'Other schools asking to copy the model']],
-      ['Threats', ['Volunteer fatigue in exam periods', 'Timetable pressure on sessions', 'Weather and seasonality', 'Scepticism from adults who see it as a hobby']]
-    ],
-    PEST: [
-      ['Political', ['School SDG policies back student green projects', 'Globe Educate network gives a path to expand', 'Teachers backed by detailed proposals']],
-      ['Economic', ['Low-cost build using recycled materials', 'Student volunteers, no paid labour', 'Local sponsorship potential for tools']],
-      ['Social', ['Growing student interest in climate action', 'Teachers want real examples for lessons', 'Parents value visible green space']],
-      ['Technological', ['Online sign-ups and attendance records', 'Digital branding, posters and this website', 'Photos and short video for evidence']]
-    ],
-    Risks: [
-      ['Leadership cover', ['Director delegates weekly sessions', 'Decisions shared across the team', 'New leaders shadow for two weeks']],
-      ['Operations continuity', ['Any trained member can cover a session', 'Timetable shows coverage gaps', 'Make-up sessions authorised']],
-      ['Volunteer depth', ['50+ tracked participants across ESO and Bachillerato', 'Losing one person never stops the club', 'Pipeline of new members each term']],
-      ['Reputation', ['Written standards for every session', 'Private reporting channel for concerns', 'Three-step process: warning, probation, removal']]
-    ]
-  },
 
   /* ---------- CAS ---------- */
   outcomes: [
@@ -114,22 +61,7 @@ window.GRC = {
     ['Show commitment to and perseverance in CAS experiences', 'The build ran across a full school year, through weather, exam periods and changing team members.'],
     ['Demonstrate the skills and recognise the benefits of working collaboratively', 'Thirteen beds, two teams and one club, all run by students who had to divide work, cover for each other and hand over roles.'],
     ['Engage with issues of global significance', 'SDG 13 Climate Action and SDG 4 Quality Education, worked on locally: green space, food growing and environmental education.'],
-    ['Recognise and consider the ethics of choices and actions', 'Every choice about materials, water, cost and who gets to use the garden is written down, debated and reviewed.']
+    ['Recognise and consider the ethics of choices and actions', 'The project reused pallets and planned paths so younger students could work safely. The dossier documents teacher supervision and why the paths keep foot traffic away from the beds.']
   ],
 
-  /* ---------- photo wall ---------- */
-  wall: [
-    ['planted', 'The garden in growth'],
-    ['tomatoes', 'Staked tomatoes'],
-    ['sowing', 'Small hands, small seeds'],
-    ['bench', 'Work tables at dusk'],
-    ['kids', 'Primary students'],
-    ['bedsready', 'Soil going in'],
-    ['marking', 'Marking out'],
-    ['circle', 'Circle time'],
-    ['recycle', 'Recycling drive'],
-    ['session', 'A session inside'],
-    ['emptybeds', 'Frames built'],
-    ['lesson', 'The Magic of Plants']
-  ]
 };
