@@ -48,7 +48,7 @@ window.GRC = {
     ['03', 'Session plans', 'Every session is written down before it happens, so any trained leader can run it.', 'w2'],
     ['04', 'Agreements', 'Team Member Agreements with an early-exit process, signed before anyone leads.', 'w3'],
     ['05', 'Recognition', 'Lanyards and certificates reward long-term commitment instead of one-off attendance.', 'w3'],
-    ['06', 'The garden plan', 'Bed sizes, paths and the drip-line layout are documented and repeatable.', 'w2'],
+    ['06', 'The garden plan', 'The working sketch records bed positions, paths, compost and work tables.', 'w2'],
     ['07', 'Budget', 'The dossier lists an estimated €306.59 for the pilot, including soil, fasteners, seeds and stakes.', 'w2'],
     ['08', 'Hand-over', 'New leaders shadow for two weeks, so no single person is the system.', 'w2']
   ],
