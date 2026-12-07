@@ -18,14 +18,10 @@ function linkDialog(dialog, opener) {
 }
 
 const menu = $('#menu');
-$$('a', menu).forEach((link, index) => {
-  const number = document.createElement('span');
-  number.className = 'nav-number';
-  number.setAttribute('aria-hidden', 'true');
-  number.textContent = String(index + 1).padStart(2, '0');
-  link.prepend(number);
-});
-linkDialog(menu, $('#menu-open'));
+const menuButton = $('#menu-open');
+linkDialog(menu, menuButton);
+menuButton.addEventListener('click', () => menuButton.setAttribute('aria-expanded', 'true'));
+menu.addEventListener('close', () => menuButton.setAttribute('aria-expanded', 'false'));
 $$('a', menu).forEach((link) => link.addEventListener('click', () => menu.close()));
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -40,12 +36,10 @@ const reveal = new IntersectionObserver((entries, observer) => {
 
 document.documentElement.classList.add('reveal-ready');
 $$('[data-reveal]').forEach((element) => reveal.observe(element));
-new IntersectionObserver((entries) => {
-  entries.forEach((entry) => entry.target.classList.toggle('visible', entry.isIntersecting));
-}, { threshold: .22 }).observe($('.opening-scene'));
-new IntersectionObserver(([entry]) => {
-  entry.target.classList.toggle('visible', entry.isIntersecting);
-}).observe($('#origin'));
+const leafSections = new IntersectionObserver((entries) => {
+  entries.forEach(({ target, isIntersecting }) => target.classList.toggle('leaf-visible', isIntersecting));
+});
+$$('.hero, .origin').forEach((section) => leafSections.observe(section));
 
 const hero = $('.hero');
 let depthFrame = 0;
@@ -59,18 +53,29 @@ window.addEventListener('scroll', () => {
 
 const primaryLinks = $$('.primary a');
 const primaryByChapter = {
-  gap: 0, origin: 0, build: 0, garden: 1, team: 1, pathways: 1, club: 1,
-  systems: 1, impact: 1, cas: 2
+  gap: 'gap', origin: 'gap', build: 'build', garden: 'garden',
+  team: 'club', pathways: 'club', club: 'club', systems: 'club',
+  impact: 'cas', cas: 'cas', gallery: 'gallery'
 };
-const chapterObserver = new IntersectionObserver((entries) => {
-  const active = entries.find((entry) => entry.isIntersecting);
-  if (!active) return;
-  primaryLinks.forEach((link, index) => {
-    if (index === primaryByChapter[active.target.id]) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  });
-}, { rootMargin: '-28% 0px -65% 0px' });
-$$('main > section').forEach((section) => chapterObserver.observe(section));
+const chapters = $$('main > section');
+const masthead = $('.masthead');
+let chapterObserver;
+function trackActiveChapter() {
+  chapterObserver?.disconnect();
+  const marker = Math.round(masthead.getBoundingClientRect().height + 18);
+  chapterObserver = new IntersectionObserver((entries) => {
+    const active = entries.find((entry) => entry.isIntersecting);
+    if (!active) return;
+    const href = '#' + primaryByChapter[active.target.id];
+    primaryLinks.forEach((link) => {
+      if (link.hash === href) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }, { rootMargin: `-${marker}px 0px -${Math.max(0, innerHeight - marker - 2)}px 0px` });
+  chapters.forEach((section) => chapterObserver.observe(section));
+}
+trackActiveChapter();
+window.addEventListener('resize', trackActiveChapter);
 
 const gardenFeatures = {
   central: ['Central bed', 'The long bed near the top centre of the working sketch.'],
@@ -112,15 +117,20 @@ function showStage(index) {
   selectButton(stageButtons, stageButtons[index]);
   $('#stage-title').textContent = stageNames[index];
   $('#stage-caption').textContent = stageCaptions[index];
-  $('.sheet').dataset.stage = index;
 }
 showStage(0);
 stageButtons.forEach((button, index) => button.addEventListener('click', () => showStage(index)));
 const stageObserver = new IntersectionObserver((entries) => {
   const current = entries.find((entry) => entry.isIntersecting);
-  if (current && !matchMedia('(max-width: 700px)').matches) showStage(Number(current.target.dataset.stage));
+  const focused = document.activeElement;
+  if (!current || !matchMedia('(min-width: 1000px) and (min-height: 775px)').matches) return;
+  if (stageButtons.includes(focused)) {
+    const bounds = focused.getBoundingClientRect();
+    if (bounds.top >= 0 && bounds.bottom <= innerHeight) return;
+  }
+  showStage(Number(current.target.dataset.stage));
 }, { rootMargin: '-26% 0px -54% 0px' });
-$$('[data-stage]').forEach((stage) => stageObserver.observe(stage));
+$$('.build-steps [data-stage]').forEach((stage) => stageObserver.observe(stage));
 
 const slider = $('#compare');
 const renderComparison = () => $('#compare-view').style.setProperty('--split', slider.value + '%');
@@ -314,7 +324,10 @@ const musicStatus = $('#music-status');
 
 function syncMusicButton() {
   musicButton.setAttribute('aria-pressed', String(!soundtrack.paused));
-  $('#mtxt').textContent = soundtrack.paused ? 'Play music' : 'Pause music';
+  const label = soundtrack.paused ? 'Play music' : 'Pause music';
+  $('#mtxt').textContent = label;
+  musicButton.setAttribute('aria-label', label);
+  musicButton.title = label;
 }
 
 soundtrack.addEventListener('play', syncMusicButton);

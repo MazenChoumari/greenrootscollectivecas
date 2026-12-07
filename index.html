@@ -14,36 +14,90 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
-  <a class="brand" href="#home"><img src="images/editorial/tree-450.webp" srcset="images/editorial/tree-450.webp 450w" sizes="(max-width: 700px) 100vw, 65vw" width="450" height="289" alt="" decoding="async" loading="lazy" ><span>Greenroots Collective <small>Planting seeds, growing change</small></span></a>
-  <nav class="primary" aria-label="Main navigation"><a href="#gap">Story</a><a href="#garden">Garden &amp; Club</a><a href="#cas">CAS Evidence</a></nav>
-  <div class="actions"><button id="music" type="button" aria-pressed="false"><span aria-hidden="true">♫</span> <span id="mtxt">Play music</span></button><a class="button join-header" href="#contact">Get involved</a><button type="button" id="menu-open" aria-haspopup="dialog"><span>Menu</span><i class="menu-icon" aria-hidden="true"></i></button></div>
+  <div class="wrap masthead-inner">
+    <a class="brand" href="#home">
+      <img src="images/editorial/tree-450.webp" width="450" height="289" alt="">
+      <span>Greenroots Collective <small>Planting seeds, growing change</small></span>
+    </a>
+    <a class="button join-header" href="#contact">Visit &amp; join <span aria-hidden="true">↗</span></a>
+    <nav class="primary" aria-label="Main navigation">
+      <a href="#gap">Our story</a><a href="#build">The build</a><a href="#garden">Garden</a>
+      <a href="#club">The club</a><a href="#cas">CAS</a><a href="#gallery">Photos</a>
+    </nav>
+    <div class="actions">
+      <button id="music" type="button" aria-pressed="false" aria-label="Play music" title="Play music"><span class="action-icon" aria-hidden="true">♫</span><span id="mtxt">Play music</span></button>
+      <button type="button" id="menu-open" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false"><i class="menu-icon" aria-hidden="true"></i><span>Menu</span></button>
+    </div>
+  </div>
 </header>
 <dialog id="menu" aria-labelledby="menu-title">
-  <div class="dialog-top"><h2 id="menu-title">Explore Greenroots</h2><form method="dialog"><button aria-label="Close menu">×</button></form></div>
-  <p class="menu-note">Follow the story from the first proposal to the next growing season.</p><nav class="index" aria-label="All chapters">
-  <a href="#home">Home</a><a href="#gap">The Gap</a><a href="#origin">Founding Log</a><a href="#build">Build Log</a><a href="#garden">The Finished Garden</a><a href="#team">Team</a><a href="#pathways">Pathways</a><a href="#club">The Club</a><a href="#systems">Systems</a><a href="#impact">Impact</a><a href="#cas">CAS Evidence</a><a href="#next">What’s Next</a><a href="#gallery">Photo Wall</a><a href="#library">Library</a><a href="#contact">Visit &amp; Join</a>
+  <div class="dialog-top">
+    <div><h2 id="menu-title">Site map</h2><p class="fine">Greenroots Collective</p></div>
+    <form method="dialog"><button aria-label="Close menu">×</button></form>
+  </div>
+  <nav class="index" aria-label="All chapters">
+<div class="menu-group"><p class="eyebrow">The project</p>
+      <a href="#home"><span class="nav-number" aria-hidden="true">01</span><span><strong>Home</strong><small>The Greenroots showcase</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
+      <a href="#gap"><span class="nav-number" aria-hidden="true">02</span><span><strong>The Gap</strong><small>The plot before the build</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
+      <a href="#origin"><span class="nav-number" aria-hidden="true">03</span><span><strong>Founding Log</strong><small>How the idea took root</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
+      <a href="#build"><span class="nav-number" aria-hidden="true">04</span><span><strong>Build Log</strong><small>Plans, materials and construction</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
+      <a href="#garden"><span class="nav-number" aria-hidden="true">05</span><span><strong>The Finished Garden</strong><small>Compare the site and explore the plan</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
+    </div>
+<div class="menu-group"><p class="eyebrow">The people</p>
+      <a href="#team"><span class="nav-number" aria-hidden="true">06</span><span><strong>Team</strong><small>Who does what</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
+      <a href="#pathways"><span class="nav-number" aria-hidden="true">07</span><span><strong>Pathways</strong><small>Find your place in the project</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
+      <a href="#club"><span class="nav-number" aria-hidden="true">08</span><span><strong>The Club</strong><small>A session, step by step</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
+      <a href="#systems"><span class="nav-number" aria-hidden="true">09</span><span><strong>Systems</strong><small>How the work gets handed over</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
+    </div>
+<div class="menu-group"><p class="eyebrow">Evidence & resources</p>
+      <a href="#impact"><span class="nav-number" aria-hidden="true">10</span><span><strong>Impact</strong><small>Results from the pilot garden</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
+      <a href="#cas"><span class="nav-number" aria-hidden="true">11</span><span><strong>CAS Evidence</strong><small>Creativity, activity and service</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
+      <a href="#next"><span class="nav-number" aria-hidden="true">12</span><span><strong>What’s Next</strong><small>The proposal for a second school</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
+      <a href="#gallery"><span class="nav-number" aria-hidden="true">13</span><span><strong>Photo Wall</strong><small>A closer look at the garden</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
+      <a href="#library"><span class="nav-number" aria-hidden="true">14</span><span><strong>Library</strong><small>Plans, proposals and field notes</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
+      <a href="#contact"><span class="nav-number" aria-hidden="true">15</span><span><strong>Visit &amp; Join</strong><small>Come to the garden or get involved</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
+    </div>
   </nav>
+  <div class="drawer-footer"><a class="button" href="#contact">Visit &amp; join <span aria-hidden="true">↗</span></a><a href="mailto:greenrootscollectiveorg@gmail.com">Email Greenroots</a></div>
 </dialog>
 <main id="main">
 <section class="hero" id="home" aria-labelledby="hero-title">
+  <figure class="hero-photo"><img src="images/editorial/cover-1280.webp" srcset="images/editorial/cover-480.webp 480w, images/editorial/cover-960.webp 960w, images/editorial/cover-1280.webp 1280w" sizes="(max-width: 700px) 100vw, 65vw" width="1280" height="960" alt="Raised beds and a path leading toward the school building" decoding="async" fetchpriority="high" ></figure>
   <div class="hero-foliage" aria-hidden="true"><img src="images/editorial/canopy-450.webp" srcset="images/editorial/canopy-450.webp 450w" sizes="(max-width: 700px) 100vw, 65vw" width="450" height="600" alt="" decoding="async" loading="lazy" ></div>
+  <div class="leaf-layer" aria-hidden="true"><span class="falling-leaf"></span></div>
   <div class="wrap hero-grid">
-    <div class="hero-copy"><p class="eyebrow">Agora Madrid International School · CAS Showcase</p><h1 id="hero-title">Greenroots<span>Collective</span></h1><p class="hero-line">A living classroom.</p><p class="hero-intro">We took a forgotten patch of school ground and grew something we could hand on.</p><a class="button" href="#gap">Explore our story <span aria-hidden="true">↘</span></a></div>
-    <figure class="hero-photo"><img src="images/editorial/cover-1280.webp" srcset="images/editorial/cover-480.webp 480w, images/editorial/cover-960.webp 960w, images/editorial/cover-1280.webp 1280w" sizes="(max-width: 700px) 100vw, 65vw" width="1280" height="960" alt="Raised beds and a path leading toward the school building" decoding="async" fetchpriority="high" ><figcaption>Agora Madrid · The garden today</figcaption></figure>
+    <div class="hero-copy">
+      <p class="eyebrow">Agora Madrid International School · CAS Showcase</p>
+      <h1 id="hero-title">Greenroots<span>Collective</span></h1>
+      <p class="hero-line">A garden built by students.</p>
+      <p class="hero-intro">We turned an unused patch of school ground into a garden that younger students learn in every week.</p>
+      <div class="hero-actions"><a class="button" href="#gap">Read the story <span aria-hidden="true">↓</span></a><a class="button secondary" href="#garden">See the garden <span aria-hidden="true">↗</span></a></div>
+    </div>
   </div>
-
-</section><aside class="opening-scene" aria-label="The story begins with a bare plot">
-<div class="wrap opening-grid"><div class="seed-stage" aria-hidden="true"><div class="seed-soil"></div><div class="seedling"><i></i><i></i><i></i></div></div>
-<div class="opening-copy" data-reveal><p class="eyebrow">From the ground up</p><p class="opening-line">Every garden begins <em>with a bare patch.</em></p><a href="#gap">See where we started <span aria-hidden="true">↓</span></a></div>
-</div></aside>
-<section id="gap" class="chapter gap" aria-labelledby="gap-title"><div class="wrap"><header class="chapter-head" data-reveal><p class="eyebrow">The Gap</p><h2 id="gap-title">An overlooked corner. <em>A place to begin.</em></h2><p class="chapter-intro">The space was already there. Students needed a way to make it theirs.</p></header>
-<div class="gap-grid" data-reveal>
-  <div class="gap-photos"><figure class="field-print"><img src="images/editorial/untouched-1000.webp" srcset="images/editorial/untouched-480.webp 480w, images/editorial/untouched-1000.webp 960w" sizes="(max-width: 700px) 100vw, 65vw" width="960" height="1280" alt="Uncultivated school plot bordered by trees and hedges" decoding="async" loading="lazy" ><figcaption>The plot before work began</figcaption></figure><figure class="inset-print"><img src="images/editorial/corner-1000.webp" srcset="images/editorial/corner-480.webp 480w, images/editorial/corner-1000.webp 720w" sizes="(max-width: 700px) 100vw, 65vw" width="720" height="900" alt="Unused ground beside the school building" decoding="async" loading="lazy" ><figcaption>At the edge of campus</figcaption></figure></div>
-  <div class="ruled"><article><h3>The space</h3><p>Uneven soil, weeds and rubbish occupied a corner of campus with no role in school life.</p></article><article><h3>The opportunity</h3><p>A garden could give students a real place to practice sustainability and care for it week after week.</p></article><article><h3>The decision</h3><p>Build the physical space, start a club for younger students, and document the work so future student leaders can carry it on.</p></article></div>
-</div></div></section>
+</section>
+<section id="gap" class="chapter gap" aria-labelledby="gap-title">
+  <div class="wrap gap-grid">
+    <figure class="gap-feature"><img src="images/editorial/untouched-1000.webp" srcset="images/editorial/untouched-480.webp 480w, images/editorial/untouched-1000.webp 960w" sizes="(max-width: 700px) 100vw, 65vw" width="960" height="1280" alt="Uncultivated school plot bordered by trees and hedges" decoding="async" loading="lazy" ><figcaption>The plot before work began</figcaption></figure>
+    <div class="gap-story">
+      <header class="gap-head">
+        <p class="eyebrow">The Gap</p>
+        <h2 id="gap-title">Before the garden.</h2>
+      </header>
+      <p class="gap-lead">Uneven soil, weeds and rubbish occupied a corner of campus. It could become a place for students to learn outdoors and look after together.</p>
+      <div class="gap-end">
+        <figure class="gap-detail"><img src="images/editorial/corner-1000.webp" srcset="images/editorial/corner-480.webp 480w, images/editorial/corner-1000.webp 720w" sizes="(max-width: 700px) 100vw, 65vw" width="720" height="900" alt="Unused ground beside the school building" decoding="async" loading="lazy" ><figcaption>At the edge of campus</figcaption></figure>
+        <div>
+          <h3>The decision</h3>
+          <p>Build a garden, start a club for younger students, and write down what worked so the next team could carry it on.</p>
+          <a class="chapter-link" href="#origin">How it became a project <span aria-hidden="true">↘</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 <section id="origin" class="chapter origin" aria-labelledby="origin-title"><div class="wrap"><header class="chapter-head" data-reveal><p class="eyebrow">Founding Log</p><h2 id="origin-title">An idea with <em>roots.</em></h2><p class="chapter-intro">A proposal gave people something concrete to say yes to.</p></header>
-<span class="drifting-leaf" aria-hidden="true"></span>
-<div class="split" data-reveal><div class="origin-manifesto"><p class="eyebrow">October 2024</p><p>One idea. <em>A team built around it.</em></p><span>From the first proposal to the first club session</span></div>
+<div class="leaf-layer" aria-hidden="true"><span class="falling-leaf"></span></div>
+<div class="origin-log">
 <ol class="timeline"><li><h3>October 2024 · The idea</h3><p>Mazen Choumari started Greenroots to make sustainability something students could practice at school.</p></li><li><h3>Make the case</h3><p>The plan took shape through proposals, site mapping and meetings with teachers and school leadership.</p></li><li><h3>Make the space</h3><p>Students cleared and levelled the ground and turned salvaged pallets into raised beds and work areas.</p></li><li><h3>Make it last</h3><p>Weekly club sessions, student roles and written handovers gave the garden a life beyond construction.</p></li></ol></div></div></section>
 <section id="build" class="chapter build" aria-labelledby="build-title"><div class="wrap"><header class="chapter-head" data-reveal><p class="eyebrow">Build Log</p><h2 id="build-title">From cleared ground <em>to thirteen beds.</em></h2><p class="chapter-intro">Four steps and one original notebook plan. Follow the build at your own pace.</p></header>
 <div class="build-layout">
@@ -104,13 +158,22 @@
 </main>
 <audio id="soundtrack" loop preload="none"></audio>
 <p id="music-status" role="status" hidden></p>
-<footer class="site-footer"><div class="wrap">
-<div class="footer-grid"><div><a class="brand" href="#home"><span>Greenroots Collective</span></a><p>Planting seeds, growing change.</p></div>
-<nav aria-label="Project links"><h2>Explore</h2><a href="#gap">The story</a><a href="#garden">The garden</a><a href="#club">The club</a></nav>
-<nav aria-label="Evidence and resources"><h2>Read</h2><a href="#cas">CAS evidence</a><a href="#gallery">Photo wall</a><a href="#library">Library</a></nav>
-<div><h2>Get involved</h2><a href="#contact">Visit &amp; join</a><a href="mailto:greenrootscollectiveorg@gmail.com">Email Greenroots</a></div></div>
-<div class="footer-base"><span>Greenroots Collective · Agora Madrid</span><a href="#home">Back to top ↑</a></div>
-</div></footer>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-identity">
+        <a class="brand" href="#home"><img src="images/editorial/tree-450.webp" width="450" height="289" alt="" loading="lazy"><span>Greenroots Collective <small>Planting seeds, growing change</small></span></a>
+        <p>A student-built garden and weekly club at Agora Madrid International School.</p>
+        <a class="footer-contact" href="mailto:greenrootscollectiveorg@gmail.com">Email Greenroots <span aria-hidden="true">↗</span></a>
+      </div>
+      <nav aria-label="Project links"><h2>Explore</h2><a href="#gap">Our story</a><a href="#build">Build log</a><a href="#garden">The garden</a><a href="#team">The team</a><a href="#club">The club</a></nav>
+      <nav aria-label="Evidence and resources"><h2>Evidence</h2><a href="#impact">Impact</a><a href="#cas">CAS evidence</a><a href="#gallery">Photo wall</a><a href="#library">Library</a></nav>
+      <nav aria-label="Participation links"><h2>Take part</h2><a href="#contact">Visit the garden</a><a href="#pathways">Find your role</a><a href="#next">Partner schools</a></nav>
+    </div>
+    <div class="footer-base"><span>Greenroots Collective · Agora Madrid</span><a href="#home">Back to top ↑</a></div>
+  </div>
+  <div class="footer-wordmark" aria-hidden="true"><span>GREENROOTS</span><span>COLLECTIVE</span></div>
+</footer>
 <dialog id="lightbox" aria-label="Garden photo"><div class="dialog-top"><p id="lightbox-caption"></p><form method="dialog"><button aria-label="Close photo">×</button></form></div><img id="lightbox-image" alt=""><div class="lightbox-controls"><button type="button" data-photo="-1">← Previous</button><button type="button" data-photo="1">Next →</button></div></dialog>
 </body>
 </html>
