@@ -487,7 +487,7 @@ main>#contact{background:linear-gradient(160deg,#eccf8e 0%,#e2bd72 100%);color:#
 .crew .chapter-head h2,.crew .chapter-head .chapter-intro{color:var(--cream)}
 .crew .chapter-head h2 em{color:var(--gold)}
 .crew .chapter-head .eyebrow{color:var(--gold)}
-.x-crew-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 50% at 50% 38%,rgba(234,203,138,.2),transparent 70%),radial-gradient(40% 40% at 10% 90%,rgba(111,166,83,.18),transparent 70%)}
+.x-crew-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 50% at 50% 38%,rgba(150,215,120,.16),transparent 70%),radial-gradient(40% 40% at 10% 90%,rgba(111,166,83,.18),transparent 70%)}
 .crew .wrap{position:relative}
 .x-crew{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(.7rem,1.6vw,1.4rem);margin-top:clamp(1.5rem,3vw,2.5rem)}
 .x-crew-card{position:relative;margin:0;aspect-ratio:3/4.4;overflow:hidden;border-radius:6px;background:#0a2410;box-shadow:0 30px 50px -28px rgba(0,0,0,.8);transition:transform .6s var(--ease-out),box-shadow .6s}
@@ -568,10 +568,10 @@ main>#crew{padding-block:clamp(4.5rem,9vw,7rem)}
 main>#crew{background:
  linear-gradient(112deg,rgba(255,255,255,0) 26%,rgba(220,245,195,.13) 40%,rgba(255,255,255,.03) 50%,rgba(255,255,255,0) 64%),
  radial-gradient(60% 55% at 88% 0%,rgba(130,200,105,.34),transparent 70%),
- radial-gradient(45% 50% at 0% 100%,rgba(234,203,138,.14),transparent 70%),
+ radial-gradient(45% 50% at 0% 100%,rgba(90,170,95,.22),transparent 70%),
  linear-gradient(135deg,#0b2a11 0%,#1b5826 40%,#0f3b19 66%,#09240f 100%)}
 .site-footer{background:
  linear-gradient(112deg,rgba(255,255,255,0) 24%,rgba(220,245,195,.12) 38%,rgba(255,255,255,.03) 48%,rgba(255,255,255,0) 62%),
  radial-gradient(55% 60% at 92% 0%,rgba(130,200,105,.30),transparent 70%),
- radial-gradient(45% 50% at 0% 100%,rgba(234,203,138,.12),transparent 70%),
+ radial-gradient(45% 50% at 0% 100%,rgba(90,170,95,.2),transparent 70%),
  linear-gradient(150deg,#0b2a11 0%,#195224 42%,#0c3016 70%,#071c0b 100%)}
