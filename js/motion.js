@@ -69,7 +69,7 @@
   /* ---- staggered groups ---- */
   const groups = [
     ['.next .timeline', 'li'], ['.x-mosaic', 'figure'], ['.x-learn-grid', 'article'], ['.x-sdg-grid', 'article'],
-    ['.x-sys-list', 'li'], ['.x-lib-grid', '.doc'], ['.x-handbooks ul', 'li'], ['.x-posters', 'figure'], ['.x-cas3', 'a'],
+    ['.x-sys-list', 'li'], ['.x-lib-grid', '.doc'], ['.x-handbooks ul', 'li'], ['.x-posters', 'figure'], ['.x-crew', '.x-crew-card'], ['.x-cas3', 'a'],
     ['.metrics', 'article'], ['.contact-actions', 'a'], ['.stage-photos', 'figure'], ['.x-foot-top', ':scope > *']
   ];
   const containers = [];

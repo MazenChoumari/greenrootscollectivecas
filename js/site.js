@@ -210,7 +210,7 @@ musicButton.addEventListener('click', async () => {
   }
 });
 // Playlist: the original track first, then 2, 3 and 4 in order, then round again from the start.
-const playlist = ['audio/soundtrack.mp3', 'audio/soundtrack-2.mp3', 'audio/soundtrack-3.mp3', 'audio/soundtrack-4.mp3'];
+const playlist = ['audio/soundtrack.mp3', 'audio/soundtrack-2.mp3', 'audio/soundtrack-3.mp3', 'audio/soundtrack-4.mp3', 'audio/soundtrack-5.mp3'];
 let trackIndex = 0;
 soundtrack.addEventListener('ended', () => {
   trackIndex = (trackIndex + 1) % playlist.length;

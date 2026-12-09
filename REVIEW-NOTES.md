@@ -32,3 +32,12 @@ Open items for Mazen to confirm before launch. Public pages avoid "to be confirm
 - Dossier has no dimensions for compost/tables, so only central bed, long beds and small beds carry measurements.
 - Open: budget figure (€306.59) and unresolved dates still need confirming; not shown as final.
 - Music: soundtrack.mp3 → -2 → -3 → -4 → loop (about 24 MB total); plays only on press.
+
+## Round 4
+- Home now has "The Crew" section (six labelled members, faces shown) plus the Participants page.
+- Gap reel now has 10 "before" photos; Photo Wall rows gained 8 more garden photos (all people-free).
+- Primary-class photo re-blurred face by face (previously one large blob). New photo of Mazen with the circle of children: children and adults blurred, Mazen unblurred (approved).
+- Admin-team roles without a real photo now use garden photos; only Mazen and Amgad carry portraits.
+- Footer: "In loving memory – Mazen Choumari, founder of the initiative", a quote from the dossier and "© Greenroots Collective · Mazen Choumari · 2024–2026". Please confirm the wording is what is wanted.
+- Playlist: soundtrack → -2 → -3 → -4 (replaced with the new file) → -5 → loop.
+- Light American-style voice added (Howdy / fellas / partners) in crew, contact and footer.

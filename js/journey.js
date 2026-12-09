@@ -11,7 +11,7 @@
     const eyebrow = $('.chapter-head .eyebrow', section);
     if (!eyebrow || $('.chapter-count', eyebrow)) return;
     const n = String(i + 2).padStart(2, '0');
-    eyebrow.insertAdjacentHTML('afterbegin', `<span class="chapter-count" aria-hidden="true">${n} / 15</span>`);
+    eyebrow.insertAdjacentHTML('afterbegin', `<span class="chapter-count" aria-hidden="true">${n} / ${chapters.length + 1}</span>`);
   });
 
   // Act cards: the story in five parts
