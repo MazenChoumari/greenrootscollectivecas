@@ -53,3 +53,9 @@ Open items for Mazen to confirm before launch. Public pages avoid "to be confirm
 - Crew back to one row (Mazen third, larger); Library uses brand greens and cream only (no gold or orange).
 - Lanyards: no stars, short names on one line, "Greenroots" with a lowercase r.
 - Posters rebuilt as a matching pair (A4 each): "What is CAS?" and "A garden that grew into a collective". Solid brand green, full logo strip, only Mazen's photo, no laptop. The QR points to bit.ly/greenrootscollective-amis; scan it before printing.
+
+## Round 7 — CAS fair posters rebuilt from scratch
+- Two A4 posters redesigned in a premium forest-green and gold style (double gold frame, Cinzel caps, Cormorant italics, seal, framed photo cards, diagonal divider), no pink and no leaf decoration.
+- Poster 1 is the showcase ("Greenroots Collective", 13 raised beds, photo strip, short "What is CAS?"). Poster 2 explains CAS in full, with the learning outcomes, project numbers and how it works.
+- Both carry a QR code and the link bit.ly/greenrootscollective-amiscas. Scan the QR on a phone before printing.
+- Mazen appears only in the signature block (Executive Director). No children's faces are used.
