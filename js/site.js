@@ -42,13 +42,19 @@ const leafSections = new IntersectionObserver((entries) => {
 $$('.hero, .origin').forEach((section) => leafSections.observe(section));
 
 const hero = $('.hero');
-let depthFrame = 0;
+const masthead = $('.masthead');
+let scrollFrame = 0;
+function updateScrollEffects() {
+  const offset = window.scrollY;
+  masthead.classList.toggle('scrolled', offset > 24);
+  if (!reducedMotion.matches && offset <= hero.offsetHeight) {
+    hero.style.setProperty('--depth', Math.min(42, offset * .13) + 'px');
+  }
+  scrollFrame = 0;
+}
+updateScrollEffects();
 window.addEventListener('scroll', () => {
-  if (depthFrame || reducedMotion.matches || scrollY > hero.offsetHeight) return;
-  depthFrame = requestAnimationFrame(() => {
-    hero.style.setProperty('--depth', Math.min(42, scrollY * .13) + 'px');
-    depthFrame = 0;
-  });
+  if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScrollEffects);
 }, { passive: true });
 
 const primaryLinks = $$('.primary a');
@@ -58,7 +64,6 @@ const primaryByChapter = {
   impact: 'cas', cas: 'cas', gallery: 'gallery'
 };
 const chapters = $$('main > section');
-const masthead = $('.masthead');
 let chapterObserver;
 function trackActiveChapter() {
   chapterObserver?.disconnect();
@@ -84,22 +89,35 @@ const gardenFeatures = {
   compost: ['Compost', 'The compost bin sits at the upper left in the notebook plan.'],
   tables: ['Work tables', 'Two work tables sit below the compost area in the sketch.']
 };
+const featureKeys = Object.keys(gardenFeatures);
 
 function gardenPlan() {
-  const shape = (key, x, y, width, height) =>
-    '<rect class="plan-bed" x="' + x + '" y="' + y + '" width="' + width + '" height="' +
-    height + '" role="button" tabindex="0" aria-pressed="false" data-key="' +
-    key + '" aria-label="' + gardenFeatures[key][0] + '"/>';
+  const rect = (x, y, width, height) =>
+    `<rect class="plan-bed" x="${x}" y="${y}" width="${width}" height="${height}" rx="2"/>`;
+  const feature = (key, x, y, shapes) => `
+    <g class="plan-feature" data-key="${key}">
+      ${shapes}
+      <circle class="plan-pin" cx="${x}" cy="${y}" r="8"/>
+      <text class="plan-pin-number" x="${x}" y="${y}" dy=".35em" text-anchor="middle">${featureKeys.indexOf(key) + 1}</text>
+    </g>`;
   const smallBeds = Array.from({ length: 10 }, (_, i) =>
-    shape('small', 34 + (i % 2) * 44, 153 + Math.floor(i / 2) * 34, 41, 22)
+    rect(60 + (i % 2) * 43, 155 + Math.floor(i / 2) * 31, 38, 21)
   ).join('');
-  return '<svg viewBox="0 0 220 335" role="group" aria-label="Garden layout traced from the working sketch">' +
-    '<path class="plan-boundary" d="M139 307H17V16H202V307H164"/>' +
-    shape('compost', 34, 28, 23, 28) +
-    shape('tables', 34, 65, 23, 23) + shape('tables', 34, 90, 23, 23) +
-    shape('central', 105, 26, 22, 105) +
-    shape('side', 171, 33, 22, 263) + smallBeds +
-    '<text x="151" y="327" text-anchor="middle" fill="currentColor" font-size="10">Entrance</text></svg>';
+  return `<svg viewBox="0 0 270 348" role="img" aria-label="Working garden plan, approximately six metres wide and twelve metres long. Use the numbered legend to explore the features.">
+    <g class="plan-dimensions" fill="none">
+      <path d="M47 24V14M47 19H232M232 24V14M240 36H250M245 36V310M240 310H250"/>
+    </g>
+    <text class="plan-label" x="139" y="12" text-anchor="middle">≈ 6 m</text>
+    <text class="plan-label" x="258" y="173" text-anchor="middle" transform="rotate(90 258 173)">≈ 12 m</text>
+    <path class="plan-boundary" d="M178 309H47V36H232V309H201"/>
+    ${feature('compost', 71, 61, rect(59, 48, 24, 27))}
+    ${feature('tables', 72, 99, rect(59, 83, 24, 22) + rect(59, 109, 24, 22))}
+    ${feature('central', 141, 98, rect(130, 48, 22, 100))}
+    ${feature('side', 210, 170, rect(199, 48, 22, 247))}
+    ${feature('small', 100, 235, smallBeds)}
+    <path class="plan-dimensions" d="M189 324V310m-4 4 4-4 4 4" fill="none"/>
+    <text class="plan-label" x="189" y="338" text-anchor="middle">Entrance</text>
+  </svg>`;
 }
 
 const stageNames = ['Plan the plot', 'Clear the ground', 'Assemble the beds', 'Ready to plant'];
@@ -141,25 +159,19 @@ $$('[data-compare]').forEach((button) => button.addEventListener('click', () => 
 }));
 
 $('#garden-diagram').innerHTML = gardenPlan();
-$('#hotspots').innerHTML = Object.entries(gardenFeatures).map(([key, [title]]) =>
-  '<button type="button" data-key="' + key + '">' + title + '</button>'
+$('#hotspots').innerHTML = featureKeys.map((key, index) =>
+  `<button type="button" data-key="${key}" aria-controls="hotspot-info"><span aria-hidden="true">${index + 1}</span>${gardenFeatures[key][0]}</button>`
 ).join('');
-const hotspots = $$('#garden-diagram [data-key], #hotspots [data-key]');
+const featureButtons = $$('#hotspots button');
+const planFeatures = $$('#garden-diagram .plan-feature');
 function showFeature(key) {
   const [title, description] = gardenFeatures[key];
-  hotspots.forEach((hotspot) => hotspot.setAttribute('aria-pressed', String(hotspot.dataset.key === key)));
-  $('#hotspot-info').innerHTML = '<h3>' + title + '</h3><p>' + description + '</p>';
+  selectButton(featureButtons, featureButtons[featureKeys.indexOf(key)]);
+  planFeatures.forEach((feature) => feature.classList.toggle('selected', feature.dataset.key === key));
+  $('#hotspot-info').innerHTML = '<h4>' + title + '</h4><p>' + description + '</p>';
 }
-hotspots.forEach((hotspot) => {
-  hotspot.addEventListener('click', () => showFeature(hotspot.dataset.key));
-  if (hotspot instanceof SVGElement) {
-    hotspot.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        showFeature(hotspot.dataset.key);
-      }
-    });
-  }
+[...featureButtons, ...planFeatures].forEach((feature) => {
+  feature.addEventListener('click', () => showFeature(feature.dataset.key));
 });
 showFeature('central');
 
@@ -254,8 +266,7 @@ sessionButtons.forEach((button) => button.addEventListener('click', () => showSe
 showSession(sessionButtons[0]);
 
 $('#systems-list').innerHTML = data.systems.map(([number, title, description]) =>
-  '<article class="archive-card"><span aria-hidden="true">' + number +
-  '</span><h3>' + title + '</h3><p>' + description + '</p></article>'
+  `<div class="archive-entry"><dt><span aria-hidden="true">${number}</span>${title}</dt><dd>${description}</dd></div>`
 ).join('');
 const outcomeEvidence = [
   ['origin', 'Founding Log · starting the project and sharing the work'],
