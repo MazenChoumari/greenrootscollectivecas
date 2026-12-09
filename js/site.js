@@ -120,35 +120,17 @@ function gardenPlan() {
   </svg>`;
 }
 
-const stageNames = ['Plan the plot', 'Clear the ground', 'Assemble the beds', 'Ready to plant'];
-const stageCaptions = [
-  'Establish the footprint and entrances.',
-  'Mark walkways so groups can move around the beds.',
-  'Set the timber frames, compost area and work tables in place.',
-  'Fill the beds with soil and prepare them for the first planting.'
-];
-const stageButtons = $$('.stage');
-let currentStage = -1;
+const stageButtons = $$('.build-index .stage');
+const stagePanels = $$('.build-stage');
 function showStage(index) {
-  if (index === currentStage) return;
-  currentStage = index;
   selectButton(stageButtons, stageButtons[index]);
-  $('#stage-title').textContent = stageNames[index];
-  $('#stage-caption').textContent = stageCaptions[index];
+  stagePanels.forEach((stage, stageIndex) => {
+    stage.hidden = stageIndex !== index;
+  });
 }
 showStage(0);
+$('.build-index').hidden = false;
 stageButtons.forEach((button, index) => button.addEventListener('click', () => showStage(index)));
-const stageObserver = new IntersectionObserver((entries) => {
-  const current = entries.find((entry) => entry.isIntersecting);
-  const focused = document.activeElement;
-  if (!current || !matchMedia('(min-width: 1000px) and (min-height: 775px)').matches) return;
-  if (stageButtons.includes(focused)) {
-    const bounds = focused.getBoundingClientRect();
-    if (bounds.top >= 0 && bounds.bottom <= innerHeight) return;
-  }
-  showStage(Number(current.target.dataset.stage));
-}, { rootMargin: '-26% 0px -54% 0px' });
-$$('.build-steps [data-stage]').forEach((stage) => stageObserver.observe(stage));
 
 const slider = $('#compare');
 const renderComparison = () => $('#compare-view').style.setProperty('--split', slider.value + '%');
@@ -201,10 +183,6 @@ function showRole(button) {
 roleButtons.forEach((button) => button.addEventListener('click', () => showRole(button)));
 showRole(roleButtons[0]);
 
-function disclosure(title, content, id = '') {
-  return '<details' + (id ? ' id="' + id + '"' : '') + '><summary>' + title +
-    '</summary>' + content + '</details>';
-}
 $('#routes').innerHTML = data.pathways.map(([title], index) =>
   '<button class="route-card" type="button" data-route="' + index + '"><span>0' +
   (index + 1) + '</span><strong>' + title + '</strong><span aria-hidden="true">↗</span></button>'
@@ -213,8 +191,10 @@ const routeButtons = $$('[data-route]');
 function showRoute(index) {
   const [title, description, steps] = data.pathways[index];
   selectButton(routeButtons, routeButtons[index]);
+  const nextStep = index === 2 ? 'See how to join' : index === 3 ? 'Arrange a class visit' : '';
+  const routeLink = nextStep ? `<a class="chapter-link" href="#contact">${nextStep} ↗</a>` : '';
   $('#route-info').innerHTML = '<h3>' + title + '</h3><p>' + description + '</p><ol>' +
-    steps.map((step) => '<li>' + step + '</li>').join('') + '</ol>';
+    steps.map((step) => '<li>' + step + '</li>').join('') + '</ol>' + routeLink;
 }
 routeButtons.forEach((button, index) => button.addEventListener('click', () => showRoute(index)));
 showRoute(0);
@@ -277,21 +257,14 @@ const outcomeEvidence = [
   ['club', 'The Club · environmental learning in practice'],
   ['garden', 'Garden schematic · planning safe paths and access']
 ];
-$('#outcomes').innerHTML = data.outcomes.map(([title], index) =>
-  '<button class="outcome-button" type="button" data-outcome="' + index +
-  '"><span>0' + (index + 1) + '</span><strong>' + title + '</strong></button>'
-).join('');
-const outcomeButtons = $$('[data-outcome]');
-function showOutcome(index) {
-  selectButton(outcomeButtons, outcomeButtons[index]);
-  const [title, description] = data.outcomes[index];
+$('#outcomes').innerHTML = data.outcomes.map(([title, description], index) => {
   const [anchor, label] = outcomeEvidence[index];
-  $('#outcome-info').innerHTML = '<p class="eyebrow">Learning outcome ' + (index + 1) +
-    '</p><h3>' + title + '</h3><p>' + description + '</p><p><a href="#' +
-    anchor + '">' + label + ' ↗</a></p>';
-}
-outcomeButtons.forEach((button, index) => button.addEventListener('click', () => showOutcome(index)));
-showOutcome(0);
+  const number = String(index + 1).padStart(2, '0');
+  return `<details name="cas-outcomes" ${index === 0 ? 'open' : ''}>
+    <summary><span>${number}</span><strong>${title}</strong></summary>
+    <div><p>${description}</p><a class="chapter-link" href="#${anchor}">${label} ↗</a></div>
+  </details>`;
+}).join('');
 
 const metricObserver = new IntersectionObserver((entries, observer) => {
   entries.forEach(({ target, isIntersecting }) => {
