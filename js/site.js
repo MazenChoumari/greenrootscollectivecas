@@ -109,14 +109,12 @@ function gardenPlan() {
     </g>
     <text class="plan-label" x="139" y="12" text-anchor="middle">≈ 6 m</text>
     <text class="plan-label" x="258" y="173" text-anchor="middle" transform="rotate(90 258 173)">≈ 12 m</text>
-    <path class="plan-boundary" d="M178 309H47V36H232V309H201"/>
+    <path class="plan-boundary" d="M47 36H232V309H47Z"/>
     ${feature('compost', 71, 61, rect(59, 48, 24, 27))}
     ${feature('tables', 72, 99, rect(59, 83, 24, 22) + rect(59, 109, 24, 22))}
     ${feature('central', 141, 98, rect(130, 48, 22, 100))}
     ${feature('side', 210, 170, rect(199, 48, 22, 247))}
     ${feature('small', 100, 235, smallBeds)}
-    <path class="plan-dimensions" d="M189 324V310m-4 4 4-4 4 4" fill="none"/>
-    <text class="plan-label" x="189" y="338" text-anchor="middle">Entrance</text>
   </svg>`;
 }
 
@@ -133,12 +131,74 @@ $('.build-index').hidden = false;
 stageButtons.forEach((button, index) => button.addEventListener('click', () => showStage(index)));
 
 const slider = $('#compare');
-const renderComparison = () => $('#compare-view').style.setProperty('--split', slider.value + '%');
-slider.addEventListener('input', renderComparison);
-$$('[data-compare]').forEach((button) => button.addEventListener('click', () => {
-  slider.value = button.dataset.compare;
-  renderComparison();
-}));
+const view = $('#compare-view');
+const stageTabs = $$('.stage-tabs button');
+const captions = [
+  'Untouched: grass and hedge beside the coloured fence, before any work.',
+  'Cleared: ground levelled, beds marked out and pallet edging laid.',
+  'Planted: the same plot with raised beds filling in.'
+];
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let tween;
+function setStage(n, animate) {
+  view.dataset.stage = n;
+  slider.disabled = n === 0;
+  stageTabs.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)));
+  $('#compare-caption').textContent = captions[n];
+  if (n === 0) return;
+  const target = n === 1 ? 100 : 0;
+  cancelAnimationFrame(tween);
+  if (!animate || reduce) { slider.value = target; paint(); return; }
+  const from = Number(slider.value), start = performance.now();
+  const step = (t) => {
+    const p = Math.min(1, (t - start) / 450);
+    slider.value = from + (target - from) * (1 - Math.pow(1 - p, 3));
+    paint();
+    if (p < 1) tween = requestAnimationFrame(step);
+  };
+  tween = requestAnimationFrame(step);
+}
+function paint() { view.style.setProperty('--split', slider.value + '%'); }
+slider.addEventListener('input', () => {
+  cancelAnimationFrame(tween);
+  paint();
+  const n = Number(slider.value) >= 50 ? 1 : 2;
+  if (Number(view.dataset.stage) !== n) {
+    view.dataset.stage = n;
+    stageTabs.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)));
+    $('#compare-caption').textContent = captions[n];
+  }
+});
+stageTabs.forEach((b, i) => b.addEventListener('click', () => setStage(i, true)));
+
+/* Pointer handling lives on the view, not the native slider, so a vertical
+   swipe scrolls the page and never moves the wipe. Touch needs a clear
+   horizontal intent; a mouse drags immediately. The input stays for keyboard
+   and screen readers. */
+let drag = null;
+const wipeTo = (event) => {
+  const box = view.getBoundingClientRect();
+  slider.value = Math.max(0, Math.min(100, ((event.clientX - box.left) / box.width) * 100));
+  slider.dispatchEvent(new Event('input'));
+};
+view.addEventListener('pointerdown', (event) => {
+  if (view.dataset.stage === '0' || event.button > 0) return;
+  drag = { id: event.pointerId, x: event.clientX, y: event.clientY, active: event.pointerType === 'mouse' };
+  if (drag.active) { view.setPointerCapture(event.pointerId); wipeTo(event); }
+});
+view.addEventListener('pointermove', (event) => {
+  if (!drag || drag.id !== event.pointerId) return;
+  if (!drag.active) {
+    const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+    if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+    drag.active = true;
+    view.setPointerCapture(event.pointerId);
+  }
+  wipeTo(event);
+});
+['pointerup', 'pointercancel', 'lostpointercapture'].forEach((type) => view.addEventListener(type, () => { drag = null; }));
+paint();
+setStage(0, false);
 
 $('#garden-diagram').innerHTML = gardenPlan();
 $('#hotspots').innerHTML = featureKeys.map((key, index) =>
@@ -172,7 +232,7 @@ const roleButtons = $$('[data-role]');
 function showRole(button) {
   selectButton(roleButtons, button);
   const [group, title, description, duties] = data.roles[button.dataset.role];
-  const portraitRoles = ['dir', 'prog', 'gard', 'tech', 'ops', 'gl', 'sl', 'rl'];
+  const portraitRoles = ['dir'];
   const portrait = portraitRoles.includes(button.dataset.role)
     ? '<img class="role-portrait" src="images/editorial/role-' + button.dataset.role +
       '.webp" width="124" height="124" alt="Face-blurred portrait from the January 2026 dossier">'
@@ -321,7 +381,7 @@ musicButton.addEventListener('click', async () => {
     soundtrack.pause();
     return;
   }
-  if (!soundtrack.getAttribute('src')) {
+  if (!soundtrack.getAttribute('src') && !$('source', soundtrack)) {
     musicStatus.hidden = false;
     musicStatus.textContent = 'The soundtrack is coming soon.';
     return;
@@ -335,3 +395,10 @@ musicButton.addEventListener('click', async () => {
     syncMusicButton();
   }
 });
+// A looping track should never end silently, and a missing or broken file should be reported.
+soundtrack.addEventListener('ended', () => { soundtrack.currentTime = 0; soundtrack.play().catch(syncMusicButton); });
+soundtrack.addEventListener('error', () => {
+  musicStatus.hidden = false;
+  musicStatus.textContent = 'The soundtrack could not be loaded.';
+  syncMusicButton();
+}, true);

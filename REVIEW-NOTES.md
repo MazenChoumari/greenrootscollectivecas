@@ -1,0 +1,25 @@
+# Review notes (not part of the public site)
+
+Open items for Mazen to confirm before launch. Public pages avoid "to be confirmed" wording; everything unresolved lives here.
+
+## Needs your confirmation
+- **Music file.** None was attached to this session. The player is wired to `audio/soundtrack.mp3`. Drop the file in `audio/` (rename it, or change the `<source>` in `index.html` if it is not an MP3). Until then, Play music shows "The soundtrack is coming soon."
+- **Entrance position.** Not marked anywhere (sketch shows none; traced plan has none).
+- **Sketch vs dossier measurements** (shown side by side on the Build Log, each labelled by source): long bed 11.4 m (sketch) vs 5.6 m + 5.8 m (dossier); width 90 cm vs almost 70 cm; central bed 4 m vs 4.3 m; 12 bed shapes drawn vs 13 beds. Which figures stand?
+- **Photo dates.** WhatsApp stripped all capture dates, so no photo is dated. Garden stages and Build Log are undated.
+- **Budget.** €306.59 pilot build cost (dossier) appears on the Build Log and Systems.
+- **Participation figures.** "600+ reported interactions" and "50+ reported active participants" (Impact).
+- **Expansion status** ("What's Next": second-school proposal) and the "January 2026 proposal figures".
+- **Green Flag / NGO "registered" wording** and any commercial-kit model claims from the dossier.
+- **Your CAS reflections.** Outcome texts are adapted from the dossier; replace with your own words if you want.
+- **Recycling photos** (GRC2-07, 08, 09, 14, 16, 29, 30) show an activity the dossier does not cover; they are not used.
+
+## Photo and privacy decisions
+- Every visible face is blurred or out of frame. The founder portrait (`role-dir.webp`) is a full blur; no other team portraits are published (admins removed).
+- ID cards / lanyards (GRC2-06, GRC2-13) are not used. The Visit poster is a new crop (GRC2-24) that stops above the strip with the student email. The unrelated AI poster and the audition poster (with a phone number) are cropped out.
+- The sketch is cropped to remove the keyboard.
+
+## Photo sources (ZIP folder / exact file, all `WhatsApp Image 2026-12-01 at …`)
+- Garden stages: GRC1-04 (23.58.53.jpeg), GRC1-36 (23.59.00 (19).jpeg, cropped to drop the warning sign), GRC3-04 (23.59.06 (33).jpeg).
+- Build Log: GRC1-27 (23.59.00 (10)), GRC1-29 (23.59.00 (12)), GRC1-14 (23.58.56 (8)), GRC1-21 (23.59.00 (4)), GRC1-28 (23.59.00 (11)), GRC1-38 (23.59.00 (21)), GRC2-04 (23.59.01 (1)), GRC1-32 (23.59.00 (15)), GRC1-34 (23.59.00 (17)), GRC2-31 (23.59.06 (19)).
+- Club: GRC2-33 (23.59.06 (21)), GRC2-35 (23.59.06 (23)); club-circle and club-path were already blurred.
