@@ -59,3 +59,7 @@ Open items for Mazen to confirm before launch. Public pages avoid "to be confirm
 - Poster 1 is the showcase ("Greenroots Collective", 13 raised beds, photo strip, short "What is CAS?"). Poster 2 explains CAS in full, with the learning outcomes, project numbers and how it works.
 - Both carry a QR code and the link bit.ly/greenrootscollective-amiscas. Scan the QR on a phone before printing.
 - Mazen appears only in the signature block (Executive Director). No children's faces are used.
+
+### Round 7b
+- Posters redone again in the website's own look: Baskervville and Instrument Sans, beige and shiny green, the round site mark, an arched photo and four stats instead of the frames, seal and diagonal. CAS has its own card per strand and the seven outcomes band.
+- The shiny green gradient (sheen band plus soft highlights) is now on the crew ("howdy") section and the footer with the memorial.

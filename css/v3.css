@@ -563,3 +563,15 @@ main>#crew{padding-block:clamp(4.5rem,9vw,7rem)}
 .x-handbooks a b{color:#1d5a22}
 .x-handbooks a:hover b{color:#f6efd8}
 .library a:focus-visible{outline-color:#1d5a22}
+
+/* round 7: shiny greens for the crew ("howdy") section and the memorial footer */
+main>#crew{background:
+ linear-gradient(112deg,rgba(255,255,255,0) 26%,rgba(220,245,195,.13) 40%,rgba(255,255,255,.03) 50%,rgba(255,255,255,0) 64%),
+ radial-gradient(60% 55% at 88% 0%,rgba(130,200,105,.34),transparent 70%),
+ radial-gradient(45% 50% at 0% 100%,rgba(234,203,138,.14),transparent 70%),
+ linear-gradient(135deg,#0b2a11 0%,#1b5826 40%,#0f3b19 66%,#09240f 100%)}
+.site-footer{background:
+ linear-gradient(112deg,rgba(255,255,255,0) 24%,rgba(220,245,195,.12) 38%,rgba(255,255,255,.03) 48%,rgba(255,255,255,0) 62%),
+ radial-gradient(55% 60% at 92% 0%,rgba(130,200,105,.30),transparent 70%),
+ radial-gradient(45% 50% at 0% 100%,rgba(234,203,138,.12),transparent 70%),
+ linear-gradient(150deg,#0b2a11 0%,#195224 42%,#0c3016 70%,#071c0b 100%)}
