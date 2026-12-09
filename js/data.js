@@ -59,7 +59,7 @@ window.GRC = {
     ['Demonstrate that challenges have been undertaken, developing new skills', 'Building a garden from pallets, running weekly sessions for young children, designing a website and writing agreements were all new skills.'],
     ['Demonstrate how to initiate and plan a CAS experience', 'Weeks of proposals, a mapped site, meetings with school leadership, a budget of about €306 and a timeline, all before construction started.'],
     ['Show commitment to and perseverance in CAS experiences', 'The build ran across a full school year, through weather, exam periods and changing team members.'],
-    ['Demonstrate the skills and recognise the benefits of working collaboratively', 'Thirteen beds, two teams and one club, all run by students who had to divide work, cover for each other and hand over roles.'],
+    ['Demonstrate the skills and recognise the benefits of working collaboratively', 'Thirteen beds, two teams and one club, all run with the work divided, cover arranged when someone was missing and roles handed over.'],
     ['Engage with issues of global significance', 'SDG 13 Climate Action and SDG 4 Quality Education, worked on locally: green space, food growing and environmental education.'],
     ['Recognise and consider the ethics of choices and actions', 'The project reused pallets and planned paths so younger students could work safely. The dossier documents teacher supervision and why the paths keep foot traffic away from the beds.']
   ],

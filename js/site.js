@@ -267,10 +267,10 @@ quizOpener.addEventListener('click', () => {
   if (!quiz.hidden) $('button', quiz).focus();
 });
 const quizOptions = [
-  ['I want to shape the program long term', 0],
-  ['I have experience and want to lead sessions', 1],
-  ['I’m an older student who wants to volunteer', 2],
-  ['I’m asking about a primary class visit', 3]
+  ['Shaping the programme long term', 0],
+  ['Experienced and ready to lead sessions', 1],
+  ['An older student looking to volunteer', 2],
+  ['A primary class visit enquiry', 3]
 ];
 function showQuiz() {
   quiz.innerHTML = '<p>Choose the option closest to you.</p><div class="chips">' +
