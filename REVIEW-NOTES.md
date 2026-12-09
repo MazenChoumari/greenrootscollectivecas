@@ -3,7 +3,7 @@
 Open items for Mazen to confirm before launch. Public pages avoid "to be confirmed" wording; everything unresolved lives here.
 
 ## Needs your confirmation
-- **Music file.** None was attached to this session. The player is wired to `audio/soundtrack.mp3`. Drop the file in `audio/` (rename it, or change the `<source>` in `index.html` if it is not an MP3). Until then, Play music shows "The soundtrack is coming soon."
+- **Music.** `audio/soundtrack.mp3` (6:44, 9.2 MB) is wired to Play/Pause; it starts only on press and loops. Tested on desktop and phone-sized screens.
 - **Entrance position.** Not marked anywhere (sketch shows none; traced plan has none).
 - **Sketch vs dossier measurements** (shown side by side on the Build Log, each labelled by source): long bed 11.4 m (sketch) vs 5.6 m + 5.8 m (dossier); width 90 cm vs almost 70 cm; central bed 4 m vs 4.3 m; 12 bed shapes drawn vs 13 beds. Which figures stand?
 - **Photo dates.** WhatsApp stripped all capture dates, so no photo is dated. Garden stages and Build Log are undated.
