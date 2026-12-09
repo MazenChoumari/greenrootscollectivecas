@@ -47,3 +47,9 @@ Open items for Mazen to confirm before launch. Public pages avoid "to be confirm
 - Copy widened from "a garden" to "a collective/organisation built by students" (hero line, intro, meta, crew, footer). Hero line now reads "A garden that grew into a collective, built by students."
 - print/GRC_Participant_Lanyards.pdf: 4 members (Tom, Ahmed, Chengji, Diego), front and back, same layout as the supplied lanyards, title "Club Participant", authorization "Participant Access", footer "Proud Participant of GreenRoots Collective" (no join date shown).
 - print/GRC_CAS_Poster.pdf: 2-page A4 poster; QR points to bit.ly/greenrootscollective-amis (same as the supplied poster), contact email is the club address, not the student email. Scan the QR once on a phone before printing.
+
+## Round 6
+- Hero intro shortened and given room; hero line now "From a garden to a collective."
+- Crew back to one row (Mazen third, larger); Library uses brand greens and cream only (no gold or orange).
+- Lanyards: no stars, short names on one line, "Greenroots" with a lowercase r.
+- Posters rebuilt as a matching pair (A4 each): "What is CAS?" and "A garden that grew into a collective". Solid brand green, full logo strip, only Mazen's photo, no laptop. The QR points to bit.ly/greenrootscollective-amis; scan it before printing.
