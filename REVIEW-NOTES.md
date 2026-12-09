@@ -41,3 +41,9 @@ Open items for Mazen to confirm before launch. Public pages avoid "to be confirm
 - Footer: "In loving memory – Mazen Choumari, founder of the initiative", a quote from the dossier and "© Greenroots Collective · Mazen Choumari · 2024–2026". Please confirm the wording is what is wanted.
 - Playlist: soundtrack → -2 → -3 → -4 (replaced with the new file) → -5 → loop.
 - Light American-style voice added (Howdy / fellas / partners) in crew, contact and footer.
+
+## Round 5
+- Crew moved to the top (after the hero), Mazen centred and larger with a zoomed crop; Hugo Torres (image from the lanyard file) added to the Tech Coordinator role.
+- Copy widened from "a garden" to "a collective/organisation built by students" (hero line, intro, meta, crew, footer). Hero line now reads "A garden that grew into a collective, built by students."
+- print/GRC_Participant_Lanyards.pdf: 4 members (Tom, Ahmed, Chengji, Diego), front and back, same layout as the supplied lanyards, title "Club Participant", authorization "Participant Access", footer "Proud Participant of GreenRoots Collective" (no join date shown).
+- print/GRC_CAS_Poster.pdf: 2-page A4 poster; QR points to bit.ly/greenrootscollective-amis (same as the supplied poster), contact email is the club address, not the student email. Scan the QR once on a phone before printing.
