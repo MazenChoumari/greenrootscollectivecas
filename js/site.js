@@ -39,7 +39,7 @@ $$('[data-reveal]').forEach((element) => reveal.observe(element));
 const leafSections = new IntersectionObserver((entries) => {
   entries.forEach(({ target, isIntersecting }) => target.classList.toggle('leaf-visible', isIntersecting));
 });
-$$('.hero, .origin').forEach((section) => leafSections.observe(section));
+$$('.hero').forEach((section) => leafSections.observe(section));
 
 const hero = $('.hero');
 const masthead = $('.masthead');
@@ -81,42 +81,6 @@ function trackActiveChapter() {
 }
 trackActiveChapter();
 window.addEventListener('resize', trackActiveChapter);
-
-const gardenFeatures = {
-  central: ['Central bed', 'The long bed near the top centre of the working sketch.'],
-  side: ['Right-hand bed', 'The long planting strip follows the right edge in the original drawing.'],
-  small: ['Small beds', 'Ten small beds appear on the left in five rows of two.'],
-  compost: ['Compost', 'The compost bin sits at the upper left in the notebook plan.'],
-  tables: ['Work tables', 'Two work tables sit below the compost area in the sketch.']
-};
-const featureKeys = Object.keys(gardenFeatures);
-
-function gardenPlan() {
-  const rect = (x, y, width, height) =>
-    `<rect class="plan-bed" x="${x}" y="${y}" width="${width}" height="${height}" rx="2"/>`;
-  const feature = (key, x, y, shapes) => `
-    <g class="plan-feature" data-key="${key}">
-      ${shapes}
-      <circle class="plan-pin" cx="${x}" cy="${y}" r="8"/>
-      <text class="plan-pin-number" x="${x}" y="${y}" dy=".35em" text-anchor="middle">${featureKeys.indexOf(key) + 1}</text>
-    </g>`;
-  const smallBeds = Array.from({ length: 10 }, (_, i) =>
-    rect(60 + (i % 2) * 43, 155 + Math.floor(i / 2) * 31, 38, 21)
-  ).join('');
-  return `<svg viewBox="0 0 270 348" role="img" aria-label="Working garden plan, approximately six metres wide and twelve metres long. Use the numbered legend to explore the features.">
-    <g class="plan-dimensions" fill="none">
-      <path d="M47 24V14M47 19H232M232 24V14M240 36H250M245 36V310M240 310H250"/>
-    </g>
-    <text class="plan-label" x="139" y="12" text-anchor="middle">≈ 6 m</text>
-    <text class="plan-label" x="258" y="173" text-anchor="middle" transform="rotate(90 258 173)">≈ 12 m</text>
-    <path class="plan-boundary" d="M47 36H232V309H47Z"/>
-    ${feature('compost', 71, 61, rect(59, 48, 24, 27))}
-    ${feature('tables', 72, 99, rect(59, 83, 24, 22) + rect(59, 109, 24, 22))}
-    ${feature('central', 141, 98, rect(130, 48, 22, 100))}
-    ${feature('side', 210, 170, rect(199, 48, 22, 247))}
-    ${feature('small', 100, 235, smallBeds)}
-  </svg>`;
-}
 
 const stageButtons = $$('.build-index .stage');
 const stagePanels = $$('.build-stage');
@@ -200,132 +164,6 @@ view.addEventListener('pointermove', (event) => {
 paint();
 setStage(0, false);
 
-$('#garden-diagram').innerHTML = gardenPlan();
-$('#hotspots').innerHTML = featureKeys.map((key, index) =>
-  `<button type="button" data-key="${key}" aria-controls="hotspot-info"><span aria-hidden="true">${index + 1}</span>${gardenFeatures[key][0]}</button>`
-).join('');
-const featureButtons = $$('#hotspots button');
-const planFeatures = $$('#garden-diagram .plan-feature');
-function showFeature(key) {
-  const [title, description] = gardenFeatures[key];
-  selectButton(featureButtons, featureButtons[featureKeys.indexOf(key)]);
-  planFeatures.forEach((feature) => feature.classList.toggle('selected', feature.dataset.key === key));
-  $('#hotspot-info').innerHTML = '<h4>' + title + '</h4><p>' + description + '</p>';
-}
-[...featureButtons, ...planFeatures].forEach((feature) => {
-  feature.addEventListener('click', () => showFeature(feature.dataset.key));
-});
-showFeature('central');
-
-const roleGroups = new Map();
-for (const [key, role] of Object.entries(data.roles)) {
-  const group = role[0];
-  if (!roleGroups.has(group)) roleGroups.set(group, []);
-  roleGroups.get(group).push([key, role]);
-}
-$('#team-diagram').innerHTML = Array.from(roleGroups, ([group, roles]) =>
-  '<div class="org-tier"><p class="eyebrow">' + group + '</p><div class="chips">' +
-  roles.map(([key, [, title]]) => '<button type="button" data-role="' + key + '">' + title + '</button>').join('') +
-  '</div></div>'
-).join('');
-const roleButtons = $$('[data-role]');
-function showRole(button) {
-  selectButton(roleButtons, button);
-  const [group, title, description, duties] = data.roles[button.dataset.role];
-  const portraitRoles = ['dir'];
-  const portrait = portraitRoles.includes(button.dataset.role)
-    ? '<img class="role-portrait" src="images/editorial/role-' + button.dataset.role +
-      '.webp" width="124" height="124" alt="Face-blurred portrait from the January 2026 dossier">'
-    : '';
-  $('#role-info').innerHTML = portrait + '<p class="eyebrow">' + group + '</p><h3>' + title +
-    '</h3><p>' + description + '</p><ul>' + duties.map((duty) => '<li>' + duty + '</li>').join('') + '</ul>';
-}
-roleButtons.forEach((button) => button.addEventListener('click', () => showRole(button)));
-showRole(roleButtons[0]);
-
-$('#routes').innerHTML = data.pathways.map(([title], index) =>
-  '<button class="route-card" type="button" data-route="' + index + '"><span>0' +
-  (index + 1) + '</span><strong>' + title + '</strong><span aria-hidden="true">↗</span></button>'
-).join('');
-const routeButtons = $$('[data-route]');
-function showRoute(index) {
-  const [title, description, steps] = data.pathways[index];
-  selectButton(routeButtons, routeButtons[index]);
-  const nextStep = index === 2 ? 'See how to join' : index === 3 ? 'Arrange a class visit' : '';
-  const routeLink = nextStep ? `<a class="chapter-link" href="#contact">${nextStep} ↗</a>` : '';
-  $('#route-info').innerHTML = '<h3>' + title + '</h3><p>' + description + '</p><ol>' +
-    steps.map((step) => '<li>' + step + '</li>').join('') + '</ol>' + routeLink;
-}
-routeButtons.forEach((button, index) => button.addEventListener('click', () => showRoute(index)));
-showRoute(0);
-
-const quiz = $('#quiz');
-const quizOpener = $('#quiz-open');
-quizOpener.addEventListener('click', () => {
-  quiz.hidden = !quiz.hidden;
-  quizOpener.setAttribute('aria-expanded', String(!quiz.hidden));
-  if (!quiz.hidden) $('button', quiz).focus();
-});
-const quizOptions = [
-  ['Shaping the programme long term', 0],
-  ['Experienced and ready to lead sessions', 1],
-  ['An older student looking to volunteer', 2],
-  ['A primary class visit enquiry', 3]
-];
-function showQuiz() {
-  quiz.innerHTML = '<p>Choose the option closest to you.</p><div class="chips">' +
-    quizOptions.map(([label, index]) => '<button type="button" data-answer="' + index + '">' + label + '</button>').join('') +
-    '</div>';
-}
-quiz.addEventListener('click', (event) => {
-  const answer = event.target.closest('[data-answer]');
-  if (answer) {
-    const index = Number(answer.dataset.answer);
-    const [title, description] = data.pathways[index];
-    showRoute(index);
-    quiz.innerHTML = '<div tabindex="-1"><h3>' + title + '</h3><p>' + description +
-      '</p><p><a href="#route-info">Read the pathway</a></p></div><button type="button" data-reset>Start again</button>';
-    $('div', quiz).focus();
-  } else if (event.target.closest('[data-reset]')) {
-    showQuiz();
-    $('button', quiz).focus();
-  }
-});
-showQuiz();
-
-$('#session-steps').innerHTML = data.session.map(([title], index) =>
-  '<button type="button" data-step="' + index + '">' + (index + 1) + '. ' + title + '</button>'
-).join('');
-const sessionButtons = $$('[data-step]');
-function showSession(button) {
-  const [title, description] = data.session[Number(button.dataset.step)];
-  selectButton(sessionButtons, button);
-  $('#session-info').innerHTML = '<h3>' + title + '</h3><p>' + description + '</p>';
-}
-sessionButtons.forEach((button) => button.addEventListener('click', () => showSession(button)));
-showSession(sessionButtons[0]);
-
-$('#systems-list').innerHTML = data.systems.map(([number, title, description]) =>
-  `<div class="archive-entry"><dt><span aria-hidden="true">${number}</span>${title}</dt><dd>${description}</dd></div>`
-).join('');
-const outcomeEvidence = [
-  ['origin', 'Founding Log · starting the project and sharing the work'],
-  ['build', 'Build Log · learning to turn salvage into structures'],
-  ['build', 'Build Log · site plan and pilot budget'],
-  ['garden', 'Finished Garden · the completed plot'],
-  ['team', 'Team · how responsibilities are shared'],
-  ['club', 'The Club · environmental learning in practice'],
-  ['garden', 'Garden schematic · planning safe paths and access']
-];
-$('#outcomes').innerHTML = data.outcomes.map(([title, description], index) => {
-  const [anchor, label] = outcomeEvidence[index];
-  const number = String(index + 1).padStart(2, '0');
-  return `<details name="cas-outcomes" ${index === 0 ? 'open' : ''}>
-    <summary><span>${number}</span><strong>${title}</strong></summary>
-    <div><p>${description}</p><a class="chapter-link" href="#${anchor}">${label} ↗</a></div>
-  </details>`;
-}).join('');
-
 const metricObserver = new IntersectionObserver((entries, observer) => {
   entries.forEach(({ target, isIntersecting }) => {
     if (!isIntersecting) return;
@@ -337,30 +175,6 @@ const metricObserver = new IntersectionObserver((entries, observer) => {
   });
 }, { threshold: .5 });
 $$('[data-tally]').forEach((metric) => metricObserver.observe(metric));
-
-const lightbox = $('#lightbox');
-const photos = $$('.gallery-photo');
-let openPhoto = 0;
-function showPhoto(index) {
-  openPhoto = (index + photos.length) % photos.length;
-  const source = $('img', photos[openPhoto]);
-  const image = $('#lightbox-image');
-  image.src = source.src;
-  image.alt = source.alt;
-  $('#lightbox-caption').textContent = (openPhoto + 1) + ' / ' + photos.length + ' · ' + $('span', photos[openPhoto]).textContent;
-}
-photos.forEach((photo, index) => photo.addEventListener('click', () => {
-  showPhoto(index);
-  lightbox.showModal();
-}));
-lightbox.addEventListener('click', (event) => {
-  if (event.target === lightbox) lightbox.close();
-});
-$$('[data-photo]', lightbox).forEach((button) => button.addEventListener('click', () => showPhoto(openPhoto + Number(button.dataset.photo))));
-lightbox.addEventListener('keydown', (event) => {
-  if (event.key === 'ArrowLeft') showPhoto(openPhoto - 1);
-  if (event.key === 'ArrowRight') showPhoto(openPhoto + 1);
-});
 
 const soundtrack = $('#soundtrack');
 const musicButton = $('#music');
@@ -381,7 +195,7 @@ musicButton.addEventListener('click', async () => {
     soundtrack.pause();
     return;
   }
-  if (!soundtrack.getAttribute('src') && !$('source', soundtrack)) {
+  if (!soundtrack.getAttribute('src')) {
     musicStatus.hidden = false;
     musicStatus.textContent = 'The soundtrack is coming soon.';
     return;
@@ -395,8 +209,14 @@ musicButton.addEventListener('click', async () => {
     syncMusicButton();
   }
 });
-// A looping track should never end silently, and a missing or broken file should be reported.
-soundtrack.addEventListener('ended', () => { soundtrack.currentTime = 0; soundtrack.play().catch(syncMusicButton); });
+// Playlist: the original track first, then 2, 3 and 4 in order, then round again from the start.
+const playlist = ['audio/soundtrack.mp3', 'audio/soundtrack-2.mp3', 'audio/soundtrack-3.mp3', 'audio/soundtrack-4.mp3'];
+let trackIndex = 0;
+soundtrack.addEventListener('ended', () => {
+  trackIndex = (trackIndex + 1) % playlist.length;
+  soundtrack.src = playlist[trackIndex];
+  soundtrack.play().catch(syncMusicButton);
+});
 soundtrack.addEventListener('error', () => {
   musicStatus.hidden = false;
   musicStatus.textContent = 'The soundtrack could not be loaded.';

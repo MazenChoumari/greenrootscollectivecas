@@ -10,9 +10,11 @@
 <link rel="stylesheet" href="css/editorial.css">
 <link rel="stylesheet" href="css/journey.css">
 <link rel="stylesheet" href="css/finish.css">
+<link rel="stylesheet" href="css/v3.css">
 <script src="js/data.js" defer></script>
 <script src="js/site.js" defer></script>
 <script src="js/journey.js" defer></script>
+<script src="js/v3.js" defer></script>
 <script src="js/motion.js" defer></script>
 </head>
 <body>
@@ -25,7 +27,7 @@
     </a>
     <a class="button join-header" href="#contact">Visit &amp; join <span aria-hidden="true">↗</span></a>
     <nav class="primary" aria-label="Main navigation">
-      <a href="#gap">Our story</a><a href="#build">The build</a><a href="#garden">Garden</a>
+      <a href="#gap">The story</a><a href="#build">The build</a><a href="#garden">Garden</a>
       <a href="#club">The club</a><a href="#cas">CAS</a><a href="#gallery">Photos</a>
     </nav>
     <div class="actions">
@@ -50,6 +52,7 @@
     </div>
 <div class="menu-group"><p class="eyebrow">The people</p>
       <a href="#team"><span class="nav-number" aria-hidden="true">06</span><span><strong>Team</strong><small>Who does what</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
+      <a href="participants.html"><span class="nav-number" aria-hidden="true">↗</span><span><strong>Participants</strong><small>Faces and names behind the project</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
       <a href="#pathways"><span class="nav-number" aria-hidden="true">07</span><span><strong>Pathways</strong><small>Find your place in the project</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
       <a href="#club"><span class="nav-number" aria-hidden="true">08</span><span><strong>The Club</strong><small>A session, step by step</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
       <a href="#systems"><span class="nav-number" aria-hidden="true">09</span><span><strong>Systems</strong><small>How the work gets handed over</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
@@ -72,7 +75,7 @@
   <div class="leaf-layer" aria-hidden="true"></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">Agora Madrid International School · CAS Showcase</p>
+      <p class="eyebrow">Agora Madrid International School <span aria-hidden="true">·</span> CAS Showcase</p>
       <h1 id="hero-title">Greenroots<span>Collective</span></h1>
       <p class="hero-line">A garden built by students.</p>
       <p class="hero-intro">An unused patch of school ground became an outdoor classroom, home to a weekly garden club led by older students.</p>
@@ -83,50 +86,82 @@
 </section>
 <section id="gap" class="chapter gap" aria-labelledby="gap-title">
   <div class="wrap gap-grid">
-    <figure class="gap-feature"><img src="images/editorial/untouched-1000.webp" srcset="images/editorial/untouched-480.webp 480w, images/editorial/untouched-1000.webp 960w" sizes="(max-width: 700px) 100vw, 65vw" width="960" height="1280" alt="Uncultivated school plot bordered by trees and hedges" decoding="async" loading="lazy" ><figcaption>The plot before work began</figcaption></figure>
+    <div class="x-reel" id="gap-reel" role="group" aria-roledescription="carousel" aria-label="The plot before the build">
+      <div class="x-reel-stage">
+        <img class="on" src="images/editorial/untouched-1000.webp" width="960" height="1280" alt="Uncultivated school plot bordered by trees and hedges" data-cap="The plot before work began" decoding="async">
+        <img src="images/editorial/t1-untouched.webp" width="960" height="720" alt="Grass and a hedge beside the coloured fence" data-cap="Grass and hedge beside the coloured fence" loading="lazy" decoding="async">
+        <img src="images/editorial/corner-1000.webp" width="720" height="900" alt="Unused ground beside the school building" data-cap="At the edge of campus" loading="lazy" decoding="async">
+        <img src="images/editorial/b-ivy.webp" width="960" height="1280" alt="A wheelbarrow full of ivy and cut branches" data-cap="Ivy and cuttings come out" loading="lazy" decoding="async">
+        <img src="images/editorial/b-clear.webp" width="960" height="1280" alt="A shovel and wheelbarrow of soil on the plot" data-cap="The first strip cleared" loading="lazy" decoding="async">
+      </div>
+      <div class="x-reel-foot"><p class="x-reel-cap" id="reel-cap">The plot before work began</p><div class="x-reel-dots" role="group" aria-label="Choose a photo"></div></div>
+    </div>
     <div class="gap-story">
       <header class="gap-head">
         <p class="eyebrow">The Gap</p>
         <h2 id="gap-title">Before the garden.</h2>
       </header>
       <p class="gap-lead">Uneven soil, weeds and rubbish occupied a corner of campus. It became the chance to take sustainability out of the classroom and make it part of how the school is cared for.</p>
-      <div class="gap-end">
-        <figure class="gap-detail"><img src="images/editorial/corner-1000.webp" srcset="images/editorial/corner-480.webp 480w, images/editorial/corner-1000.webp 720w" sizes="(max-width: 700px) 100vw, 65vw" width="720" height="900" alt="Unused ground beside the school building" decoding="async" loading="lazy" ><figcaption>At the edge of campus</figcaption></figure>
-        <div>
-          <h3>The decision</h3>
-          <p>A garden would be built, a club for younger students started, and what worked written down so the next team could carry it on.</p>
-          <a class="chapter-link" href="#origin">How it became a project <span aria-hidden="true">↘</span></a>
-        </div>
+      <div class="x-decision">
+        <span class="x-tag">The decision</span>
+        <p>A garden would be built, a club for younger students started, and what worked written down so the next team could carry it on.</p>
+        <a class="chapter-link" href="#origin">How it became a project <span aria-hidden="true">↘</span></a>
       </div>
     </div>
   </div>
 </section>
-<section id="origin" class="chapter origin" aria-labelledby="origin-title"><div class="wrap"><header class="chapter-head" data-reveal><p class="eyebrow">Founding Log</p><h2 id="origin-title">An idea with <em>roots.</em></h2><p class="chapter-intro">From a site sketch and a school proposal to a garden and a weekly club.</p></header>
-<div class="leaf-layer" aria-hidden="true"></div>
-<div class="origin-log">
-<ol class="timeline"><li><h3>October 2024 · The idea</h3><p>Mazen Choumari started Greenroots to make sustainability something that could be practised every day at school.</p></li><li><h3>Make the case</h3><p>The plan took shape through proposals, site mapping and meetings with teachers and school leadership.</p></li><li><h3>Make the space</h3><p>The ground was cleared and levelled, and salvaged pallets were turned into raised beds and work areas.</p></li><li><h3>Make it last</h3><p>Weekly club sessions, student roles and written handovers gave the garden a life beyond construction.</p></li></ol></div></div></section>
+<section id="origin" class="chapter origin x-pin" aria-labelledby="origin-title">
+  <div class="leaf-layer" aria-hidden="true"></div>
+  <div class="x-pin-track"><div class="x-pin-stick"><div class="wrap">
+    <header class="chapter-head" data-reveal><p class="eyebrow">Founding Log</p><h2 id="origin-title">An idea with <em>roots.</em></h2><p class="chapter-intro">From a site sketch and a school proposal to a garden and a weekly club.</p></header>
+    <div class="x-log" id="founding-log">
+      <div class="x-log-rail" aria-hidden="true"><i></i></div>
+      <ol class="x-log-steps">
+        <li><span class="x-no">01</span><time>October 2024</time><h3>The idea</h3><p>Mazen Choumari started Greenroots to make sustainability something that could be practised every day at school.</p></li>
+        <li><span class="x-no">02</span><time>Proposals and meetings</time><h3>Make the case</h3><p>The plan took shape through proposals, site mapping and meetings with teachers and school leadership.</p></li>
+        <li><span class="x-no">03</span><time>Clearing and building</time><h3>Make the space</h3><p>The ground was cleared and levelled, and salvaged pallets were turned into raised beds and work areas.</p></li>
+        <li><span class="x-no">04</span><time>Week after week</time><h3>Make it last</h3><p>Weekly club sessions, student roles and written handovers gave the garden a life beyond construction.</p></li>
+      </ol>
+    </div>
+    <p class="x-log-hint" aria-hidden="true">Scroll to follow the story</p>
+  </div></div></div>
+</section>
 <section id="build" class="chapter build" aria-labelledby="build-title"><div class="wrap"><header class="chapter-head" data-reveal><p class="eyebrow">Build Log</p><h2 id="build-title">From a notebook sketch <em>to a working garden.</em></h2><p class="chapter-intro">Five steps, in the order the dossier tells them.</p></header>
 <div class="build-layout">
   <div class="build-story">
     <div class="build-index" role="group" aria-label="Build stages" hidden><button class="stage" type="button" data-select="0" aria-pressed="true" aria-controls="build-stage-0"><b>01</b>Plan</button><button class="stage" type="button" data-select="1" aria-pressed="false" aria-controls="build-stage-1"><b>02</b>Prepare</button><button class="stage" type="button" data-select="2" aria-pressed="false" aria-controls="build-stage-2"><b>03</b>Clear</button><button class="stage" type="button" data-select="3" aria-pressed="false" aria-controls="build-stage-3"><b>04</b>Build</button><button class="stage" type="button" data-select="4" aria-pressed="false" aria-controls="build-stage-4"><b>05</b>Fill & plant</button></div>
-    <div class="build-panels"><section id="build-stage-0" class="build-stage"><h3>Plan the plot</h3><p>The site was measured and working paths, beds and gathering places were drawn. The notebook sketch beside this log is the plan the team worked from.</p><div class="stage-photos n1"><figure class="lead"><img src="images/editorial/b-materials.webp" alt="Seed bags and printed materials on a school shelf" loading="lazy" decoding="async"><figcaption>Seed bags and printed materials set out for the team</figcaption></figure></div></section><section id="build-stage-1" class="build-stage"><h3>Prepare and make it safe</h3><p>Before any digging, the plot needed warning signs and the right equipment, so the work could be done safely.</p><div class="stage-photos n1"><figure class="lead"><img src="images/editorial/b-signs.webp" alt="Printed caution and do-not-enter signs lying on bare soil" loading="lazy" decoding="async"><figcaption>Safety signs printed for the plot</figcaption></figure></div></section><section id="build-stage-2" class="build-stage"><h3>Clear the ground</h3><p>Remove weeds, ivy and rubbish, level the soil and keep the paths clear for the future beds.</p><div class="stage-photos n2"><figure class=""><img src="images/editorial/b-clear.webp" alt="A shovel and wheelbarrow of soil on the plot" loading="lazy" decoding="async"><figcaption>Spade and wheelbarrow on the cleared strip</figcaption></figure><figure class=""><img src="images/editorial/b-ivy.webp" alt="A wheelbarrow full of ivy and cut branches" loading="lazy" decoding="async"><figcaption>Ivy and cuttings taken out in the wheelbarrow</figcaption></figure></div></section><section id="build-stage-3" class="build-stage"><h3>Turn pallets into beds</h3><p>Cut, sand and assemble salvaged pallets. The dossier estimates €306.59 in pilot build costs.</p><div class="stage-photos n3"><figure class="lead"><img src="images/editorial/b-boards.webp" alt="Pallet boards and a stack of pallets on the plot" loading="lazy" decoding="async"><figcaption>Pallet boards laid out for cutting</figcaption></figure><figure class=""><img src="images/editorial/b-palletbin.webp" alt="A compost bin made of pallets" loading="lazy" decoding="async"><figcaption>A pallet compost bin built on site</figcaption></figure><figure class=""><img src="images/editorial/b-frames.webp" alt="Looking down at wooden pallet frames and a pair of feet" loading="lazy" decoding="async"><figcaption>Frames taking shape beside the path</figcaption></figure></div></section><section id="build-stage-4" class="build-stage"><h3>Fill the beds and plant</h3><p>Fill the beds with soil, sow seeds and set up routines for watering, composting and care.</p><div class="stage-photos n3"><figure class=""><img src="images/editorial/b-soil.webp" alt="A gloved hand pushing a wheelbarrow of soil bags" loading="lazy" decoding="async"><figcaption>Soil bags on the wheelbarrow, gloved hand on the handle</figcaption></figure><figure class=""><img src="images/editorial/b-soilbarrow.webp" alt="A wheelbarrow with a bag of substrate on bare soil" loading="lazy" decoding="async"><figcaption>A bag of substrate waiting on the cleared ground</figcaption></figure><figure class=""><img src="images/editorial/b-seedlings.webp" alt="Young seedlings in a raised bed" loading="lazy" decoding="async"><figcaption>Seedlings in a filled bed</figcaption></figure></div></section></div>
+    <div class="build-panels">
+      <section id="build-stage-0" class="build-stage"><h3>Plan the plot</h3><p>The site was measured and working paths, beds and gathering places were drawn. The notebook sketch beside this log is the plan the team worked from.</p><div class="stage-photos n2"><figure class="lead"><img src="images/editorial/b-materials.webp" alt="Seed bags and printed materials on a school shelf" loading="lazy" decoding="async"><figcaption>Seed bags and printed materials set out for the team</figcaption></figure><figure><img src="images/editorial/p-papers.webp" alt="Printed team member agreements laid out beside a laptop" loading="lazy" decoding="async"><figcaption>Team Member Agreements printed beside a laptop</figcaption></figure></div></section>
+      <section id="build-stage-1" class="build-stage"><h3>Prepare and make it safe</h3><p>Before any digging, the plot needed warning signs and the right equipment, so the work could be done safely.</p><div class="stage-photos n3"><figure class="lead"><img src="images/editorial/b-signs.webp" alt="Printed caution and do-not-enter signs lying on bare soil" loading="lazy" decoding="async"><figcaption>Safety signs printed for the plot</figcaption></figure><figure><img src="images/editorial/p-fence.webp" alt="A Scan here sign on the garden fence and a caution sign on the grass" loading="lazy" decoding="async"><figcaption>Signs set out along the fence</figcaption></figure><figure><img src="images/editorial/p-flyers.webp" alt="A stack of Scan here and caution notices" loading="lazy" decoding="async"><figcaption>Notices printed for the garden</figcaption></figure></div></section>
+      <section id="build-stage-2" class="build-stage"><h3>Clear the ground</h3><p>Remove weeds, ivy and rubbish, level the soil and keep the paths clear for the future beds.</p><div class="stage-photos n2"><figure><img src="images/editorial/b-clear.webp" alt="A shovel and wheelbarrow of soil on the plot" loading="lazy" decoding="async"><figcaption>Spade and wheelbarrow on the cleared strip</figcaption></figure><figure><img src="images/editorial/b-ivy.webp" alt="A wheelbarrow full of ivy and cut branches" loading="lazy" decoding="async"><figcaption>Ivy and cuttings taken out in the wheelbarrow</figcaption></figure></div></section>
+      <section id="build-stage-3" class="build-stage"><h3>Turn pallets into beds</h3><p>Cut, sand and assemble salvaged pallets. The dossier estimates €306.59 in pilot build costs.</p><div class="stage-photos n5"><figure class="lead"><img src="images/editorial/b-boards.webp" alt="Pallet boards and a stack of pallets on the plot" loading="lazy" decoding="async"><figcaption>Pallet boards laid out for cutting</figcaption></figure><figure><img src="images/editorial/m-amgad.webp" alt="Amgad Almoutaz lifting a pallet from a pile on the grass" loading="lazy" decoding="async"><figcaption>Amgad Almoutaz sorting salvaged pallets</figcaption></figure><figure><img src="images/editorial/m-tom.webp" alt="Tom Lee standing behind a stack of pallets" loading="lazy" decoding="async"><figcaption>Tom Lee with a stack ready to cut</figcaption></figure><figure><img src="images/editorial/b-palletbin.webp" alt="A compost bin made of pallets" loading="lazy" decoding="async"><figcaption>A pallet compost bin built on site</figcaption></figure><figure><img src="images/editorial/b-frames.webp" alt="Looking down at wooden pallet frames and a pair of feet" loading="lazy" decoding="async"><figcaption>Frames taking shape beside the path</figcaption></figure></div></section>
+      <section id="build-stage-4" class="build-stage"><h3>Fill the beds and plant</h3><p>Fill the beds with soil, sow seeds and set up routines for watering, composting and care.</p><div class="stage-photos n3"><figure class="lead"><img src="images/editorial/b-seedlings.webp" alt="Young seedlings in a raised bed" loading="lazy" decoding="async"><figcaption>Seedlings in a filled bed</figcaption></figure><figure><img src="images/editorial/b-soil.webp" alt="A gloved hand pushing a wheelbarrow of soil bags" loading="lazy" decoding="async"><figcaption>Soil bags on the wheelbarrow</figcaption></figure><figure><img src="images/editorial/b-soilbarrow.webp" alt="A wheelbarrow with a bag of substrate on bare soil" loading="lazy" decoding="async"><figcaption>A bag of substrate on the cleared ground</figcaption></figure></div></section>
+    </div>
   </div>
-  <div class="drafting"><div class="sheet">
+  <div class="drafting"><div class="x-sheet">
     <p class="eyebrow">Planning evidence</p>
     <h3>The original sketch</h3>
     <figure id="original-plan" class="build-sketch"><img src="images/editorial/p-sketch.webp" width="865" height="1200" alt="Hand-drawn plan of the plot, about 6 m by 12 m, with a long bed on the right, a central bed, ten small beds, compost, two tables and a water pipe" loading="lazy" decoding="async"><figcaption>Notebook plan · ≈ 6 m × ≈ 12 m · water pipe marked bottom right</figcaption></figure>
-    <table class="source-table"><caption>Where the sketch and the dossier differ</caption>
-<thead><tr><th scope="col">Detail</th><th scope="col">Working sketch</th><th scope="col">Dossier v2.2</th></tr></thead><tbody>
-<tr><th scope="row">Long bed</th><td>One bed, ≈ 11.4 m</td><td>Two beds, 5.6 m + 5.8 m</td></tr>
-<tr><th scope="row">Long-bed width</th><td>90 cm</td><td>Almost 70 cm</td></tr>
-<tr><th scope="row">Central bed</th><td>4 m</td><td>4.3 m</td></tr>
-<tr><th scope="row">Bed count</th><td>12 drawn (1 long, 1 central, 10 small)</td><td>13 beds</td></tr>
-</tbody></table>
-<p class="fine">Each measurement is shown with the document it comes from.</p>
+    <div class="x-measure" aria-label="Where the sketch and the dossier differ">
+      <p class="x-measure-title">Sketch vs dossier</p>
+      <p class="x-legend"><span class="k sk">Notebook sketch</span><span class="k ds">Dossier v2.2</span></p>
+      <div class="x-m-row"><span class="x-m-label">Long bed</span>
+        <div class="x-m-bar sk"><i style="--w:100%"></i><b>≈ 11.4 m · one bed</b></div>
+        <div class="x-m-bar ds"><i style="--w:48.5%"></i><i style="--w:48.5%"></i><b>5.6 m + 5.8 m · two beds</b></div></div>
+      <div class="x-m-row"><span class="x-m-label">Long-bed width</span>
+        <div class="x-m-bar sk"><i style="--w:100%"></i><b>90 cm</b></div>
+        <div class="x-m-bar ds"><i style="--w:77.7%"></i><b>almost 70 cm</b></div></div>
+      <div class="x-m-row"><span class="x-m-label">Central bed</span>
+        <div class="x-m-bar sk"><i style="--w:93%"></i><b>4 m</b></div>
+        <div class="x-m-bar ds"><i style="--w:100%"></i><b>4.3 m</b></div></div>
+      <div class="x-m-row"><span class="x-m-label">Bed count</span>
+        <div class="x-m-dots sk" aria-label="12 beds drawn in the sketch"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b>12 drawn</b></div>
+        <div class="x-m-dots ds" aria-label="13 beds in the dossier"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b>13 beds</b></div></div>
+    </div>
     <a class="chapter-link" href="#garden-plan">Explore the traced plan <span aria-hidden="true">↗</span></a>
   </div></div>
 </div></div></section>
-<section id="garden" class="chapter garden" aria-labelledby="garden-title"><div class="wrap"><header class="chapter-head" data-reveal><p class="eyebrow">The Finished Garden</p><h2 id="garden-title">Same corner. <em>A living classroom.</em></h2><p class="chapter-intro">Start with the untouched plot, then wipe from cleared ground to planted beds.</p></header>
+<section id="garden" class="chapter garden" aria-labelledby="garden-title"><div class="x-glow" aria-hidden="true"></div><div class="wrap"><header class="chapter-head" data-reveal><p class="eyebrow">The Finished Garden</p><h2 id="garden-title">Same corner. <em>A living classroom.</em></h2><p class="chapter-intro">Start with the untouched plot, then wipe from cleared ground to planted beds.</p></header>
 <div class="compare" data-reveal>
   <div class="compare-view" id="compare-view" data-stage="0">
     <img class="cmp-cleared" src="images/editorial/t2-cleared.webp" width="960" height="720" alt="The plot cleared and marked out, with the school sign, coloured fence and a wheelbarrow in view" decoding="async">
@@ -139,99 +174,153 @@
   <p id="compare-caption" aria-live="polite"></p></div>
   <p class="fine compare-note">Three views of the same plot, photographed from slightly different positions.</p>
 </div>
-<div id="garden-plan" class="blueprint split" data-reveal>
-  <figure class="plan-paper">
-    <figcaption class="eyebrow">Garden plan · working layout</figcaption>
+<div id="garden-plan" class="x-plan" data-reveal>
+  <figure class="x-plan-paper">
+    <figcaption class="eyebrow">Garden plan · traced working layout</figcaption>
     <div id="garden-diagram"></div>
-    <p class="fine">Traced from the sketch: 12 bed shapes. The dossier counts 13 beds (see the Build Log table).</p>
+    <p class="fine">Traced from the sketch and not to scale. Sizes come from the dossier; where the sketch differs, both are shown.</p>
   </figure>
-  <div class="blueprint-notes">
+  <div class="x-plan-side">
     <h3>Explore the layout</h3>
-    <p>Pick a numbered feature to see how the beds and work areas fit together.</p>
-    <div id="hotspots" class="plan-legend" aria-label="Garden features"></div>
-    <div id="hotspot-info" aria-live="polite"></div>
+    <p>Pick a feature to see its size.</p>
+    <div id="hotspots" class="x-feat-list" aria-label="Garden features"></div>
+    <div id="hotspot-info" class="x-feat-info" aria-live="polite"></div>
     <a class="chapter-link" href="#original-plan">See the original sketch <span aria-hidden="true">↗</span></a>
   </div>
 </div></div></section>
-<span class="anchor-alias" id="org" aria-hidden="true"></span><section id="team" class="chapter team" aria-labelledby="team-title"><div class="wrap"><header class="chapter-head" data-reveal><p class="eyebrow">The Team</p><h2 id="team-title">Student leadership, <em>with teachers alongside.</em></h2><p class="chapter-intro">Choose a role to see who does what in the team profiled in the January 2026 dossier.</p></header>
-<div class="team-grid" data-reveal><div><div id="team-diagram"></div></div><article id="role-info" class="role-sheet" aria-live="polite"></article></div>
-<aside class="teacher-note">
-  <h3>How teachers support the club</h3>
-  <p>Activities are planned and led by older students. Teachers help schedule class visits, supervise safety, and connect student leaders with school spaces and resources.</p>
-</aside>
+<span class="anchor-alias" id="org" aria-hidden="true"></span><section id="team" class="chapter team" aria-labelledby="team-title"><div class="wrap"><header class="chapter-head" data-reveal><p class="eyebrow">The Team</p><h2 id="team-title">Student leadership, <em>with teachers alongside.</em></h2><p class="chapter-intro">Pick a role to see who does what.</p></header>
+<div class="x-team" id="team-app" data-reveal></div>
+<div class="x-team-foot"><p>Activities are planned and led by older students. Teachers help schedule class visits, supervise safety and connect leaders with school spaces and resources.</p><a class="button" href="participants.html">Meet the participants <span aria-hidden="true">↗</span></a></div>
 </div></section>
-<span class="anchor-alias" id="join" aria-hidden="true"></span><section id="pathways" class="chapter pathways" aria-labelledby="pathways-title"><div class="wrap"><header class="chapter-head" data-reveal><p class="eyebrow">Pathways</p><h2 id="pathways-title">Find your place <em>in Greenroots.</em></h2></header>
-<div class="routes" data-reveal><div id="routes"></div><article id="route-info" class="route-info" aria-live="polite"></article><div class="quiz"><p class="eyebrow">Optional role guide</p><h3>Find my starting point</h3><button id="quiz-open" type="button" aria-expanded="false" aria-controls="quiz">Open the role guide <span aria-hidden="true">↗</span></button><div id="quiz" hidden></div></div></div></div></section>
+<span class="anchor-alias" id="join" aria-hidden="true"></span><section id="pathways" class="chapter pathways" aria-labelledby="pathways-title"><div class="x-glow" aria-hidden="true"></div><div class="wrap"><header class="chapter-head" data-reveal><p class="eyebrow">Pathways</p><h2 id="pathways-title">Find your place <em>in Greenroots.</em></h2><p class="chapter-intro">Four ways in, each with its own steps.</p></header>
+<div class="x-paths" id="paths-app" data-reveal></div>
+</div></section>
 <section id="club" class="chapter club" aria-labelledby="club-title"><div class="wrap"><header class="chapter-head" data-reveal><p class="eyebrow">The Club</p><h2 id="club-title">One session, <em>from tools out to tools away.</em></h2><p class="chapter-intro">Led by older students and built around learning by doing. Faces are blurred to protect privacy.</p></header>
-<nav class="club-quick" aria-label="Club shortcuts"><a href="#team">Meet the team</a><a href="#pathways">How to join</a><a href="#contact">Visit or sign up</a><a href="#cas">CAS evidence</a></nav>
-<div class="club-mosaic" data-reveal>
-<figure class="m-a"><img src="images/editorial/club-circle.webp" srcset="images/editorial/club-circle-520.webp 520w, images/editorial/club-circle.webp 960w" sizes="(max-width: 700px) 100vw, 40vw" width="960" height="1280" alt="Students and a facilitator seated in a circle on the grass, with faces blurred" loading="lazy" decoding="async"><figcaption><b>1 · Welcome</b>Circle time opens the session.<i class="cas-tag">CAS · Collaboration</i></figcaption></figure>
-<figure class="m-b"><img src="images/editorial/c-seeds.webp" width="960" height="1280" alt="Young hands handling seeds and plant cuttings on a pallet table, seen from above" loading="lazy" decoding="async"><figcaption><b>2 · Create &amp; play</b>Hands-on work with seeds and natural materials.<i class="cas-tag">CAS · New skills</i></figcaption></figure>
-<figure class="m-c"><img src="images/editorial/c-queue.webp" width="1000" height="1172" alt="A line of younger students walking toward the garden work area, seen from behind" loading="lazy" decoding="async"><figcaption><b>3 · Garden work</b>Groups move between stations on the path.<i class="cas-tag">CAS · Service</i></figcaption></figure>
-<figure class="m-d"><img src="images/editorial/club-path.webp" width="720" height="960" alt="A student group beside the garden work tables, with faces blurred" loading="lazy" decoding="async"><figcaption><b>4 · Wrap up</b>From the circle to the beds, then tools away.<i class="cas-tag">CAS · Commitment</i></figcaption></figure>
+<div class="x-mosaic" data-reveal>
+<figure class="m1"><img src="images/editorial/club-circle.webp" srcset="images/editorial/club-circle-520.webp 520w, images/editorial/club-circle.webp 960w" sizes="(max-width: 700px) 100vw, 30vw" width="960" height="1280" alt="Students and a facilitator seated in a circle on the grass, with faces blurred" loading="lazy" decoding="async"><figcaption><b>1 · Welcome</b>Circle time opens the session.</figcaption></figure>
+<figure class="m2"><img src="images/editorial/c-seeds.webp" width="960" height="1280" alt="Young hands handling seeds and plant cuttings on a pallet table, seen from above" loading="lazy" decoding="async"><figcaption><b>2 · Create &amp; play</b>Seeds and natural materials.</figcaption></figure>
+<figure class="m3"><img src="images/editorial/c-class1.webp" width="1280" height="960" alt="Younger students cutting and gluing paper flowers at classroom tables, faces blurred" loading="lazy" decoding="async"><figcaption><b>3 · Make</b>Paper flowers at the classroom tables.</figcaption></figure>
+<figure class="m4"><img src="images/editorial/c-queue.webp" width="1000" height="1172" alt="A line of younger students walking toward the garden work area, seen from behind" loading="lazy" decoding="async"><figcaption><b>4 · Garden work</b>Groups move between stations.</figcaption></figure>
+<figure class="m5"><img src="images/editorial/c-circle2.webp" width="900" height="1200" alt="Younger students seated on the grass with an older leader beside the fence, faces blurred" loading="lazy" decoding="async"><figcaption><b>5 · Wrap up</b>Back to the circle, then tools away.</figcaption></figure>
 </div>
-<div class="club-grid" data-reveal><div><p class="eyebrow">How the club works</p><p>A typical session runs 40–50 minutes. Younger groups are guided through practical garden work and a creative activity by older students, while teachers help schedule and supervise the rotating groups.</p><div class="chips" id="session-steps"></div><div class="session-copy" id="session-info" aria-live="polite"></div></div>
-<article class="club-cas"><p class="eyebrow">Why it counts for CAS</p><h3>Service that repeats every week</h3><p>The club turns a one-off build into ongoing service: planning, leading, teaching and handing over. See how it links to the seven learning outcomes.</p><a class="chapter-link" href="#cas">Read the CAS evidence <span aria-hidden="true">↗</span></a>
-<div class="club-join"><a class="button" href="https://bit.ly/greenrootscollectivesignupform">Join the club ↗</a><a class="button secondary" href="#team">Meet the team</a></div></article></div>
-<div class="club-learning">
+<div class="x-session" data-reveal>
+  <div class="x-session-head"><p class="eyebrow">How the club works</p><p>A session runs 40–50 minutes. Older students lead practical garden work and a creative activity; teachers help schedule and supervise the rotating groups.</p></div>
+  <div class="x-stepper" id="session-app"></div>
+</div>
+<div class="x-learn" data-reveal>
   <h3>What younger students do</h3>
-  <dl>
-    <div><dt>Grow and observe</dt><dd>Plant, water and notice how the beds change from week to week.</dd></div>
-    <div><dt>Return waste to the soil</dt><dd>Add garden waste to the compost and help look after the paths and beds.</dd></div>
-    <div><dt>Make and play</dt><dd>Use natural materials in art activities or practice teamwork in a group challenge.</dd></div>
-  </dl>
+  <div class="x-learn-grid">
+    <article><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42V22M24 22c0-8 6-13 14-13 0 8-5 13-14 13ZM24 28c0-6-4-10-11-10 0 6 4 10 11 10Z"/></svg><h4>Grow and observe</h4><p>Plant, water and notice how the beds change from week to week.</p></article>
+    <article><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 32c0-9 6-16 14-16s14 7 14 16M6 32h36M14 32l2 10h16l2-10M24 16V8"/></svg><h4>Return waste to the soil</h4><p>Add garden waste to the compost and help look after the paths and beds.</p></article>
+    <article><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 38 22 10l6 12 6-6 6 22ZM14 38h24"/></svg><h4>Make and play</h4><p>Use natural materials in art activities or practise teamwork in a group challenge.</p></article>
+  </div>
+</div>
+<div class="x-cas-band" data-reveal>
+  <div><p class="eyebrow">Why it counts for CAS</p><h3>Service that repeats every week.</h3><p>The club turns a one-off build into ongoing service: planning, leading, teaching and handing over.</p></div>
+  <div class="x-cas-actions"><a class="button" href="https://bit.ly/greenrootscollectivesignupform">Join the club <span aria-hidden="true">↗</span></a><a class="button secondary" href="#cas">Read the CAS evidence</a><a class="button secondary" href="#team">Meet the team</a></div>
 </div>
 </div></section>
-<section id="systems" class="chapter systems" aria-labelledby="systems-title"><div class="wrap"><header class="chapter-head" data-reveal><p class="eyebrow">Systems</p><h2 id="systems-title">What keeps it <em>growing.</em></h2></header>
-<div class="split systems-grid" data-reveal><div class="archive-cover"><p class="eyebrow">The handover</p><h3>One session. <em>A whole system behind it.</em></h3><p>Preparation, safe delivery and a record the next group of leaders can pick up.</p><a class="button secondary" href="#library">Browse the library ↗</a></div><dl class="archive-list" id="systems-list"></dl></div></div></section>
+<section id="systems" class="chapter systems" aria-labelledby="systems-title"><div class="wrap"><header class="chapter-head" data-reveal><p class="eyebrow">Systems</p><h2 id="systems-title">What keeps it <em>growing.</em></h2><p class="chapter-intro">The records, agreements and routines behind every session.</p></header>
+<div class="x-sys" data-reveal>
+  <aside class="x-sys-cover"><p class="eyebrow">The handover</p><h3>One session, a whole system behind it.</h3><p>Preparation, safe delivery and a record the next group of leaders can pick up.</p><div class="x-sys-actions"><a class="button" href="https://bit.ly/greenrootscollectiveproposal" target="_blank" rel="noopener">Open the dossier <span aria-hidden="true">↗</span></a><a class="button secondary" href="#library">Browse the library</a></div></aside>
+  <ul class="x-sys-list" id="systems-list"></ul>
+</div></div></section>
 <section id="impact" class="chapter impact" aria-labelledby="impact-title"><div class="wrap"><header class="chapter-head" data-reveal><p class="eyebrow">Impact</p><h2 id="impact-title">What the first garden <em>made possible.</em></h2></header>
-<div class="impact-stage"><figure class="impact-photo"><img src="images/editorial/impact-harvest.webp" width="960" height="720" alt="Vegetable beds with established plants" loading="lazy" decoding="async" ><figcaption>The pilot garden in use</figcaption></figure><div class="metrics" data-reveal><article><strong data-tally="13">13</strong><h3>Beds built</h3><p>Ten small beds and three main beds in the pilot garden.</p></article><article><strong data-tally="600">600+</strong><h3>Reported interactions</h3><p>Encounters with students and staff through sessions and events.</p></article><article><strong data-tally="50">50+</strong><h3>Reported active participants</h3><p>Older-student participants in ESO and Bachillerato.</p></article></div></div>
-<div class="impact-goals">
+<div class="impact-stage"><figure class="impact-photo"><img src="images/editorial/impact-harvest.webp" width="960" height="720" alt="Vegetable beds with established plants" loading="lazy" decoding="async"></figure><div class="metrics" data-reveal><article><strong data-tally="13">13</strong><h3>Beds built</h3><p>Ten small beds and three main beds in the pilot garden.</p></article><article><strong data-tally="600">600+</strong><h3>Reported interactions</h3><p>Encounters with students and staff through sessions and events.</p></article><article><strong data-tally="50">50+</strong><h3>Reported active participants</h3><p>Older-student participants in ESO and Bachillerato.</p></article></div></div>
+<div class="x-sdg" data-reveal>
   <h3>Where the work connects</h3>
-  <dl>
-    <div><dt>SDG 4 · Quality Education</dt><dd>Weekly outdoor sessions give younger students a place to practice what they learn.</dd></div>
-    <div><dt>SDG 13 · Climate Action</dt><dd>Reused timber, composting and hands-on environmental education bring climate awareness into school routines.</dd></div>
-  </dl>
+  <div class="x-sdg-grid">
+    <article class="x-sdg-card"><img src="images/editorial/g17.webp" alt="Rows of raised beds seen from the garden path" loading="lazy" decoding="async"><div><span class="x-sdg-no" aria-hidden="true">4</span><p class="eyebrow">SDG 4</p><h4>Quality Education</h4><p>Weekly outdoor sessions give younger students a place to practise what they learn.</p></div></article>
+    <article class="x-sdg-card"><img src="images/editorial/g22.webp" alt="Squash plants growing in a raised bed beside the path" loading="lazy" decoding="async"><div><span class="x-sdg-no" aria-hidden="true">13</span><p class="eyebrow">SDG 13</p><h4>Climate Action</h4><p>Reused timber, composting and hands-on environmental education bring climate awareness into school routines.</p></div></article>
+  </div>
 </div>
 <p class="fine">Source: January 2026 Proposal &amp; Dossier v2.2, About Greenroots Collective, Garden Project and Results &amp; Metrics.</p></div></section>
 <section id="cas" class="chapter cas" aria-labelledby="cas-title"><div class="wrap"><header class="chapter-head" data-reveal><p class="eyebrow">CAS Evidence</p><h2 id="cas-title">What it took <em>to make it real.</em></h2></header>
-<p class="section-intro">Creativity, Activity and Service in the Greenroots project, adapted from Mazen Choumari’s Proposal &amp; Dossier v2.2.</p>
-<div class="strands" data-reveal>
-<article><img src="images/editorial/p-sketch.webp" width="865" height="1200" alt="The hand-drawn garden plan: a long bed, a central bed, ten small beds, compost and two tables" loading="lazy" decoding="async"><div><h3>Creativity</h3><p>The garden was planned on paper before construction began. Mapping the site made it possible to show school leadership how the beds, paths and work areas could fit.</p><a class="chapter-link" href="#original-plan">See the working sketch ↗</a></div></article>
-<article><img src="images/editorial/cas-compost.webp" width="720" height="960" alt="Compost bin built from recovered pallet wood" loading="lazy" decoding="async"><div><h3>Activity</h3><p>Work on the plot took place after lessons and on free days. Clearing and levelling came first, followed by cutting and sanding salvaged pallet wood for the beds.</p><a class="chapter-link" href="#build">Follow the build ↗</a></div></article>
-<article><img src="images/editorial/sowing-960.webp" srcset="images/editorial/sowing-480.webp 480w, images/editorial/sowing-960.webp 671w" sizes="(max-width: 700px) 100vw, 65vw" width="671" height="426" alt="Hands working together with seedlings" decoding="async" loading="lazy" ><div><h3>Service</h3><p>The garden grew into a weekly club. Sessions were set up so that tools could be prepared, younger groups guided and the space cared for together.</p><a class="chapter-link" href="#club">Walk through a session ↗</a></div></article>
+<p class="section-intro">CAS asks for evidence across Creativity, Activity and Service, and against seven learning outcomes. Here is where each one shows up in Greenroots, adapted from the Proposal &amp; Dossier v2.2.</p>
+<div class="x-cas3" data-reveal>
+  <a href="#original-plan"><b>C</b><span><strong>Creativity</strong>The garden was planned on paper first, so school leadership could see how beds, paths and work areas would fit.</span><i aria-hidden="true">↗</i></a>
+  <a href="#build"><b>A</b><span><strong>Activity</strong>Clearing, levelling, cutting and sanding salvaged pallet wood after lessons and on free days.</span><i aria-hidden="true">↗</i></a>
+  <a href="#club"><b>S</b><span><strong>Service</strong>A weekly club where tools are prepared, younger groups guided and the space cared for together.</span><i aria-hidden="true">↗</i></a>
 </div>
-<h3 class="outcome-title">Seven learning outcomes</h3><div class="outcomes" id="outcomes"></div></div></section>
+<h3 class="outcome-title">The seven learning outcomes</h3>
+<div class="x-outcomes" id="outcomes-app" data-reveal></div>
+</div></section>
 <section id="next" class="chapter next" aria-labelledby="next-title"><div class="wrap"><header class="chapter-head" data-reveal><p class="eyebrow">What’s Next</p><h2 id="next-title">A pilot garden. <em>A model to share.</em></h2><p class="chapter-intro">The dossier describes a proposal for a second school, with a plan, trained leaders and regular sessions.</p></header>
 <div class="split next-spread" data-reveal><figure class="field-print"><img src="images/editorial/garden-path-1280.webp" srcset="images/editorial/garden-path-480.webp 480w, images/editorial/garden-path-960.webp 960w, images/editorial/garden-path-1280.webp 1280w" sizes="(max-width: 700px) 100vw, 65vw" width="1280" height="960" alt="Finished beds following the perimeter of the garden" decoding="async" loading="lazy" ><figcaption>The pilot garden at Agora Madrid</figcaption></figure>
 <div><p>The January 2026 dossier proposes bringing the model to partner schools. Each new site would need local school support, a student team, and training.</p><ol class="timeline"><li><h3>Document the starter model</h3><p>Prepare the garden specifications and student leadership guidance.</p></li><li><h3>Train a partner team</h3><p>Review the site, plan the build and practice running a session.</p></li><li><h3>Learn from the second garden</h3><p>Check what transfers well and what each school needs to adapt.</p></li></ol><details><summary>January 2026 proposal figures</summary><p>The dossier proposed a €475 Essential Kit, a 20% commission model and a €15/month network licence. These figures describe the dated proposal.</p></details></div></div></div></section>
-<section id="gallery" class="chapter gallery" aria-labelledby="gallery-title"><div class="wrap"><header class="chapter-head" data-reveal><p class="eyebrow">Photo Wall</p><h2 id="gallery-title">A closer look <em>at the garden.</em></h2></header>
-<div class="gallery-grid" data-reveal><button class="gallery-photo" type="button"><img src="images/editorial/photo-wall-wide.webp" width="960" height="720" alt="Planted rows and an open path under a blue sky" loading="lazy" decoding="async" ><span>A garden you can walk through</span></button><button class="gallery-photo" type="button"><img src="images/editorial/photo-wall-leaves.webp" width="720" height="960" alt="Close-up of broad leaves growing in a bed" loading="lazy" decoding="async" ><span>Leaves over the edge</span></button><button class="gallery-photo" type="button"><img src="images/editorial/bench-1000.webp" width="860" height="572" alt="Benches beside the growing beds in low sunlight" loading="lazy" decoding="async" ><span>At the end of the day</span></button><button class="gallery-photo" type="button"><img src="images/editorial/photo-wall-bed.webp" width="720" height="960" alt="A narrow bed of leafy plants" loading="lazy" decoding="async" ><span>A closer look at the beds</span></button><button class="gallery-photo" type="button"><img src="images/editorial/tomatoes-1000.webp" width="720" height="900" alt="Tomato plants tied to stakes" loading="lazy" decoding="async" ><span>Plants in growth</span></button></div></div></section>
-<section id="library" class="chapter library" aria-labelledby="library-title"><div class="wrap"><header class="chapter-head" data-reveal><p class="eyebrow">Library</p><h2 id="library-title">The documents <em>behind the work.</em></h2></header>
-<div class="ribbon" aria-hidden="true"><div><span>Garden schematic</span><i>✦</i><span>Original proposal</span><i>✦</i><span>MBA League proposal</span><i>✦</i><span>Proposal &amp; Dossier v2.2</span><i>✦</i><span>Handbooks, templates &amp; agreements</span><i>✦</i><span>Garden schematic</span><i>✦</i><span>Original proposal</span><i>✦</i><span>MBA League proposal</span><i>✦</i><span>Proposal &amp; Dossier v2.2</span><i>✦</i><span>Handbooks, templates &amp; agreements</span><i>✦</i></div></div>
-<p class="library-intro">Working plans, public proposals and the dossier cited throughout the showcase.</p>
-<div class="library-shelf"><a class="doc forest" href="#garden-plan"><span class="doc-no">01</span><strong>Garden schematic</strong><span class="doc-meta">Public overview · 13 beds, paths, compost and work tables</span><i class="doc-go" aria-hidden="true">↗</i></a><a class="doc gold" href="https://www.canva.com/design/DAGh6TijuFc/ZqWpeyjVLQ1OMlS5yqWLtQ/view" target="_blank" rel="noopener"><span class="doc-no">02</span><strong>Original proposal</strong><span class="doc-meta">Historical reference</span><i class="doc-go" aria-hidden="true">↗</i></a><a class="doc sage" href="https://www.canva.com/design/DAG9lS63Mo0/CurEvSZNqVo3SgeOmZHXsg/view" target="_blank" rel="noopener"><span class="doc-no">03</span><strong>MBA League proposal</strong><span class="doc-meta">Historical reference</span><i class="doc-go" aria-hidden="true">↗</i></a><div class="doc cream"><span class="doc-no">04</span><strong>Proposal &amp; Dossier v2.2</strong><span class="doc-meta">January 2026 · Garden and Club §§ 2.2–2.4, Results § 4.1, Teachers § 4.2, Expansion § 6</span><i class="doc-go" aria-hidden="true">●</i></div><a class="doc forest" href="mailto:greenrootscollectiveorg@gmail.com"><span class="doc-no">05</span><strong>Handbooks, templates &amp; agreements</strong><span class="doc-meta">Controlled access · contact Greenroots for partner enquiries</span><i class="doc-go" aria-hidden="true">↗</i></a></div></div></section>
+<section id="gallery" class="chapter gallery" aria-labelledby="gallery-title"><div class="wrap"><header class="chapter-head" data-reveal><p class="eyebrow">Photo Wall</p><h2 id="gallery-title">A closer look <em>at the garden.</em></h2><p class="chapter-intro">Two rows drifting in opposite directions. Hover or tap a photo to hold it.</p></header></div>
+<div class="x-wall" id="wall">
+  <div class="x-wall-row" data-dir="left"><div class="x-wall-track"><button class="gallery-photo" type="button" data-cap="Beds beside the coloured fence"><img src="images/editorial/g15.webp" width="1280" height="960" alt="Raised beds and a path beside the coloured fence and the school building" loading="lazy" decoding="async"><span>Beds beside the coloured fence</span></button><button class="gallery-photo" type="button" data-cap="Leaves over the edge"><img src="images/editorial/g16.webp" width="1280" height="960" alt="Dense plants in a raised bed below the hedge" loading="lazy" decoding="async"><span>Leaves over the edge</span></button><button class="gallery-photo" type="button" data-cap="Rows from the path"><img src="images/editorial/g17.webp" width="1280" height="960" alt="Rows of raised beds seen from the garden path" loading="lazy" decoding="async"><span>Rows from the path</span></button><button class="gallery-photo" type="button" data-cap="Planted rows in the sun"><img src="images/editorial/g18.webp" width="1280" height="960" alt="Planted rows and an open path under a blue sky" loading="lazy" decoding="async"><span>Planted rows in the sun</span></button><button class="gallery-photo" type="button" data-cap="A squash in flower"><img src="images/editorial/g19.webp" width="960" height="1280" alt="A large squash plant with yellow flowers in a raised bed" loading="lazy" decoding="async"><span>A squash in flower</span></button><button class="gallery-photo" type="button" data-cap="Tomatoes in their bed"><img src="images/editorial/g20.webp" width="960" height="1280" alt="Tomato plants growing in a pallet-wood bed" loading="lazy" decoding="async"><span>Tomatoes in their bed</span></button><button class="gallery-photo" type="button" data-cap="The hedge and the beds"><img src="images/editorial/g21.webp" width="960" height="1280" alt="Tomatoes against the tall green hedge" loading="lazy" decoding="async"><span>The hedge and the beds</span></button></div></div>
+  <div class="x-wall-row" data-dir="right"><div class="x-wall-track"><button class="gallery-photo" type="button" data-cap="Squash in a long bed"><img src="images/editorial/g22.webp" width="960" height="1280" alt="A long raised bed of squash and other plants" loading="lazy" decoding="async"><span>Squash in a long bed</span></button><button class="gallery-photo" type="button" data-cap="Pallet edging and gravel"><img src="images/editorial/g23.webp" width="1280" height="960" alt="Raised beds with a worn timber edge beside a gravel path" loading="lazy" decoding="async"><span>Pallet edging and gravel</span></button><button class="gallery-photo" type="button" data-cap="A corner bed under the pines"><img src="images/editorial/g24.webp" width="960" height="1280" alt="A squash plant growing in a corner bed under pines" loading="lazy" decoding="async"><span>A corner bed under the pines</span></button><button class="gallery-photo" type="button" data-cap="Staked tomatoes"><img src="images/editorial/g25.webp" width="1280" height="960" alt="Tomato plants tied to canes in a bed" loading="lazy" decoding="async"><span>Staked tomatoes</span></button><button class="gallery-photo" type="button" data-cap="A pepper plant in dark soil"><img src="images/editorial/g26.webp" width="1280" height="960" alt="A row of pepper plants in dark soil" loading="lazy" decoding="async"><span>A pepper plant in dark soil</span></button><button class="gallery-photo" type="button" data-cap="The path between the beds"><img src="images/editorial/g27.webp" width="960" height="1280" alt="A gravel path between raised beds in low sun" loading="lazy" decoding="async"><span>The path between the beds</span></button><button class="gallery-photo" type="button" data-cap="Paper flowers in class"><img src="images/editorial/c-class1.webp" width="1280" height="960" alt="Younger students making paper flowers at classroom tables, faces blurred" loading="lazy" decoding="async"><span>Paper flowers in class</span></button></div></div>
+</div></section>
+<section id="library" class="chapter library" aria-labelledby="library-title"><div class="wrap"><header class="chapter-head" data-reveal><p class="eyebrow">Library</p><h2 id="library-title">The documents <em>behind the work.</em></h2><p class="chapter-intro">The dossier, the plans and the handbooks that make the project repeatable.</p></header></div>
+<div class="ribbon" aria-hidden="true"><div><span>Proposal &amp; Dossier v2.2</span><i>✦</i><span>Garden schematic</span><i>✦</i><span>Team handbooks</span><i>✦</i><span>Original proposal</span><i>✦</i><span>MBA League proposal</span><i>✦</i><span>Proposal &amp; Dossier v2.2</span><i>✦</i><span>Garden schematic</span><i>✦</i><span>Team handbooks</span><i>✦</i><span>Original proposal</span><i>✦</i><span>MBA League proposal</span><i>✦</i></div></div>
+<div class="wrap">
+  <a class="x-lib-feature" href="https://bit.ly/greenrootscollectiveproposal" target="_blank" rel="noopener">
+    <span class="x-lib-badge">Core document</span>
+    <strong>Proposal &amp; Dossier v2.2</strong>
+    <span class="x-lib-meta">January 2026 · the full account of the garden, the club, the team, the results and the expansion plan</span>
+    <span class="x-lib-go">Open the dossier <i aria-hidden="true">↗</i></span>
+    <span class="x-lib-art" aria-hidden="true"></span>
+  </a>
+  <div class="x-lib-grid">
+    <a class="doc d1" href="#garden-plan"><span class="doc-no">01</span><strong>Garden schematic</strong><span class="doc-meta">Traced plan with 13 beds, paths, compost and work tables</span><i class="doc-go" aria-hidden="true">↗</i></a>
+    <a class="doc d2" href="https://www.canva.com/design/DAGh6TijuFc/ZqWpeyjVLQ1OMlS5yqWLtQ/view" target="_blank" rel="noopener"><span class="doc-no">02</span><strong>Original proposal</strong><span class="doc-meta">Early version, kept for reference only</span><i class="doc-go" aria-hidden="true">↗</i></a>
+    <a class="doc d3" href="https://www.canva.com/design/DAG9lS63Mo0/CurEvSZNqVo3SgeOmZHXsg/view" target="_blank" rel="noopener"><span class="doc-no">03</span><strong>MBA League proposal</strong><span class="doc-meta">Competition version, kept for reference only</span><i class="doc-go" aria-hidden="true">↗</i></a>
+    <a class="doc d4" href="https://github.com/greenrootscollective" target="_blank" rel="noopener"><span class="doc-no">04</span><strong>GitHub documentation</strong><span class="doc-meta">Templates, blueprints and contracts · licensed access</span><i class="doc-go" aria-hidden="true">↗</i></a>
+    <a class="doc d5" href="https://bit.ly/greenrootscollectivesignupform" target="_blank" rel="noopener"><span class="doc-no">05</span><strong>Sign-up form</strong><span class="doc-meta">For ESO and Bachillerato participants</span><i class="doc-go" aria-hidden="true">↗</i></a>
+    <a class="doc d6" href="https://www.instagram.com/greenroots.collective/" target="_blank" rel="noopener"><span class="doc-no">06</span><strong>Instagram</strong><span class="doc-meta">@greenroots.collective</span><i class="doc-go" aria-hidden="true">↗</i></a>
+  </div>
+  <div class="x-handbooks">
+    <p class="eyebrow">The official handbooks</p>
+    <ul>
+      <li><a href="https://github.com/greenrootscollective" target="_blank" rel="noopener"><b>OBH</b>Organization Background</a></li>
+      <li><a href="https://github.com/greenrootscollective" target="_blank" rel="noopener"><b>AMTH</b>Admin Management Team</a></li>
+      <li><a href="https://github.com/greenrootscollective" target="_blank" rel="noopener"><b>AOTH</b>Admin Operations Team</a></li>
+      <li><a href="https://github.com/greenrootscollective" target="_blank" rel="noopener"><b>GTH</b>Garden Technical</a></li>
+      <li><a href="https://github.com/greenrootscollective" target="_blank" rel="noopener"><b>CAH</b>Club Activities</a></li>
+      <li><a href="https://github.com/greenrootscollective" target="_blank" rel="noopener"><b>PMH</b>Participants Members</a></li>
+      <li><a href="https://github.com/greenrootscollective" target="_blank" rel="noopener"><b>TSH</b>Teachers Supervisors</a></li>
+      <li><a href="https://github.com/greenrootscollective" target="_blank" rel="noopener"><b>LPH</b>Legal Policy</a></li>
+      <li><a href="https://github.com/greenrootscollective" target="_blank" rel="noopener"><b>FRH</b>Finance Resources</a></li>
+      <li><a href="https://github.com/greenrootscollective" target="_blank" rel="noopener"><b>RGH</b>Replication Guide</a></li>
+    </ul>
+    <p class="fine">The handbooks are delivered to partner schools with a Greenroots network licence. The GitHub organisation is the hub for them.</p>
+  </div>
+</div></section>
 <section id="contact" class="chapter contact" aria-labelledby="contact-title"><div class="wrap"><header class="chapter-head" data-reveal><p class="eyebrow">Visit & Join</p><h2 id="contact-title">See what’s growing. <em>Come dig in.</em></h2><p class="chapter-intro">Arrange a visit, ask about bringing a class, or find out how to volunteer.</p></header>
-<div class="split campaign" data-reveal><div>
-<h3>At Agora Madrid International School</h3>
-<p>Older students can ask to join the weekly rota. For kindergarten and primary classes, teachers coordinate visits with the Greenroots team.</p><div class="contact-actions"><a class="button" href="https://bit.ly/greenrootscollectivesignupform">Join the club ↗</a><a class="button secondary" href="https://bit.ly/greenrootscollective-amis">Visit the project ↗</a></div><p><a href="mailto:greenrootscollectiveorg@gmail.com">Contact Greenroots Collective</a></p></div><figure class="poster"><img src="images/editorial/p-poster.webp" width="720" height="914" alt="Greenroots Collective Visit Us poster with a QR code" decoding="async" loading="lazy" ><figcaption>Visit Us · Greenroots Collective</figcaption></figure></div></div></section>
+<div class="x-contact" data-reveal>
+  <div class="x-contact-copy">
+    <h3>At Agora Madrid International School</h3>
+    <p>Older students can ask to join the weekly rota. For kindergarten and primary classes, teachers coordinate visits with the Greenroots team.</p>
+    <div class="contact-actions"><a class="button" href="https://bit.ly/greenrootscollectivesignupform">Join the club <span aria-hidden="true">↗</span></a><a class="button secondary" href="https://bit.ly/greenrootscollective-amis">Visit the project <span aria-hidden="true">↗</span></a></div>
+    <ul class="x-contact-links"><li><a href="mailto:greenrootscollectiveorg@gmail.com">greenrootscollectiveorg@gmail.com</a></li><li><a href="https://www.instagram.com/greenroots.collective/" target="_blank" rel="noopener">@greenroots.collective</a></li></ul>
+  </div>
+  <div class="x-posters" aria-label="Where the posters appear">
+    <figure class="pz1"><img src="images/editorial/p-join.webp" width="410" height="466" alt="The Greenroots Join Us poster with a QR code on a school notice board" loading="lazy" decoding="async"><figcaption>On the notice board</figcaption></figure>
+    <figure class="pz2"><img src="images/editorial/p-fence.webp" width="900" height="1200" alt="A Scan here sign fixed to the coloured garden fence" loading="lazy" decoding="async"><figcaption>On the garden fence</figcaption></figure>
+    <figure class="pz3"><img src="images/editorial/p-flyers.webp" width="960" height="1040" alt="A stack of Scan here flyers with a QR code" loading="lazy" decoding="async"><figcaption>Handed out as flyers</figcaption></figure>
+  </div>
+</div></div></section>
 </main>
 <a class="mobile-cta" href="#contact" aria-label="Visit and join Greenroots">Visit &amp; join <span aria-hidden="true">↗</span></a>
-<audio id="soundtrack" loop preload="none"><source src="audio/soundtrack.mp3" type="audio/mpeg"></audio>
+<audio id="soundtrack" preload="none" src="audio/soundtrack.mp3"></audio>
 <p id="music-status" role="status" hidden></p>
 <footer class="site-footer">
+  <div class="x-foot-glow" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-identity">
+    <div class="x-foot-top">
+      <div class="x-foot-id">
         <a class="brand" href="#home"><img src="images/editorial/greenroots-mark.webp" width="180" height="180" alt="" loading="lazy"><span>Greenroots Collective <small>Planting seeds, growing change</small></span></a>
         <p>A student-built garden and weekly club at Agora Madrid International School.</p>
-        <a class="footer-contact" href="mailto:greenrootscollectiveorg@gmail.com">Email Greenroots <span aria-hidden="true">↗</span></a>
+        <div class="x-foot-social"><a href="mailto:greenrootscollectiveorg@gmail.com">Email</a><a href="https://www.instagram.com/greenroots.collective/" target="_blank" rel="noopener">Instagram</a><a href="https://github.com/greenrootscollective" target="_blank" rel="noopener">GitHub</a></div>
       </div>
-      <nav aria-label="Project links"><h2>Explore</h2><a href="#gap">Our story</a><a href="#build">Build log</a><a href="#garden">The garden</a><a href="#team">The team</a><a href="#club">The club</a></nav>
+      <nav aria-label="The story"><h2>The story</h2><a href="#gap">The story</a><a href="#origin">Founding log</a><a href="#build">Build log</a><a href="#garden">The garden</a></nav>
+      <nav aria-label="The people"><h2>The people</h2><a href="#team">The team</a><a href="participants.html">Participants</a><a href="#pathways">Pathways</a><a href="#club">The club</a></nav>
       <nav aria-label="Evidence and resources"><h2>Evidence</h2><a href="#impact">Impact</a><a href="#cas">CAS evidence</a><a href="#gallery">Photo wall</a><a href="#library">Library</a></nav>
-      <nav aria-label="Participation links"><h2>Take part</h2><a href="#contact">Visit the garden</a><a href="#pathways">Find your role</a><a href="#next">Partner schools</a></nav>
-    </div>
-    <div class="footer-base"><span>Greenroots Collective · Agora Madrid</span><a href="#home">Back to top ↑</a></div>
+          </div>
+    <a class="button x-foot-cta" href="#contact">Visit &amp; join <span aria-hidden="true">↗</span></a>
+    <div class="footer-base"><span>© Greenroots Collective · Agora Madrid International School · Content adapted from the Proposal &amp; Dossier v2.2</span><a href="#home">Back to top ↑</a></div>
   </div>
   <div class="footer-wordmark" aria-hidden="true"><span>GREENROOTS</span><span>COLLECTIVE</span></div>
 </footer>

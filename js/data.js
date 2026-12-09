@@ -1,67 +1,72 @@
 // Content adapted from Greenroots Collective Proposal & Dossier v2.2.
 window.GRC = {
-  /* ---------- roles ---------- */
+  dossier: 'https://bit.ly/greenrootscollectiveproposal',
+  signup: 'https://bit.ly/greenrootscollectivesignupform',
+
+  /* ---------- roles: [tier, title, one line, duties, image, alt, caption] ---------- */
   roles: {
-    dir:  ['Leadership', 'Executive Director', 'Founder. Sets the mission, designs the structure and approves every key decision.', ['Approves projects, partnerships and club operations', 'Writes the internal contracts and terms', 'Represents GRC to school leadership'], 'portrait'],
-    prog: ['Management team', 'Program Coordinator', 'Plans the activities and turns creative ideas into meaningful learning experiences.', ['Builds and standardises session plans', 'Creates engaging presentations', 'Prepares educational materials'], 'lesson'],
-    gard: ['Management team', 'Garden Coordinator', 'Looks after the garden itself.', ['Manages garden activities and maintenance', 'Designs layout and improvements', 'Keeps the space organised, clean and fun to learn in'], 'tomatoes'],
-    tech: ['Management team', 'Tech Coordinator', 'Runs the digital side of the organisation.', ['Manages online tasks and digital tools', 'Handles sign-ups and attendance', 'Supports presentations and communications'], 'session'],
-    ops:  ['Operations team', 'Operations Leader', 'Makes sure everything is ready before the class arrives.', ['Prepares all session materials in advance', 'Manages supplies and equipment', 'Helps with set-up and clean-up'], 'frames'],
-    gl:   ['Operations team', 'Garden Leader', 'Keeps garden sessions flowing.', ['Supports activity flow and timing', 'Guides groups during tasks', 'Makes every gardening programme engaging'], 'watering'],
-    sl:   ['Operations team', 'Sessions Leader', 'Supports students directly during sessions.', ['Assists with club sessions', 'Keeps an eye on the group', 'Maintains a calm, organised environment'], 'circle'],
-    rl:   ['Operations team', 'Relations Leader', 'The friendly voice of the session.', ['Presents activities and explains tasks', 'Supports communication with students', 'Encourages real participation and keeps energy up'], 'talk'],
-    part: ['Community', 'ESO & Bachillerato participants', 'Join through the sign-up form. The volunteer workforce and the pool of future leaders.', ['Support sessions and guide younger students', 'Volunteer at least once a week', 'Can grow into Management or Operations roles'], 'kids'],
-    prim: ['Community', 'Primary members', 'Kindergarten and Grades 1–6. The main members who learn in the garden.', ['Visit through their class and teachers', 'Rotate weekly so every child returns', 'Supported by ESO and Bachillerato leaders'], 'kneel']
+    dir:  ['Leadership', 'Executive Director', 'Sets the mission, designs the structure and approves every key decision.', ['Approves projects and partnerships', 'Writes the internal agreements', 'Speaks for GRC to school leadership'], 'm-mazen', 'Mazen Choumari standing behind a stack of salvaged pallets in the garden', 'Mazen Choumari · Executive Director'],
+    prog: ['Management team', 'Program Coordinator', 'Turns creative ideas into sessions younger students enjoy.', ['Builds session plans', 'Creates presentations', 'Prepares learning materials'], 'c-seeds', 'Hands handling seeds and cuttings on a pallet table', 'Session materials, hands on'],
+    gard: ['Management team', 'Garden Coordinator', 'Looks after the garden itself.', ['Garden activities and upkeep', 'Layout and improvements', 'A space that stays tidy and fun'], 'g20', 'Tomato plants in a raised pallet-wood bed', 'The beds in full growth'],
+    tech: ['Management team', 'Tech Coordinator', 'Runs the digital side of the organisation.', ['Sign-ups and attendance', 'Online tools and records', 'Presentations and posters'], 'p-join', 'The Join Us poster with a QR code on a school notice board', 'Sign-up posters with a QR code'],
+    ops:  ['Operations team', 'Operations Leader', 'Makes sure everything is ready before the class arrives.', ['Prepares session materials', 'Manages supplies and equipment', 'Set-up and clean-up'], 'm-amgad', 'Amgad Almoutaz lifting a pallet on the grass', 'Amgad Almoutaz · Operations Leader'],
+    gl:   ['Operations team', 'Garden Leader', 'Keeps garden sessions flowing.', ['Activity flow and timing', 'Guides groups through tasks', 'Keeps gardening engaging'], 'sowing-960', 'Hands working together with seedlings', 'Working the beds together'],
+    sl:   ['Operations team', 'Sessions Leader', 'Supports younger students directly during sessions.', ['Assists with club sessions', 'Keeps an eye on the group', 'A calm, organised space'], 'club-circle', 'A circle of younger students on the grass with faces blurred', 'Circle time on the grass'],
+    rl:   ['Operations team', 'Relations Leader', 'The friendly voice of the session.', ['Presents activities', 'Explains tasks clearly', 'Keeps participation and energy up'], 'club-path', 'A student group beside the garden work tables with faces blurred', 'Welcoming a group to the beds'],
+    part: ['Community', 'ESO & Bachillerato participants', 'Join through the sign-up form: the volunteers and the future leaders.', ['Support sessions', 'Volunteer at least once a week', 'Can grow into leadership roles'], 'm-chengji', 'Chengji Zhao smiling beside a recycling bin', 'Chengji Zhao · Member'],
+    prim: ['Community', 'Primary members', 'Kindergarten to Grade 6: the members who learn in the garden.', ['Visit with their class and teacher', 'Rotate weekly', 'Guided by older students'], 'c-class2', 'Primary students holding up paper flower artworks, faces blurred', 'Younger students making and playing']
   },
 
-  /* ---------- pathways ---------- */
+  /* ---------- pathways: [title, tag, summary, steps, image, alt] ---------- */
   pathways: [
-    ['Management team',
-      'The strategic core. Normally four to five students and there is no public form. The Executive Director selects members directly for integrity, long-term commitment, timetable fit and the ability to represent GRC professionally.',
-      ['Invitation only: no application form', 'Long-term commitment, one to two years', 'Sign a physical agreement with an early-exit clause', 'Direct accountability to the Director']],
-    ['Operations team',
-      'The technical backbone. Candidates come from experienced club members who have shown reliability. Places are limited to around four or five students.',
-      ['Prove reliability as a club member', 'Face-to-face talk with the Director', 'Sign a physical agreement', 'Shadow the current role for two weeks before stepping up']],
-    ['ESO / Bach member',
-      'Open to older students through the official online sign-up form, shared on the website, in presentations and on posters.',
-      ['Fill in the form: name, year, tutor, email, availability', 'Accept the terms of participation', 'Management reviews capacity and confirms a place', 'Join the weekly session rota']],
-    ['Primary class',
-      'Younger students join through teachers and the timetable instead of individual applications. All agreements and decisions stay with older students.',
-      ['Class visit scheduled in advance', 'Teacher accompanies the class', 'ESO and Bach leaders run the session', 'Every class rotates through the term']]
+    ['Management team', 'By invitation', 'Four to five students, chosen directly by the Executive Director.',
+      ['No public form: invitation only', 'One to two years of commitment', 'A signed agreement with an early-exit clause', 'Direct accountability to the Director'], 'p-papers', 'Printed team member agreements laid out beside a laptop'],
+    ['Operations team', 'By reliability', 'Experienced club members who have shown they can be relied on.',
+      ['Prove reliability as a club member', 'A face-to-face talk with the Director', 'A signed agreement', 'Two weeks shadowing the current role'], 'm-amgad', 'Amgad Almoutaz lifting a pallet on the grass'],
+    ['ESO / Bach member', 'Open sign-up', 'Open to older students through the official online form.',
+      ['Fill in the form: year, tutor, availability', 'Accept the terms of participation', 'Management confirms a place', 'Join the weekly rota'], 'p-join', 'The Join Us poster with a QR code'],
+    ['Primary class', 'Through teachers', 'Younger students join through their teachers and the timetable.',
+      ['A class visit is scheduled', 'The teacher comes along', 'Older leaders run the session', 'Every class rotates through the term'], 'c-circle2', 'A circle of younger students on the grass, faces blurred']
   ],
 
   /* ---------- club session ---------- */
   session: [
-    ['Prepare', 'Management picks the focus of the week and operations leaders arrive early to set up tools, materials and the space.', 'frames'],
-    ['Welcome', 'Leaders greet the class, split them into small groups and explain the tasks. Older volunteers guide and model behaviour.', 'talk'],
-    ['Garden work', 'Watering, composting, tidying beds and paths and seasonal planting or harvesting, so children see the results of their work.', 'watering'],
-    ['Create & play', 'Environmental art with natural materials, games, team challenges, short videos or a mini presentation linked to the week.', 'lesson'],
-    ['Wrap up', 'Everyone helps clean the tools and area. Leaders record what was done and what is needed next week.', 'circle']
+    ['Prepare', 'Management picks the focus of the week. Operations leaders arrive early to set out tools, materials and the space.'],
+    ['Welcome', 'The class is greeted, split into small groups and given the tasks. Older volunteers guide and model good habits.'],
+    ['Garden work', 'Watering, composting, tidying beds and paths, then planting or harvesting, so every child sees the results.'],
+    ['Create & play', 'Environmental art with natural materials, team challenges, short videos or a mini presentation.'],
+    ['Wrap up', 'Tools and area are cleaned together. Leaders record what was done and what next week needs.']
   ],
 
-  classes: ['Kinder', '1º A', '1º B', '2º A', '2º B', '3º A', '3º B', '4º A', '4º B', '5º A', '5º B', '6º A', '6º B'],
-
-  /* ---------- systems ---------- */
+  /* ---------- systems: [no, title, text, link label, href] ---------- */
   systems: [
-    ['01', 'Sign-ups', 'One online form for every member, with year, tutor, email and availability.', 'w2'],
-    ['02', 'Attendance', 'A central record of who came, who was away and who covers when someone is missing.', 'w2'],
-    ['03', 'Session plans', 'Every session is written down before it happens, so any trained leader can run it.', 'w2'],
-    ['04', 'Agreements', 'Team Member Agreements with an early-exit process, signed before anyone leads.', 'w3'],
-    ['05', 'Recognition', 'Lanyards and certificates reward long-term commitment instead of one-off attendance.', 'w3'],
-    ['06', 'The garden plan', 'The working sketch records bed positions, paths, compost and work tables.', 'w2'],
-    ['07', 'Budget', 'The dossier lists an estimated €306.59 for the pilot, including soil, fasteners, seeds and stakes.', 'w2'],
-    ['08', 'Hand-over', 'New leaders shadow for two weeks, so no single person is the system.', 'w2']
+    ['01', 'Sign-ups', 'One online form for every member, with year, tutor, email and availability.', 'Open the sign-up form', 'https://bit.ly/greenrootscollectivesignupform'],
+    ['02', 'Attendance', 'A central record of who came, who was away and who covers.', 'Read it in the dossier', 'https://bit.ly/greenrootscollectiveproposal'],
+    ['03', 'Session plans', 'Every session is written down first, so any trained leader can run it.', 'See the club chapter', '#club'],
+    ['04', 'Agreements', 'Team Member Agreements with an early-exit process, signed before anyone leads.', 'Read the pathways', '#pathways'],
+    ['05', 'Recognition', 'Lanyards and certificates reward long-term commitment, not one-off attendance.', 'Read it in the dossier', 'https://bit.ly/greenrootscollectiveproposal'],
+    ['06', 'The garden plan', 'The working sketch records bed positions, paths, compost and work tables.', 'Open the garden plan', '#garden-plan'],
+    ['07', 'Budget', 'An estimated €306.59 for the pilot: soil, fasteners, seeds and stakes.', 'Budget in the dossier', 'https://bit.ly/greenrootscollectiveproposal'],
+    ['08', 'Hand-over', 'New leaders shadow for two weeks, so no single person is the system.', 'Browse the library', '#library']
   ],
 
-  /* ---------- CAS ---------- */
+  /* ---------- CAS outcomes: [title, text, evidence anchor, evidence label, image, alt] ---------- */
   outcomes: [
-    ['Identify own strengths and develop areas for growth', 'Founding GRC meant learning to lead, delegate and handle pressure. Strengths: planning and organising. Growth area: trusting others to carry work instead of doing everything alone.'],
-    ['Demonstrate that challenges have been undertaken, developing new skills', 'Building a garden from pallets, running weekly sessions for young children, designing a website and writing agreements were all new skills.'],
-    ['Demonstrate how to initiate and plan a CAS experience', 'Weeks of proposals, a mapped site, meetings with school leadership, a budget of about €306 and a timeline, all before construction started.'],
-    ['Show commitment to and perseverance in CAS experiences', 'The build ran across a full school year, through weather, exam periods and changing team members.'],
-    ['Demonstrate the skills and recognise the benefits of working collaboratively', 'Thirteen beds, two teams and one club, all run with the work divided, cover arranged when someone was missing and roles handed over.'],
-    ['Engage with issues of global significance', 'SDG 13 Climate Action and SDG 4 Quality Education, worked on locally: green space, food growing and environmental education.'],
-    ['Recognise and consider the ethics of choices and actions', 'The project reused pallets and planned paths so younger students could work safely. The dossier documents teacher supervision and why the paths keep foot traffic away from the beds.']
+    ['Identify own strengths and develop areas for growth', 'Founding GRC meant learning to lead, delegate and handle pressure. Strengths: planning and organising. Growth area: trusting others to carry work.', 'origin', 'Founding Log', 'm-mazen', 'Mazen Choumari behind a stack of salvaged pallets'],
+    ['Undertake challenges and develop new skills', 'Building a garden from pallets, running weekly sessions for young children, designing a website and writing agreements were all new.', 'build', 'Build Log', 'm-amgad', 'Amgad Almoutaz lifting a pallet'],
+    ['Initiate and plan a CAS experience', 'Weeks of proposals, a mapped site, meetings with school leadership, a budget of about €306 and a timeline, all before construction started.', 'build', 'The original sketch', 'p-sketch', 'The hand-drawn garden plan'],
+    ['Show commitment and perseverance', 'The build ran across a full school year, through weather, exam periods and changing team members.', 'garden', 'The finished garden', 'g23', 'Raised beds with a worn timber edge beside a gravel path'],
+    ['Work collaboratively', 'Thirteen beds, two teams and one club, with the work divided, cover arranged when someone was missing and roles handed over.', 'team', 'The team', 'club-path', 'A student group beside the work tables, faces blurred'],
+    ['Engage with issues of global significance', 'SDG 13 Climate Action and SDG 4 Quality Education, worked on locally through green space, food growing and environmental education.', 'impact', 'Impact', 'g17', 'Rows of raised beds seen from the path'],
+    ['Consider the ethics of choices and actions', 'Reused pallets, safe paths for younger students, teacher supervision and signs that keep foot traffic off the beds.', 'club', 'The club', 'p-fence', 'A caution sign on the grass beside the garden fence']
   ],
 
+  /* ---------- garden plan features: [title, dimensions, note] ---------- */
+  garden: {
+    central: ['Central bed', ['4.3 m long', '60 cm wide', '15 cm high'], 'Dossier measurements. The notebook sketch gives about 4 m.'],
+    side: ['Long side beds', ['5.6 m + 5.8 m', 'almost 70 cm wide'], 'Dossier: two beds. The sketch draws one bed of about 11.4 m, 90 cm wide.'],
+    small: ['Small beds', ['10 beds', '≈ 1.2 m × 60 cm', '15 cm high'], 'Aligned in rows to leave clear walking paths.'],
+    compost: ['Compost bin', ['Heavy-duty bin'], 'Turns garden waste into new soil. The dossier gives no size.'],
+    tables: ['Work tables', ['2 tables', 'shelves underneath'], 'A potting and workshop zone. The dossier gives no size.']
+  }
 };

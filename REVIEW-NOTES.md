@@ -23,3 +23,12 @@ Open items for Mazen to confirm before launch. Public pages avoid "to be confirm
 - Garden stages: GRC1-04 (23.58.53.jpeg), GRC1-36 (23.59.00 (19).jpeg, cropped to drop the warning sign), GRC3-04 (23.59.06 (33).jpeg).
 - Build Log: GRC1-27 (23.59.00 (10)), GRC1-29 (23.59.00 (12)), GRC1-14 (23.58.56 (8)), GRC1-21 (23.59.00 (4)), GRC1-28 (23.59.00 (11)), GRC1-38 (23.59.00 (21)), GRC2-04 (23.59.01 (1)), GRC1-32 (23.59.00 (15)), GRC1-34 (23.59.00 (17)), GRC2-31 (23.59.06 (19)).
 - Club: GRC2-33 (23.59.06 (21)), GRC2-35 (23.59.06 (23)); club-circle and club-path were already blurred.
+
+## Round 3 (v3 redesign) – items for review
+- New photos from GRC_CAS.zip: six labelled member portraits show faces (approved); all other people in other photos stay blurred. Zip images not used: Eco-flag group, lanyards with names, two others; the laptop shot is used only as "papers".
+- Chengji's portrait: identity in the three-person photo assumed to be the smiling front person – please confirm.
+- Poster crop (p-join) cut above the email strip; ID-card names cropped.
+- Restricted internal links (mainframe, admin timetable, group-selection form) deliberately not published; handbooks link to the GitHub organisation (licensed access).
+- Dossier has no dimensions for compost/tables, so only central bed, long beds and small beds carry measurements.
+- Open: budget figure (€306.59) and unresolved dates still need confirming; not shown as final.
+- Music: soundtrack.mp3 → -2 → -3 → -4 → loop (about 24 MB total); plays only on press.

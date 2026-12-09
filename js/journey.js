@@ -16,7 +16,7 @@
 
   // Act cards: the story in five parts
   const acts = [
-    ['gap', 'I', 'Why we started', 'A bare corner of campus, and an idea that students could <em>do something</em> with it.', '02–03'],
+    ['gap', 'I', 'Why it started', 'A bare corner of campus, and an idea that students could <em>do something</em> with it.', '02–03'],
     ['build', 'II', 'The making', 'A notebook sketch, salvaged pallets and a lot of soil, then <em>a garden.</em>', '04–05'],
     ['team', 'III', 'The people', 'Leaders, pathways and a weekly club where <em>older students teach younger ones.</em>', '06–09'],
     ['impact', 'IV', 'The proof', 'What the garden made possible, and the CAS evidence <em>behind it.</em>', '10–11'],
@@ -31,7 +31,7 @@
     const card = document.createElement('div');
     card.className = 'act-card';
     card.setAttribute('aria-hidden', 'true');
-    card.innerHTML = `<div class="wrap"><span class="act-no">${no}</span><div><span class="act-range">Act ${no} · Chapters ${range}</span><h2>${title}</h2><p>${copy}</p></div></div>`;
+    card.innerHTML = `<div class="leaf-layer" aria-hidden="true"></div><div class="wrap"><span class="act-no">${no}</span><div><span class="act-range">Act ${no} · Chapters ${range}</span><h2>${title}</h2><p>${copy}</p></div></div>`;
     section.before(card);
     reveal.observe(card);
   });
@@ -41,7 +41,7 @@
   const hero = $('.hero');
   const cta = $('.mobile-cta');
   const contact = $('#contact');
-  const frames = $$('.gap figure, .impact-photo, .next figure.field-print, .strands article > img').map((el) => {
+  const frames = $$('.impact-photo, .next figure.field-print').map((el) => {
     const img = el.tagName === 'IMG' ? el : $('img', el);
     if (!img) return null;
     (el.tagName === 'IMG' ? el.parentElement : el).classList.add('parallax-frame');
@@ -64,7 +64,9 @@
     if (cta) {
       const c = contact?.getBoundingClientRect();
       const inContact = c && c.top < innerHeight * .6 && c.bottom > 0;
-      cta.classList.toggle('show', y > hero.offsetHeight * .6 && !inContact);
+      const foot = document.querySelector('.site-footer')?.getBoundingClientRect();
+      const inFooter = foot && foot.top < innerHeight * .9;
+      cta.classList.toggle('show', y > hero.offsetHeight * .6 && !inContact && !inFooter);
     }
   }
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
@@ -95,6 +97,4 @@
   sections.forEach((s) => spy.observe(s));
 
   // Gallery: hint that it scrolls sideways
-  const grid = $('.gallery .gallery-grid');
-  if (grid) grid.insertAdjacentHTML('afterend', '<p class="gallery-hint" aria-hidden="true">Swipe or scroll sideways →</p>');
 })();

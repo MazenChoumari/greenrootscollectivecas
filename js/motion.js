@@ -38,7 +38,10 @@
   }
   const phone = small.matches;
   populate($('.hero .leaf-layer'), phone ? 4 : 9, phone ? 8 : 16);
-  populate($('.origin .leaf-layer'), phone ? 2 : 5, phone ? 5 : 9);
+  populate($('.origin .leaf-layer'), phone ? 3 : 7, phone ? 6 : 12);
+  $$('.act-card .leaf-layer').forEach((layer) => populate(layer, phone ? 3 : 8, phone ? 6 : 14));
+  const leafy = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => target.classList.toggle('leaf-visible', isIntersecting)));
+  $$('.act-card, .origin').forEach((el) => leafy.observe(el));
 
   /* ---- headline word reveal ---- */
   function splitWords(node, counter) {
@@ -65,10 +68,9 @@
 
   /* ---- staggered groups ---- */
   const groups = [
-    ['.origin-log .timeline', 'li'], ['.next .timeline', 'li'], ['.strands', 'article'], ['.club-mosaic', 'figure'],
-    ['.club-learning dl', 'div'], ['.impact-goals dl', 'div'], ['#systems-list', '.archive-entry'], ['.library-shelf', '.doc'],
-    ['#team-diagram', '.org-tier'], ['#routes', ':scope > *'], ['#outcomes', 'details'], ['.metrics', 'article'],
-    ['.contact-actions', 'a'], ['.stage-photos', 'figure'], ['.gallery-grid', '.gallery-photo'], ['.footer-grid', ':scope > *']
+    ['.next .timeline', 'li'], ['.x-mosaic', 'figure'], ['.x-learn-grid', 'article'], ['.x-sdg-grid', 'article'],
+    ['.x-sys-list', 'li'], ['.x-lib-grid', '.doc'], ['.x-handbooks ul', 'li'], ['.x-posters', 'figure'], ['.x-cas3', 'a'],
+    ['.metrics', 'article'], ['.contact-actions', 'a'], ['.stage-photos', 'figure'], ['.x-foot-top', ':scope > *']
   ];
   const containers = [];
   groups.forEach(([cSel, iSel]) => $$(cSel).forEach((c) => {
