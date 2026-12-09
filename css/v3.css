@@ -542,3 +542,36 @@ main>#crew{padding-block:clamp(4.5rem,9vw,7rem)}
 .site-footer .footer-wordmark{display:flex;justify-content:center;gap:.32em;font-size:clamp(1.6rem,6.3vw,6.6rem);white-space:nowrap;letter-spacing:-.03em;padding-inline:1rem;overflow:visible}
 .site-footer .footer-wordmark span{display:inline-block}
 @media (max-width:700px){.site-footer .footer-wordmark{flex-direction:column;align-items:center;gap:0;font-size:15vw}}
+
+/* round 6: roomier hero intro, one-row crew, library in brand greens only */
+.hero-copy .hero-line{font-size:clamp(1.5rem,2.6vw,2.2rem)}
+.hero-copy .hero-intro{max-width:36ch;font-size:1.05rem;line-height:1.7;margin-block:1.1rem 1.9rem}
+.x-crew{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(.6rem,1.4vw,1.2rem);align-items:start}
+.x-crew .x-crew-card{aspect-ratio:3/4.3}
+.x-crew .x-crew-card:nth-child(even){margin-top:clamp(1rem,3vw,2.4rem)}
+.x-crew .x-crew-card.star{aspect-ratio:3/4.7;margin-top:0;z-index:2;box-shadow:0 40px 70px -30px rgba(0,0,0,.8),0 0 0 2px rgba(234,203,138,.6)}
+.x-crew .x-crew-card.star b{font-size:clamp(1.1rem,1.7vw,1.5rem)}
+@media (max-width:1000px){.x-crew{grid-template-columns:repeat(3,minmax(0,1fr))}.x-crew .x-crew-card:nth-child(even){margin-top:0}.x-crew .x-crew-card:nth-child(3n+2){margin-top:1.4rem}}
+@media (max-width:560px){.x-crew{grid-template-columns:repeat(2,minmax(0,1fr))}.x-crew .x-crew-card:nth-child(3n+2){margin-top:0}.x-crew .x-crew-card:nth-child(even){margin-top:1.2rem}}
+.library .ribbon i,.library .ribbon span em{color:#2f7a34}
+.x-lib-badge{background:#f6efd8;color:#0e3012}
+.x-lib-go{color:#f6efd8}
+.x-lib-grid .d2,.x-lib-grid .d3,.x-lib-grid .d6{--bar:#2f7a34}.x-lib-grid .d4{--bar:#14301a}.x-lib-grid .d5{--bar:#3f8a3f}
+.x-lib-grid .doc-no{color:#2f7a34}
+.x-lib-grid .doc:hover .doc-go{background:#f6efd8;color:#0e3012}
+.x-handbooks{background:#e7eedd}
+.x-handbooks a b{color:#1d5a22}
+.x-handbooks a:hover b{color:#f6efd8}
+.library a:focus-visible{outline-color:#1d5a22}
+
+/* round 7: shiny greens for the crew ("howdy") section and the memorial footer */
+main>#crew{background:
+ linear-gradient(112deg,rgba(255,255,255,0) 26%,rgba(220,245,195,.13) 40%,rgba(255,255,255,.03) 50%,rgba(255,255,255,0) 64%),
+ radial-gradient(60% 55% at 88% 0%,rgba(130,200,105,.34),transparent 70%),
+ radial-gradient(45% 50% at 0% 100%,rgba(234,203,138,.14),transparent 70%),
+ linear-gradient(135deg,#0b2a11 0%,#1b5826 40%,#0f3b19 66%,#09240f 100%)}
+.site-footer{background:
+ linear-gradient(112deg,rgba(255,255,255,0) 24%,rgba(220,245,195,.12) 38%,rgba(255,255,255,.03) 48%,rgba(255,255,255,0) 62%),
+ radial-gradient(55% 60% at 92% 0%,rgba(130,200,105,.30),transparent 70%),
+ radial-gradient(45% 50% at 0% 100%,rgba(234,203,138,.12),transparent 70%),
+ linear-gradient(150deg,#0b2a11 0%,#195224 42%,#0c3016 70%,#071c0b 100%)}
