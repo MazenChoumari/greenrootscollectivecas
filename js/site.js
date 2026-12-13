@@ -24,7 +24,7 @@ menuButton.addEventListener('click', () => menuButton.setAttribute('aria-expande
 menu.addEventListener('close', () => menuButton.setAttribute('aria-expanded', 'false'));
 $$('a', menu).forEach((link) => link.addEventListener('click', () => menu.close()));
 
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const reducedMotion = ({ matches: false });
 const reveal = new IntersectionObserver((entries, observer) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) {
@@ -102,7 +102,7 @@ const captions = [
   'Cleared: ground leveled, beds marked out and pallet edging laid.',
   'Planted: the same plot with raised beds filling in.'
 ];
-const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce = ({ matches: false }).matches;
 let tween;
 function setStage(n, animate) {
   view.dataset.stage = n;
@@ -183,7 +183,8 @@ const player = $('#player');
 
 // Playlist: the original track first, then 2 to 5, then round again.
 const playlist = ['audio/soundtrack.mp3', 'audio/soundtrack-2.mp3', 'audio/soundtrack-3.mp3', 'audio/soundtrack-4.mp3', 'audio/soundtrack-5.mp3'];
-const BASE_VOL = .45, PEAK_VOL = .95;
+// Levels are gains: .5 while browsing, 1.4 at the ending (a real swell, kept clean by a soft limiter).
+const BASE_VOL = .5, PEAK_VOL = 1.4;
 const store = {
   read() { try { return JSON.parse(localStorage.getItem('grc-music')) || {}; } catch { return {}; } },
   write(o) { try { localStorage.setItem('grc-music', JSON.stringify(o)); } catch { /* private mode */ } }
@@ -195,6 +196,30 @@ let userPaused = false, rampId = 0, target = BASE_VOL;
 soundtrack.preload = 'metadata';
 soundtrack.src = playlist[trackIndex];
 soundtrack.volume = BASE_VOL;
+
+// Route the music through a gain stage once the visitor has interacted, so the ending can swell past normal volume.
+let ctx = null, gainNode = null;
+function graph() {
+  if (ctx) return true;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return false;
+  try {
+    ctx = new AC();
+    gainNode = ctx.createGain();
+    const limiter = ctx.createDynamicsCompressor();
+    limiter.threshold.value = -9; limiter.knee.value = 9; limiter.ratio.value = 3; limiter.attack.value = .01; limiter.release.value = .35;
+    ctx.createMediaElementSource(soundtrack).connect(gainNode).connect(limiter).connect(ctx.destination);
+    gainNode.gain.value = soundtrack.volume;
+    soundtrack.volume = 1;
+  } catch { ctx = null; gainNode = null; return false; }
+  return true;
+}
+['pointerdown', 'keydown', 'touchend'].forEach((t) => addEventListener(t, graph, { capture: true, once: true }));
+const level = () => (gainNode ? gainNode.gain.value : soundtrack.volume);
+function setLevel(v) {
+  if (gainNode) { gainNode.gain.cancelScheduledValues(ctx.currentTime); gainNode.gain.value = v; }
+  else soundtrack.volume = Math.min(1, v);
+}
 
 const save = () => store.write({ i: trackIndex, t: soundtrack.currentTime || resumeAt || 0, on: !soundtrack.paused });
 
@@ -208,27 +233,39 @@ function syncMusicButton() {
   if (player) player.dataset.state = on ? 'on' : (soundtrack.currentTime > 0 || resumeAt > 0 ? 'paused' : 'off');
 }
 
+// Smooth volume moves: a gentle ease for swells, a slow ease-in when the music fades in from silence.
 function ramp(to, ms) {
   target = to;
-  const from = soundtrack.volume, t0 = performance.now(), id = ++rampId;
+  const from = level(), fadeIn = from < .05;
+  const ease = (k) => (fadeIn ? k * k : k * k * (3 - 2 * k));
+  const id = ++rampId;
+  if (gainNode) {
+    const g = gainNode.gain, t = ctx.currentTime, n = 128, curve = new Float32Array(n);
+    for (let i = 0; i < n; i++) curve[i] = from + (to - from) * ease(i / (n - 1));
+    g.cancelScheduledValues(t);
+    g.setValueAtTime(from, t);
+    try { g.setValueCurveAtTime(curve, t + .01, ms / 1000); } catch { g.linearRampToValueAtTime(to, t + ms / 1000); }
+    return;
+  }
+  const t0 = performance.now();
   const step = (now) => {
     if (id !== rampId) return;
-    const k = Math.min(1, (now - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
-    soundtrack.volume = Math.max(0, Math.min(1, from + (to - from) * e));
+    const k = Math.min(1, (now - t0) / ms);
+    soundtrack.volume = Math.max(0, Math.min(1, from + (to - from) * ease(k)));
     if (k < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
 }
 
-async function start(fromVolume) {
+async function start(fromVolume, quiet) {
   musicStatus.hidden = true;
   if (resumeAt) {
     const seek = () => { try { soundtrack.currentTime = resumeAt; } catch { /* not seekable yet */ } resumeAt = 0; };
     if (soundtrack.readyState >= 1) seek(); else soundtrack.addEventListener('loadedmetadata', seek, { once: true });
   }
-  if (typeof fromVolume === 'number') soundtrack.volume = fromVolume;
-  try { await soundtrack.play(); return true; }
-  catch { musicStatus.hidden = false; musicStatus.textContent = 'The soundtrack could not play. Try again.'; syncMusicButton(); return false; }
+  if (typeof fromVolume === 'number') setLevel(fromVolume);
+  try { if (ctx && ctx.state === 'suspended') await ctx.resume(); await soundtrack.play(); return true; }
+  catch { if (!quiet) { musicStatus.hidden = false; musicStatus.textContent = 'The soundtrack could not play. Try again.'; } syncMusicButton(); return false; }
 }
 
 function load(k, play) {
@@ -270,15 +307,32 @@ if (saved.on) {
 }
 syncMusicButton();
 
-// The ending: reaching the memorial raises the music, starting it softly if it was off.
+// The ending: reaching the memorial swells the music like a final scene; if it was off, it fades in from silence.
 const memory = $('#memory');
 if (memory) {
+  let waiting = false;
+  const fadeIn = () => start(0, true).then((ok) => {
+    if (ok) { ramp(PEAK_VOL, 7000); return; }
+    // Browsers only allow sound after a click or key press: bring it in on the next one.
+    if (waiting) return;
+    waiting = true;
+    musicStatus.hidden = false;
+    musicStatus.textContent = 'Click anywhere to bring in the music';
+    const go = () => {
+      ['pointerdown', 'keydown', 'touchend'].forEach((t) => removeEventListener(t, go, true));
+      waiting = false; musicStatus.hidden = true;
+      if (soundtrack.paused && !userPaused) { graph(); start(0, true).then((ok) => ok && ramp(memory.classList.contains('in') ? PEAK_VOL : BASE_VOL, 6000)); }
+    };
+    ['pointerdown', 'keydown', 'touchend'].forEach((t) => addEventListener(t, go, true));
+  });
   new IntersectionObserver(([e]) => {
     if (e.isIntersecting) {
       memory.classList.add('in');
-      if (soundtrack.paused) {
-        if (!userPaused) start(0).then((ok) => { if (ok) ramp(PEAK_VOL, 5000); });
-      } else ramp(PEAK_VOL, 3800);
-    } else if (!soundtrack.paused && target === PEAK_VOL) ramp(BASE_VOL, 2600);
-  }, { threshold: .45 }).observe(memory);
+      if (soundtrack.paused) { if (!userPaused) fadeIn(); }
+      else ramp(PEAK_VOL, 4500);
+    } else {
+      memory.classList.remove('in');
+      if (!soundtrack.paused && target === PEAK_VOL) ramp(BASE_VOL, 3200);
+    }
+  }, { threshold: .3 }).observe(memory);
 }

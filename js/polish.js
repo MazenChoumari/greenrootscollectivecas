@@ -3,7 +3,7 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduce = ({ matches: false });
 
   // Any [data-fade] block: images inside .stage cross-fade every few seconds while on screen.
   const fade = (root, { stage, caption, every = 5000 }) => {
@@ -34,18 +34,51 @@
   if (nextShow) fade(nextShow, { stage: '.x-next-stage', caption: '.x-next-cap', every: 4600 });
   window.GRC_fade = fade;
 
+  // Reveals: every chapter's blocks rise in as they scroll into view; photos settle from a slight zoom.
+  const blocks = [];
+  $$('main > section.chapter').forEach((sec) => {
+    if (sec.matches('#home, #origin')) return;
+    $$(':scope > .wrap > :not(.chapter-head), :scope > .x-wall', sec).forEach((el, k) => {
+      el.classList.add('x-rv');
+      el.style.setProperty('--rv', Math.min(k, 3));
+      $$('img', el).forEach((im) => {
+        if (!im.closest('.x-reel-stage, .x-peak-stage, .x-next-stage, .compare, .x-wall, .x-out-stage, .stage-photos, .x-team-photos, .x-path')) im.classList.add('x-settle');
+      });
+      blocks.push(el);
+    });
+  });
+  const heads = $$('main .chapter-head');
+  if ('IntersectionObserver' in window) {
+    document.documentElement.classList.add('x-rv-ready');
+    const seen = new IntersectionObserver((list) => list.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add(e.target.classList.contains('chapter-head') ? 'x-head-in' : 'x-rv-in');
+      seen.unobserve(e.target);
+    }), { threshold: .08, rootMargin: '0px 0px -6% 0px' });
+    blocks.concat(heads).forEach((el) => seen.observe(el));
+  }
+
   // A soft light that drifts slowly across the dark green chapters.
   ['crew', 'origin', 'garden', 'pathways', 'gallery'].forEach((id) => {
     const sec = document.getElementById(id);
     if (sec && !sec.querySelector(':scope > .x-shine')) sec.insertAdjacentHTML('afterbegin', '<i class="x-shine" aria-hidden="true"></i>');
   });
 
+  // Epilogue: the name arrives letter by letter, the quote word by word.
+  let ci = 0;
+  $$('#memory h2 > span').forEach((part) => {
+    part.setAttribute('aria-hidden', 'true');
+    part.innerHTML = [...part.textContent].map((ch) => `<span class="ch" style="--i:${ci++}">${ch}</span>`).join('');
+  });
+  const q = $('#memory blockquote p');
+  if (q) q.innerHTML = q.textContent.split(' ').map((w, k) => `<span class="w" style="--i:${k}">${w}</span>`).join(' ');
+
   // Epilogue: the closing line changes every few seconds while the quote stays.
   const say = $$('#memory .x-epi-say span');
   if (say.length > 1) {
     let k = 0, t = 0;
     const tick = () => { say[k].classList.remove('on'); k = (k + 1) % say.length; say[k].classList.add('on'); };
-    new IntersectionObserver(([e]) => { clearInterval(t); if (e.isIntersecting) t = setInterval(tick, 4200); }, { threshold: .1 }).observe($('#memory'));
+    new IntersectionObserver(([e]) => { clearInterval(t); if (e.isIntersecting) t = setInterval(tick, 3600); }, { threshold: .1 }).observe($('#memory'));
   }
 
   // Fine line arrows in place of the text glyphs (↗ ↘ ↓ → ←) on buttons and links.

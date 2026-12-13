@@ -3,7 +3,7 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduce = ({ matches: false });
   const chapters = $$('main > section.chapter');
 
   // Chapter counters ("04 / 15", with Home as 01)

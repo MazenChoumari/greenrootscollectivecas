@@ -3,7 +3,7 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduce = ({ matches: false });
   const small = matchMedia('(max-width: 700px)');
   const rnd = (a, b) => a + Math.random() * (b - a);
   const once = (els, fn, opts = { threshold: .15, rootMargin: '0px 0px -6% 0px' }) => {

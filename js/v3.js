@@ -5,7 +5,7 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const data = window.GRC;
   const IMG = 'images/editorial/';
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduce = ({ matches: false });
   const clamp = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n));
   const visibleOnce = (el, fn, threshold = .2) => {
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { fn(); io.disconnect(); } }, { threshold });
