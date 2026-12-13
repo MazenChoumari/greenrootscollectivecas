@@ -138,7 +138,7 @@
     });
     let n = 0;
     team.innerHTML = `<div class="x-team-list">${Array.from(tiers, ([tier, roles]) =>
-      `<div class="x-tier"><p class="eyebrow">${tier}</p>${roles.map(([key, r]) => { n += 1; return `<button type="button" data-role="${key}" aria-pressed="false"><span class="n">${String(n).padStart(2, '0')}</span><strong>${r[1]}</strong><i aria-hidden="true">→</i></button>`; }).join('')}</div>`).join('')}</div>
+      `<div class="x-tier"><p class="eyebrow">${tier}</p>${roles.map(([key, r]) => { n += 1; return `<button type="button" data-role="${key}" aria-pressed="false"><span class="n">${String(n).padStart(2, '0')}</span><strong>${r[1]}</strong><i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>`; }).join('')}</div>`).join('')}</div>
     <div class="x-team-stage">
       <div class="x-team-photos">${Object.entries(data.roles).map(([key, r]) =>
         `<figure data-role="${key}"><img src="${IMG}${r[4]}.webp" alt="${r[5]}" loading="lazy" decoding="async"><figcaption>${r[6]}</figcaption></figure>`).join('')}</div>

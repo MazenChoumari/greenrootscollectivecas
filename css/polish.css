@@ -150,3 +150,70 @@ main>#crew::before,main>#garden::before{content:"";position:absolute;left:0;righ
 .build-stage .stage-photos{height:clamp(340px,56vh,430px)}
 .x-spec-table th,.x-spec-table td{padding:.38rem .2rem}
 .x-spec-more{margin:.7rem 0 .9rem;gap:.25rem}
+
+/* ================= Batch 3 ================= */
+
+/* ---------- Buttons, site-wide: one finished style ---------- */
+.button{min-height:46px;padding:.62rem 1.25rem;gap:.6rem;border-radius:999px;font:650 .92rem/1.1 var(--sans);letter-spacing:.005em;
+  background:linear-gradient(180deg,#f1d79d,#e6c47f);color:#123a12;border:1px solid #d9b56c;
+  box-shadow:inset 0 1px 0 rgba(255,250,232,.7),0 6px 16px -8px rgba(4,18,8,.55)}
+.button:hover{background:linear-gradient(180deg,#f6e0ad,#ebcb8a);color:#0b2a0f}
+.button.secondary{background:rgba(234,203,138,.1);color:#f6efd8;border-color:rgba(234,203,138,.5);box-shadow:inset 0 1px 0 rgba(255,250,232,.08)}
+.button.secondary:hover{background:var(--gold);color:#123a12;border-color:var(--gold)}
+:is(#team,#build,#gap,#club,#systems,#cas,#library,#next) .button.secondary,:is(#team,#build,#gap,#club,#systems,#cas,#library,#next) .x-cas-band .button.secondary{background:rgba(18,58,18,.06);color:#123a12;border-color:rgba(18,58,18,.35);box-shadow:none}
+:is(#team,#build,#gap,#club,#systems,#cas,#library,#next) .button.secondary:hover{background:#123a12;color:var(--cream);border-color:#123a12}
+#club .x-cas-band .button.secondary{background:rgba(234,203,138,.1);color:#f6efd8;border-color:rgba(234,203,138,.5)}
+#club .x-cas-band .button.secondary:hover{background:var(--gold);color:#123a12;border-color:var(--gold)}
+.x-arrow{display:inline-grid;place-items:center;line-height:0;transition:transform .3s var(--ease-out)}
+.button:hover .x-arrow,.chapter-link:hover .x-arrow,a:hover>.x-arrow{transform:translate(2px,-1px)}
+.hero-copy .button{padding-inline:1.25rem}
+
+/* ---------- Team: arrow gets breathing room ---------- */
+.x-team-list button{grid-template-columns:2rem 1fr 22px;padding-right:1.1rem}
+.x-team-list button[aria-pressed="true"],.x-team-list button:hover{padding-right:1.25rem}
+.x-team-list i{display:grid;place-items:center}
+
+/* ---------- Pathways: same green and cream type as the other dark chapters ---------- */
+main>#pathways{background:
+  linear-gradient(118deg,transparent 18%,rgba(234,203,138,.06) 30%,transparent 42%),
+  radial-gradient(70% 60% at 15% -5%,rgba(234,203,138,.14),transparent 65%),
+  radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(4,18,8,.5) 100%),
+  linear-gradient(165deg,#0f3614 0%,#123a12 45%,#0b2a0f 100%)}
+#pathways .x-glow{display:none}
+#pathways .chapter-head h2{color:var(--gold)}
+#pathways .chapter-head h2 em{color:var(--gold)}
+#pathways .chapter-head .eyebrow{color:var(--gold)}
+#pathways .chapter-intro,#pathways .x-path-head p,#pathways .x-steps li{color:#e9dcb8}
+#pathways .x-path-detail{background:rgba(4,18,8,.25)}
+
+/* ---------- Club: cream paper, centred step numbers, photo cards ---------- */
+main>#club{background:#f4eedd}
+.x-rail b{background:#f4eedd;font:600 1.1rem/1 var(--sans);padding:0;line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.x-rail-line::after{background:#123a12}
+.x-learn-grid article{padding:0;background:#fffaf0;border:1px solid rgba(18,58,18,.14);display:flex;flex-direction:column}
+.x-learn-grid article::before{display:none}
+.x-learn-grid figure{margin:0;height:190px;overflow:hidden}
+.x-learn-grid figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-out)}
+.x-learn-grid article:hover figure img{transform:scale(1.05)}
+.x-learn-grid article>div{padding:1.1rem 1.3rem 1.3rem}
+.x-cas-band{grid-template-columns:minmax(0,1fr) auto}
+.x-cas-actions{flex-wrap:nowrap}
+
+/* ---------- Impact: paper instead of all green ---------- */
+main>#impact{background:#efe8d3;color:#123a12}
+#impact .chapter-head h2{color:#123a12}
+#impact .chapter-head h2 em{color:#2f6b34}
+#impact .chapter-head .eyebrow{color:#123a12}
+#impact .x-sdg h3{color:#123a12}
+#impact .impact-stage .metrics{background:rgba(12,40,16,.9);color:var(--cream)}
+#impact .x-source{color:#3c4d36;margin-top:1.2rem;font-style:italic}
+
+/* ---------- CAS: brand-coloured initials and numbers ---------- */
+.x-cas3 b{display:grid;place-items:center;width:3.4rem;height:3.4rem;border-radius:6px;background:#123a12;color:var(--gold);font:italic 400 2.3rem/1 var(--display);transition:background .4s,color .4s}
+.x-cas3 a:hover b{background:var(--gold);color:#123a12}
+.x-cas3 a{align-items:center}
+.x-out .n,.x-sys-list .n,.pp-no{color:#2f6b34}
+.x-sys-list li:hover{border-color:#123a12}
+.x-cas3 a{align-items:start}
+.x-arrow{font-size:1rem}
+.x-cas3 i.x-arrow{font-size:1.05rem;margin-top:.2rem}

@@ -31,4 +31,19 @@
   const peak = $('#garden-peak');
   if (peak) fade(peak, { stage: '.x-peak-stage', caption: '.x-peak-cap', every: 4800 });
   window.GRC_fade = fade;
+
+  // Fine line arrows in place of the text glyphs (↗ ↘ ↓ → ←) on buttons and links.
+  const paths = {
+    '↗': 'M4 12 12 4M5.5 4H12v6.5', '↘': 'M4 4l8 8M12 5.5V12H5.5', '↓': 'M8 2.5v11M3.5 9 8 13.5 12.5 9',
+    '→': 'M2.5 8h11M9 3.5 13.5 8 9 12.5', '←': 'M13.5 8h-11M7 3.5 2.5 8 7 12.5', '↑': 'M8 13.5v-11M3.5 7 8 2.5 12.5 7'
+  };
+  const swapArrows = (root) => $$('span[aria-hidden="true"], i[aria-hidden="true"]', root).forEach((sp) => {
+    const t = sp.textContent.trim();
+    if (!paths[t] || sp.children.length) return;
+    sp.classList.add('x-arrow');
+    sp.innerHTML = `<svg viewBox="0 0 16 16" width="1em" height="1em"><path d="${paths[t]}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  });
+  swapArrows(document);
+  new MutationObserver((list) => list.forEach((m) => m.addedNodes.forEach((n) => n.nodeType === 1 && swapArrows(n))))
+    .observe(document.body, { childList: true, subtree: true });
 })();

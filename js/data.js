@@ -22,7 +22,7 @@ window.GRC = {
     ['Management team', 'By invitation', 'Four to five students, chosen directly by the Executive Director.',
       ['No public form: invitation only', 'One to two years of commitment', 'A signed agreement with an early-exit clause', 'Direct accountability to the Director'], 'p-papers', 'Printed team member agreements laid out beside a laptop'],
     ['Operations team', 'By reliability', 'Experienced club members who have shown they can be relied on.',
-      ['Prove reliability as a club member', 'A face-to-face talk with the Director', 'A signed agreement', 'Two weeks shadowing the current role'], 'm-amgad', 'Amgad Almoutaz lifting a pallet on the grass'],
+      ['Prove reliability as a club member', 'A face-to-face talk with the Director', 'A signed agreement', 'Two weeks shadowing the current role'], 'c-class2', 'Older students presenting a Greenroots activity to a primary class, faces blurred'],
     ['ESO / Bach member', 'Open sign-up', 'Open to older students through the official online form.',
       ['Fill in the form: year, tutor, availability', 'Accept the terms of participation', 'Management confirms a place', 'Join the weekly rota'], 'p-join', 'The Join Us poster with a QR code'],
     ['Primary class', 'Through teachers', 'Younger students join through their teachers and the timetable.',
@@ -53,12 +53,12 @@ window.GRC = {
   /* ---------- CAS outcomes: [title, text, evidence anchor, evidence label, image, alt] ---------- */
   outcomes: [
     ['Identify own strengths and develop areas for growth', 'Founding GRC meant learning to lead, delegate and handle pressure. Strengths: planning and organising. Growth area: trusting others to carry work.', 'origin', 'Founding Log', 'm-mazen', 'Mazen Choumari behind a stack of salvaged pallets'],
-    ['Undertake challenges and develop new skills', 'Building a garden from pallets, running weekly sessions for young children, designing a website and writing agreements were all new.', 'build', 'Build Log', 'm-amgad', 'Amgad Almoutaz lifting a pallet'],
-    ['Initiate and plan a CAS experience', 'Weeks of proposals, a mapped site, meetings with school leadership, a budget of about €306 and a timeline, all before construction started.', 'build', 'The original sketch', 'p-sketch', 'The hand-drawn garden plan'],
+    ['Undertake challenges and develop new skills', 'Building a garden from pallets, running weekly sessions for young children, designing a website and writing agreements were all new.', 'build', 'Build Log', 'b-frames', 'A new pallet bed frame going together beside the first beds'],
+    ['Initiate and plan a CAS experience', 'Weeks of proposals, a mapped site, meetings with school leadership, a budget of about €306 and a timeline, all before construction started.', 'build', 'The Build Log', 'p-papers', 'Printed Team Member Agreements beside the Greenroots website on a laptop'],
     ['Show commitment and perseverance', 'The build ran across a full school year, through weather, exam periods and changing team members.', 'garden', 'The finished garden', 'g23', 'Raised beds with a worn timber edge beside a gravel path'],
     ['Work collaboratively', 'Thirteen beds, two teams and one club, with the work divided, cover arranged when someone was missing and roles handed over.', 'team', 'The team', 'club-path', 'A student group beside the work tables, faces blurred'],
     ['Engage with issues of global significance', 'SDG 13 Climate Action and SDG 4 Quality Education, worked on locally through green space, food growing and environmental education.', 'impact', 'Impact', 'g17', 'Rows of raised beds seen from the path'],
-    ['Consider the ethics of choices and actions', 'Reused pallets, safe paths for younger students, teacher supervision and signs that keep foot traffic off the beds.', 'club', 'The club', 'p-fence', 'A caution sign on the grass beside the garden fence']
+    ['Consider the ethics of choices and actions', 'Reused pallets, safe paths for younger students, teacher supervision and signs that keep foot traffic off the beds.', 'club', 'The club', 'b-signs', 'Printed Caution and Do Not Enter signs on bare soil']
   ],
 
   /* ---------- garden plan features: [title, dimensions, note] ---------- */
