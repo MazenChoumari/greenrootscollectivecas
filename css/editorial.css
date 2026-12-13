@@ -16,7 +16,7 @@ button,input{font:inherit}
 button,.button{cursor:pointer}
 button{color:inherit;background:transparent;border:1px solid currentColor;min-height:44px;padding:.48rem .8rem}
 button:hover,a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid #aa691d;outline-offset:4px}
+:focus-visible{outline:3px solid #c4a35a;outline-offset:4px}
 h1,h2,h3{font-family:var(--display);line-height:1.03;font-weight:500;letter-spacing:-.04em}
 h2{font-size:clamp(2.6rem,6.1vw,6.2rem);text-wrap:balance;max-width:15ch}
 h3{font-size:clamp(1.35rem,2.4vw,2.25rem)}
@@ -51,7 +51,7 @@ figcaption{padding:.75rem 0 0}
 h1{font-size:clamp(3.2rem,7.6vw,8.35rem);line-height:.89;letter-spacing:-.075em}
 h1 span{display:block;color:var(--gold)}
 .hero-line{font-family:var(--display);font-size:clamp(1.3rem,2.8vw,2.6rem);margin-top:1.5rem;line-height:1.18}
-.hero-intro{margin-block:1rem 1.4rem;max-width:34ch;color:#e5e6d7}
+.hero-intro{margin-block:1rem 1.4rem;max-width:34ch;color:#f1ead6}
 .hero-photo{align-self:stretch;position:relative;min-height:390px;margin-left:-1.6rem;border:1px solid #9a8558;overflow:hidden}
 .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:49% 55%}
 .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a2213 0%,transparent 32%),linear-gradient(0deg,#07180fb3,transparent 26%);pointer-events:none}
@@ -105,7 +105,7 @@ h1 span{display:block;color:var(--gold)}
 .chips button{font-size:.78rem}
 .chips button[aria-pressed=true],.team button[aria-pressed=true]{background:var(--gold);color:var(--canopy);border-color:var(--canopy)}
 .blueprint-notes h3,.session-copy h3{margin-block:.85rem .5rem}
-.team{background:#dce4d0;color:#173c26}
+.team{background:#ece6d4;color:#173c26}
 .team-grid{grid-template-columns:1.12fr .88fr}
 #team-diagram{display:grid;gap:.65rem}
 .org-tier{border-left:2px solid #526b43;padding:.5rem 0 .5rem .85rem}
@@ -145,7 +145,7 @@ details :last-child{margin-bottom:0}
 .strands article>div{padding:1rem}
 .strands h3{margin-bottom:.55rem}
 .outcomes{max-width:56rem}
-.next{background:#e0e9dc;color:#193e24}
+.next{background:#ece6d4;color:#193e24}
 .next .split>div>p{margin-bottom:1rem}
 .gallery{background:#202b22;color:var(--stone)}
 .gallery .chapter-head{color:var(--gold)}
@@ -464,7 +464,7 @@ button,.button{font-weight:650}
   min-height: 44px;
   padding: .18rem .3rem;
   text-decoration: none;
-  color: #e8e7da;
+  color: #f1ead6;
   font-size: .8rem;
   font-weight: 600;
   position: relative;

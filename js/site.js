@@ -176,49 +176,110 @@ const metricObserver = new IntersectionObserver((entries, observer) => {
 }, { threshold: .5 });
 $$('[data-tally]').forEach((metric) => metricObserver.observe(metric));
 
+/* ---------- music: a small player that remembers where it was ---------- */
 const soundtrack = $('#soundtrack');
 const musicButton = $('#music');
 const musicStatus = $('#music-status');
+const playerBox = $('#player');
+const playlist = ['audio/soundtrack.mp3', 'audio/soundtrack-2.mp3', 'audio/soundtrack-3.mp3', 'audio/soundtrack-4.mp3', 'audio/soundtrack-5.mp3'];
+const BASE_VOL = .4, PEAK_VOL = .92;
+const store = { read() { try { return JSON.parse(localStorage.getItem('grc-music')) || {}; } catch { return {}; } }, write(o) { try { localStorage.setItem('grc-music', JSON.stringify(o)); } catch { /* private mode */ } } };
+const saved = store.read();
+let trackIndex = Number.isInteger(saved.i) && saved.i >= 0 && saved.i < playlist.length ? saved.i : 0;
+let wantsPlay = false, userPaused = false, target = BASE_VOL, rampId = 0;
+soundtrack.volume = BASE_VOL;
 
+function load(i, at = 0) {
+  trackIndex = (i + playlist.length) % playlist.length;
+  soundtrack.src = playlist[trackIndex];
+  if (at > 1) soundtrack.addEventListener('loadedmetadata', () => { soundtrack.currentTime = Math.min(at, (soundtrack.duration || at) - 1); }, { once: true });
+  $('#m-track').textContent = `${trackIndex + 1} / ${playlist.length}`;
+  persist();
+}
+function persist() { store.write({ i: trackIndex, t: Math.round(soundtrack.currentTime || 0), on: !soundtrack.paused }); }
 function syncMusicButton() {
-  musicButton.setAttribute('aria-pressed', String(!soundtrack.paused));
-  const label = soundtrack.paused ? 'Play music' : 'Pause music';
+  const playing = !soundtrack.paused;
+  musicButton.setAttribute('aria-pressed', String(playing));
+  const label = playing ? 'Pause music' : 'Play music';
   $('#mtxt').textContent = label;
   musicButton.setAttribute('aria-label', label);
   musicButton.title = label;
+  playerBox.dataset.state = playing ? 'playing' : (soundtrack.currentTime > 0 ? 'paused' : 'idle');
 }
-
-soundtrack.addEventListener('play', syncMusicButton);
-soundtrack.addEventListener('pause', syncMusicButton);
-musicButton.addEventListener('click', async () => {
-  if (!soundtrack.paused) {
-    soundtrack.pause();
-    return;
-  }
-  if (!soundtrack.getAttribute('src')) {
-    musicStatus.hidden = false;
-    musicStatus.textContent = 'The soundtrack is coming soon.';
-    return;
-  }
+function ramp(to, ms) {
+  cancelAnimationFrame(rampId);
+  target = to;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || ms <= 0) { soundtrack.volume = to; return; }
+  const from = soundtrack.volume, t0 = performance.now();
+  const step = (t) => {
+    const p = Math.min(1, (t - t0) / ms);
+    const e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+    soundtrack.volume = Math.max(0, Math.min(1, from + (to - from) * e));
+    if (p < 1) rampId = requestAnimationFrame(step);
+  };
+  rampId = requestAnimationFrame(step);
+}
+async function start(fromVolume) {
   musicStatus.hidden = true;
-  try {
-    await soundtrack.play();
-  } catch {
+  const prev = soundtrack.volume;
+  if (fromVolume !== undefined) soundtrack.volume = fromVolume;
+  try { await soundtrack.play(); wantsPlay = false; return true; }
+  catch { soundtrack.volume = prev; return false; }
+}
+load(trackIndex, saved.t || 0);
+soundtrack.addEventListener('play', () => { syncMusicButton(); persist(); });
+soundtrack.addEventListener('pause', () => { syncMusicButton(); persist(); });
+soundtrack.addEventListener('timeupdate', () => {
+  if (soundtrack.duration) $('.x-player-bar b').style.transform = `scaleX(${(soundtrack.currentTime / soundtrack.duration).toFixed(4)})`;
+  if (Math.round(soundtrack.currentTime) % 4 === 0) persist();
+});
+musicButton.addEventListener('click', async () => {
+  if (!soundtrack.paused) { userPaused = true; wantsPlay = false; soundtrack.pause(); return; }
+  userPaused = false;
+  if (!(await start())) {
     musicStatus.hidden = false;
     musicStatus.textContent = 'The soundtrack could not play. Try again.';
     syncMusicButton();
   }
 });
-// Playlist: the original track first, then 2, 3 and 4 in order, then round again from the start.
-const playlist = ['audio/soundtrack.mp3', 'audio/soundtrack-2.mp3', 'audio/soundtrack-3.mp3', 'audio/soundtrack-4.mp3', 'audio/soundtrack-5.mp3'];
-let trackIndex = 0;
-soundtrack.addEventListener('ended', () => {
-  trackIndex = (trackIndex + 1) % playlist.length;
-  soundtrack.src = playlist[trackIndex];
-  soundtrack.play().catch(syncMusicButton);
+const skip = async (d) => { const was = !soundtrack.paused; load(trackIndex + d); syncMusicButton(); if (was || d) { userPaused = false; await start(); } };
+$('#m-prev').addEventListener('click', () => {
+  if (soundtrack.currentTime > 4) { soundtrack.currentTime = 0; return; }
+  skip(-1);
 });
+$('#m-next').addEventListener('click', () => skip(1));
+soundtrack.addEventListener('ended', () => skip(1));
 soundtrack.addEventListener('error', () => {
   musicStatus.hidden = false;
   musicStatus.textContent = 'The soundtrack could not be loaded.';
   syncMusicButton();
 }, true);
+addEventListener('pagehide', persist);
+
+/* Playing before? Pick up again as soon as the browser allows it (it needs one tap). */
+if (saved.on) {
+  wantsPlay = true;
+  start().then((ok) => { if (!ok) ['pointerdown', 'keydown', 'touchstart'].forEach((t) => addEventListener(t, async function once() { removeEventListener(t, once); if (wantsPlay && !userPaused && soundtrack.paused) await start(); }, { passive: true })); });
+}
+
+/* The end of the page: the music rises, or starts if it was off. Always smooth. */
+const memory = $('#memory');
+if (memory) {
+  let inside = false;
+  const gesture = () => { if (inside && wantsPlay && !userPaused && soundtrack.paused) start(0).then((ok) => { if (ok) ramp(PEAK_VOL, 4200); }); };
+  ['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach((t) => addEventListener(t, gesture, { passive: true }));
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !inside) {
+      inside = true;
+      if (soundtrack.paused) {
+        if (userPaused) return;
+        wantsPlay = true;
+        start(0).then((ok) => { if (ok) ramp(PEAK_VOL, 4200); });
+      } else ramp(PEAK_VOL, 3600);
+    } else if (!e.isIntersecting && inside) {
+      inside = false;
+      wantsPlay = false;
+      if (!soundtrack.paused) ramp(BASE_VOL, 2400);
+    }
+  }, { threshold: .45 }).observe(memory);
+}

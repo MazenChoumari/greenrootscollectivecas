@@ -25,19 +25,15 @@
     const dots = $('.x-reel-dots', reel);
     const cap = $('#reel-cap');
     let i = 0, timer = 0, held = false, seen = false;
-    imgs.forEach((_, k) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.setAttribute('aria-label', `Show photo ${k + 1} of ${imgs.length}`);
-      b.addEventListener('click', () => { go(k); restart(); });
-      dots.appendChild(b);
-    });
+    const arrow = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+    dots.innerHTML = `<span class="x-reel-count" aria-hidden="true"></span><button type="button" data-d="-1" aria-label="Previous photo">${arrow('M15 5l-7 7 7 7')}</button><button type="button" data-d="1" aria-label="Next photo">${arrow('M9 5l7 7-7 7')}</button>`;
+    $$('button', dots).forEach((b) => b.addEventListener('click', () => { go(i + Number(b.dataset.d)); restart(); }));
     function go(k) {
       imgs[i].classList.remove('on');
       i = (k + imgs.length) % imgs.length;
       imgs[i].classList.add('on');
       cap.textContent = imgs[i].dataset.cap;
-      $$('button', dots).forEach((d, j) => d.setAttribute('aria-current', String(j === i)));
+      $('.x-reel-count', dots).textContent = `${String(i + 1).padStart(2, '0')} / ${String(imgs.length).padStart(2, '0')}`;
     }
     function restart() {
       clearInterval(timer);
@@ -84,6 +80,28 @@
     frame();
   }
 
+  /* ---------- crossfading photo stages (garden, next, contact, memory) ---------- */
+  $$('.x-fade').forEach((box) => {
+    const imgs = $$('.x-fade-stage img', box);
+    if (imgs.length < 2) return;
+    const text = $('.x-fade-text', box), no = $('.x-fade-no', box);
+    const ms = Number(box.dataset.fade) || 5000;
+    let at = 0, timer = 0, held = false, seen = false;
+    const show = (k) => {
+      imgs[at].classList.remove('on');
+      at = (k + imgs.length) % imgs.length;
+      imgs[at].classList.add('on');
+      if (text) text.textContent = imgs[at].dataset.cap || '';
+      if (no) no.textContent = `${String(at + 1).padStart(2, '0')} / ${String(imgs.length).padStart(2, '0')}`;
+    };
+    const run = () => { clearInterval(timer); if (!reduce.matches && !held && seen) timer = setInterval(() => show(at + 1), ms); };
+    $('[data-fade-prev]', box)?.addEventListener('click', () => { show(at - 1); run(); });
+    $('[data-fade-next]', box)?.addEventListener('click', () => { show(at + 1); run(); });
+    ['pointerenter', 'focusin'].forEach((t) => box.addEventListener(t, () => { held = true; run(); }));
+    ['pointerleave', 'focusout'].forEach((t) => box.addEventListener(t, () => { held = false; run(); }));
+    whileVisible(box, (on) => { seen = on; run(); }, .15);
+  });
+
   /* ---------- measurement bars draw when seen ---------- */
   const measure = $('.x-measure');
   if (measure) visibleOnce(measure, () => measure.classList.add('in'), .25);
@@ -111,11 +129,13 @@
     `<button type="button" data-key="${k}" aria-controls="hotspot-info"><span aria-hidden="true">${n + 1}</span>${features[k][0]}</button>`).join('');
   const featBtns = $$('#hotspots button');
   const planParts = $$('#garden-diagram .plan-feature');
+  const featPhoto = { central: ['tomatoes-1000', 'Tomato plants tied to canes along a long bed'], side: ['photo-wall-bed', 'A long raised bed of squash beside the path'], small: ['w-beds-aerial', 'Dark raised beds in rows beside the coloured fence'], compost: ['cas-compost', 'The pallet compost bin on the plot'], tables: ['club-path', 'Students at the work tables, faces blurred'] };
   const showFeature = (key) => {
     const [title, dims, note] = features[key];
     press(featBtns, featBtns[keys.indexOf(key)]);
     planParts.forEach((g) => g.classList.toggle('selected', g.dataset.key === key));
-    $('#hotspot-info').innerHTML = `<h4>${title}</h4><ul class="x-dims">${dims.map((d) => `<li>${d}</li>`).join('')}</ul><p>${note}</p>`;
+    const [ph, phAlt] = featPhoto[key];
+    $('#hotspot-info').innerHTML = `<figure class="x-feat-ph"><img src="${IMG}${ph}.webp" alt="${phAlt}" decoding="async"></figure><div><h4>${title}</h4><ul class="x-dims">${dims.map((d) => `<li>${d}</li>`).join('')}</ul><p>${note}</p></div>`;
   };
   [...featBtns, ...planParts].forEach((el) => {
     el.addEventListener('click', () => showFeature(el.dataset.key));
