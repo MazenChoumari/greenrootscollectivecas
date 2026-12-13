@@ -20,7 +20,7 @@
     ['build', 'II', 'The making', 'A notebook sketch, salvaged pallets and a lot of soil, then <em>a garden.</em>', '05–06'],
     ['team', 'III', 'The people', 'Leaders, pathways and a weekly club where <em>older students teach younger ones.</em>', '07–10'],
     ['impact', 'IV', 'The proof', 'What the garden made possible, and the CAS evidence <em>behind it.</em>', '11–12'],
-    ['next', 'V', 'What grows next', 'A second school, a closer look, the documents, and <em>how to join.</em>', '13–16']
+    ['next', 'V', 'What grows next', 'A second school, a closer look, the documents, and <em>how to join.</em>', '13–17']
   ];
   const reveal = new IntersectionObserver((entries, o) => entries.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add('visible'); o.unobserve(e.target); }

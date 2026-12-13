@@ -22,7 +22,7 @@ window.GRC = {
     ['Management team', 'By invitation', 'Four to five students, chosen directly by the Executive Director.',
       ['No public form: invitation only', 'One to two years of commitment', 'A signed agreement with an early-exit clause', 'Direct accountability to the Director'], 'p-papers', 'Printed team member agreements laid out beside a laptop'],
     ['Operations team', 'By reliability', 'Experienced club members who have shown they can be relied on.',
-      ['Prove reliability as a club member', 'A face-to-face talk with the Director', 'A signed agreement', 'Two weeks shadowing the current role'], 'm-amgad', 'Amgad Almoutaz lifting a pallet on the grass'],
+      ['Prove reliability as a club member', 'A face-to-face talk with the Director', 'A signed agreement', 'Two weeks shadowing the current role'], 'club-path', 'Older students and a younger class at the garden work tables, faces blurred'],
     ['ESO / Bach member', 'Open sign-up', 'Open to older students through the official online form.',
       ['Fill in the form: year, tutor, availability', 'Accept the terms of participation', 'Management confirms a place', 'Join the weekly rota'], 'p-join', 'The Join Us poster with a QR code'],
     ['Primary class', 'Through teachers', 'Younger students join through their teachers and the timetable.',
@@ -54,7 +54,7 @@ window.GRC = {
   outcomes: [
     ['Identify own strengths and develop areas for growth', 'Founding GRC meant learning to lead, delegate and handle pressure. Strengths: planning and organising. Growth area: trusting others to carry work.', 'origin', 'Founding Log', 'm-mazen', 'Mazen Choumari behind a stack of salvaged pallets'],
     ['Undertake challenges and develop new skills', 'Building a garden from pallets, running weekly sessions for young children, designing a website and writing agreements were all new.', 'build', 'Build Log', 'm-amgad', 'Amgad Almoutaz lifting a pallet'],
-    ['Initiate and plan a CAS experience', 'Weeks of proposals, a mapped site, meetings with school leadership, a budget of about €306 and a timeline, all before construction started.', 'build', 'The original sketch', 'p-sketch', 'The hand-drawn garden plan'],
+    ['Initiate and plan a CAS experience', 'Weeks of proposals, a mapped site, meetings with school leadership, a budget of about €306 and a timeline, all before construction started.', 'build', 'The original sketch', 'b-materials', 'Seed bags and printed planning materials laid out on a school shelf'],
     ['Show commitment and perseverance', 'The build ran across a full school year, through weather, exam periods and changing team members.', 'garden', 'The finished garden', 'g23', 'Raised beds with a worn timber edge beside a gravel path'],
     ['Work collaboratively', 'Thirteen beds, two teams and one club, with the work divided, cover arranged when someone was missing and roles handed over.', 'team', 'The team', 'club-path', 'A student group beside the work tables, faces blurred'],
     ['Engage with issues of global significance', 'SDG 13 Climate Action and SDG 4 Quality Education, worked on locally through green space, food growing and environmental education.', 'impact', 'Impact', 'g17', 'Rows of raised beds seen from the path'],
