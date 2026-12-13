@@ -320,3 +320,12 @@ main>#next{background:radial-gradient(70% 70% at 100% 0,rgba(255,244,214,.55),tr
 .x-epilogue .x-epi-inner>*{margin-left:auto!important;margin-right:auto!important;max-width:46rem;text-align:center}
 .x-epilogue .x-epi-kicker{justify-content:center}
 .x-next-stage{max-height:min(56vh,450px)}
+
+/* photos keep moving on every computer, even with reduced-motion turned on */
+.x-wall.run .x-wall-row[data-dir="left"] .x-wall-track{animation:wall-left 70s linear infinite!important}
+.x-wall.run .x-wall-row[data-dir="right"] .x-wall-track{animation:wall-right 80s linear infinite!important}
+.x-wall .x-wall-row{overflow:hidden}
+@media (prefers-reduced-motion:reduce){
+  .x-wall .x-wall-row{overflow:hidden!important}
+  .x-reel-stage img,.x-peak-stage img,.x-next-stage img{transition:opacity 1.2s ease!important}
+}

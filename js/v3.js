@@ -37,7 +37,7 @@
     const imgs = $$('.x-reel-stage img', reel);
     const ctrl = $('.x-ctrl', reel);
     const cap = $('#reel-cap');
-    let i = 0, timer = 0, held = false, seen = false;
+    let i = 0, timer = 0, seen = false;
     const count = window.GRC_ctrl(ctrl, imgs.length, (d) => { go(i + d); restart(); });
     function go(k) {
       imgs[i].classList.remove('on');
@@ -48,11 +48,11 @@
     }
     function restart() {
       clearInterval(timer);
-      if (reduce.matches || held || !seen) return;
+      if (!seen) return;
       timer = setInterval(() => go(i + 1), 5200);
     }
     go(0);
-    whileVisible(reel, (on) => { seen = on; restart(); }, .3);
+    whileVisible(reel, (on) => { seen = on; restart(); }, .12);
   }
 
   /* ---------- founding log: the page holds still while the bar fills ---------- */
@@ -187,7 +187,7 @@
       <div class="x-step-panel" aria-live="polite"></div>`;
     const btns = $$('[data-step]', session);
     const panel = $('.x-step-panel', session);
-    let at = 0, timer = 0, touched = false, seen = false;
+    let at = 0, timer = 0, seen = false;
     const show = (k) => {
       at = k;
       press(btns, btns[k]);
@@ -197,11 +197,11 @@
     };
     const cycle = () => {
       clearInterval(timer);
-      if (reduce.matches || touched || !seen) return;
+      if (!seen) return;
       timer = setInterval(() => show((at + 1) % data.session.length), 4600);
     };
-    btns.forEach((b, k) => b.addEventListener('click', () => { touched = true; clearInterval(timer); show(k); }));
-    whileVisible(session, (on) => { seen = on; cycle(); }, .4);
+    btns.forEach((b, k) => b.addEventListener('click', () => { show(k); cycle(); }));
+    whileVisible(session, (on) => { seen = on; cycle(); }, .12);
     show(0);
   }
 
@@ -235,7 +235,7 @@
   if (wall) {
     const originals = $$('.gallery-photo', wall);
     originals.forEach((el, k) => { el.dataset.i = k; });
-    if (!reduce.matches) {
+    {
       $$('.x-wall-track', wall).forEach((trackEl) => {
         $$('.gallery-photo', trackEl).forEach((el) => {
           const c = el.cloneNode(true);

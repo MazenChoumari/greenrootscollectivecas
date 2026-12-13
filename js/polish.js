@@ -21,11 +21,11 @@
     }
     function restart() {
       clearInterval(timer);
-      if (reduce.matches || !seen) return;
+      if (!seen) return;
       timer = setInterval(() => go(i + 1), every);
     }
     go(i);
-    new IntersectionObserver(([e]) => { seen = e.isIntersecting; restart(); }, { threshold: .3 }).observe(root);
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; restart(); }, { threshold: .12 }).observe(root);
   };
 
   const peak = $('#garden-peak');
