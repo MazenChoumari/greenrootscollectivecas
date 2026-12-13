@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="css/journey.css">
 <link rel="stylesheet" href="css/finish.css">
 <link rel="stylesheet" href="css/v3.css">
+<link rel="stylesheet" href="css/v4.css">
 <script src="js/data.js" defer></script>
 <script src="js/site.js" defer></script>
 <script src="js/journey.js" defer></script>
@@ -31,7 +32,15 @@
       <a href="#club">The club</a><a href="#cas">CAS</a><a href="#gallery">Photos</a>
     </nav>
     <div class="actions">
-      <button id="music" type="button" aria-pressed="false" aria-label="Play music" title="Play music"><span class="action-icon" aria-hidden="true">♫</span><span id="mtxt">Play music</span></button>
+      <div class="x-player" id="player" data-state="idle">
+        <button id="music" type="button" aria-pressed="false" aria-label="Play music" title="Play music"><span class="x-eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="mtxt">Play music</span></button>
+        <div class="x-player-ctl" role="group" aria-label="Music controls">
+          <button type="button" id="m-prev" aria-label="Previous track" title="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5.5v13L9 12z"/></svg></button>
+          <span id="m-track" aria-live="off">1 / 5</span>
+          <button type="button" id="m-next" aria-label="Next track" title="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5.5v13L15 12z"/></svg></button>
+          <i class="x-player-bar" aria-hidden="true"><b></b></i>
+        </div>
+      </div>
       <button type="button" id="menu-open" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false"><i class="menu-icon" aria-hidden="true"></i><span>Menu</span></button>
     </div>
   </div>
@@ -43,27 +52,28 @@
     <form method="dialog"><button aria-label="Close menu">×</button></form>
   </div>
   <nav class="index" aria-label="All chapters">
-<div class="menu-group"><p class="eyebrow">The project</p>
-      <a href="#home"><span class="nav-number" aria-hidden="true">01</span><span><strong>Home</strong><small>The Greenroots showcase</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
-      <a href="#gap"><span class="nav-number" aria-hidden="true">02</span><span><strong>The Gap</strong><small>The plot before the build</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
-      <a href="#origin"><span class="nav-number" aria-hidden="true">03</span><span><strong>Founding Log</strong><small>How the idea took root</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
-      <a href="#build"><span class="nav-number" aria-hidden="true">04</span><span><strong>Build Log</strong><small>Plans, materials and construction</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
-      <a href="#garden"><span class="nav-number" aria-hidden="true">05</span><span><strong>The Finished Garden</strong><small>Compare the site and explore the plan</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
+<div class="menu-group"><p class="eyebrow">The story</p>
+      <a href="#home"><span class="nav-number" aria-hidden="true">01</span><span class="nav-text"><strong>Home</strong><small>The Greenroots showcase</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
+      <a href="#crew"><span class="nav-number" aria-hidden="true">02</span><span class="nav-text"><strong>The Crew</strong><small>Meet the six presenters</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
+      <a href="#gap"><span class="nav-number" aria-hidden="true">03</span><span class="nav-text"><strong>The Gap</strong><small>The plot before the build</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
+      <a href="#origin"><span class="nav-number" aria-hidden="true">04</span><span class="nav-text"><strong>Founding Log</strong><small>How the idea took root</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
+      <a href="#build"><span class="nav-number" aria-hidden="true">05</span><span class="nav-text"><strong>Build Log</strong><small>Plans, materials and construction</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
+      <a href="#garden"><span class="nav-number" aria-hidden="true">06</span><span class="nav-text"><strong>The Finished Garden</strong><small>Before, after and the layout</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
     </div>
 <div class="menu-group"><p class="eyebrow">The people</p>
-      <a href="#team"><span class="nav-number" aria-hidden="true">06</span><span><strong>Team</strong><small>Who does what</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
-      <a href="participants.html"><span class="nav-number" aria-hidden="true">↗</span><span><strong>Participants</strong><small>Faces and names behind the project</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
-      <a href="#pathways"><span class="nav-number" aria-hidden="true">07</span><span><strong>Pathways</strong><small>Find your place in the project</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
-      <a href="#club"><span class="nav-number" aria-hidden="true">08</span><span><strong>The Club</strong><small>A session, step by step</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
-      <a href="#systems"><span class="nav-number" aria-hidden="true">09</span><span><strong>Systems</strong><small>How the work gets handed over</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
+      <a href="#team"><span class="nav-number" aria-hidden="true">07</span><span class="nav-text"><strong>Team</strong><small>Who does what</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
+      <a href="participants.html"><span class="nav-number" aria-hidden="true">→</span><span class="nav-text"><strong>Participants</strong><small>Faces and names behind the project</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
+      <a href="#pathways"><span class="nav-number" aria-hidden="true">08</span><span class="nav-text"><strong>Pathways</strong><small>Find your place in the project</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
+      <a href="#club"><span class="nav-number" aria-hidden="true">09</span><span class="nav-text"><strong>The Club</strong><small>A session, step by step</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
+      <a href="#systems"><span class="nav-number" aria-hidden="true">10</span><span class="nav-text"><strong>Systems</strong><small>How the work gets handed over</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
     </div>
 <div class="menu-group"><p class="eyebrow">Evidence & resources</p>
-      <a href="#impact"><span class="nav-number" aria-hidden="true">10</span><span><strong>Impact</strong><small>Results from the pilot garden</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
-      <a href="#cas"><span class="nav-number" aria-hidden="true">11</span><span><strong>CAS Evidence</strong><small>Creativity, activity and service</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
-      <a href="#next"><span class="nav-number" aria-hidden="true">12</span><span><strong>What’s Next</strong><small>The proposal for a second school</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
-      <a href="#gallery"><span class="nav-number" aria-hidden="true">13</span><span><strong>Photo Wall</strong><small>A closer look at the garden</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
-      <a href="#library"><span class="nav-number" aria-hidden="true">14</span><span><strong>Library</strong><small>Plans, proposals and field notes</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
-      <a href="#contact"><span class="nav-number" aria-hidden="true">15</span><span><strong>Visit &amp; Join</strong><small>Come to the garden or get involved</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
+      <a href="#impact"><span class="nav-number" aria-hidden="true">11</span><span class="nav-text"><strong>Impact</strong><small>Results from the pilot garden</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
+      <a href="#cas"><span class="nav-number" aria-hidden="true">12</span><span class="nav-text"><strong>CAS Evidence</strong><small>Creativity, activity and service</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
+      <a href="#next"><span class="nav-number" aria-hidden="true">13</span><span class="nav-text"><strong>What’s Next</strong><small>The proposal for a second school</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
+      <a href="#gallery"><span class="nav-number" aria-hidden="true">14</span><span class="nav-text"><strong>Photo Wall</strong><small>A closer look at the garden</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
+      <a href="#library"><span class="nav-number" aria-hidden="true">15</span><span class="nav-text"><strong>Library</strong><small>Plans, proposals and field notes</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
+      <a href="#contact"><span class="nav-number" aria-hidden="true">16</span><span class="nav-text"><strong>Visit &amp; Join</strong><small>Come to the garden or get involved</small></span><span class="drawer-arrow" aria-hidden="true">↗</span></a>
     </div>
   </nav>
   <div class="drawer-footer"><a class="button" href="#contact">Visit &amp; join <span aria-hidden="true">↗</span></a><a href="mailto:greenrootscollectiveorg@gmail.com">Email Greenroots</a></div>
