@@ -18,26 +18,33 @@
   const press = (buttons, active) => buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === active)));
   const ext = (href) => /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : '';
 
+  /* shared photo controls: previous / counter / next (photos still play on their own) */
+  const chev = (d) => `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="${d > 0 ? 'M6 3.5 10.5 8 6 12.5' : 'M10 3.5 5.5 8 10 12.5'}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  window.GRC_ctrl = (box, total, step) => {
+    if (!box) return () => {};
+    const pad = (n) => String(n).padStart(2, '0');
+    box.innerHTML = `<button type="button" class="x-ctrl-btn" aria-label="Previous photo">${chev(-1)}</button><span class="x-ctrl-count"><b>01</b><i>/</i>${pad(total)}</span><button type="button" class="x-ctrl-btn" aria-label="Next photo">${chev(1)}</button>`;
+    const [prev, next] = $$('button', box);
+    prev.addEventListener('click', () => step(-1));
+    next.addEventListener('click', () => step(1));
+    const num = $('b', box);
+    return (k) => { num.textContent = pad(k + 1); };
+  };
+
   /* ---------- gap: rotating photographs ---------- */
   const reel = $('#gap-reel');
   if (reel) {
     const imgs = $$('.x-reel-stage img', reel);
-    const dots = $('.x-reel-dots', reel);
+    const ctrl = $('.x-ctrl', reel);
     const cap = $('#reel-cap');
     let i = 0, timer = 0, held = false, seen = false;
-    imgs.forEach((_, k) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.setAttribute('aria-label', `Show photo ${k + 1} of ${imgs.length}`);
-      b.addEventListener('click', () => { go(k); restart(); });
-      dots.appendChild(b);
-    });
+    const count = window.GRC_ctrl(ctrl, imgs.length, (d) => { go(i + d); restart(); });
     function go(k) {
       imgs[i].classList.remove('on');
       i = (k + imgs.length) % imgs.length;
       imgs[i].classList.add('on');
       cap.textContent = imgs[i].dataset.cap;
-      $$('button', dots).forEach((d, j) => d.setAttribute('aria-current', String(j === i)));
+      count(i);
     }
     function restart() {
       clearInterval(timer);
@@ -45,8 +52,6 @@
       timer = setInterval(() => go(i + 1), 5200);
     }
     go(0);
-    ['pointerenter', 'focusin'].forEach((t) => reel.addEventListener(t, () => { held = true; restart(); }));
-    ['pointerleave', 'focusout'].forEach((t) => reel.addEventListener(t, () => { held = false; restart(); }));
     whileVisible(reel, (on) => { seen = on; restart(); }, .3);
   }
 

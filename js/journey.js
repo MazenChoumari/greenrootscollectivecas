@@ -8,7 +8,7 @@
 
   // Chapter counters ("04 / 15", with Home as 01)
   chapters.forEach((section, i) => {
-    const eyebrow = $('.chapter-head .eyebrow', section);
+    const eyebrow = $('.chapter-head .eyebrow, .gap-head .eyebrow', section);
     if (!eyebrow || $('.chapter-count', eyebrow)) return;
     const n = String(i + 2).padStart(2, '0');
     eyebrow.insertAdjacentHTML('afterbegin', `<span class="chapter-count" aria-hidden="true">${n} / ${chapters.length + 1}</span>`);

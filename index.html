@@ -17,6 +17,7 @@
 <script src="js/journey.js" defer></script>
 <script src="js/v3.js" defer></script>
 <script src="js/motion.js" defer></script>
+<script src="js/polish.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -88,7 +89,7 @@
 <section id="crew" class="chapter crew" aria-labelledby="crew-title"><div class="x-crew-glow" aria-hidden="true"></div><div class="wrap"><header class="chapter-head" data-reveal><p class="eyebrow">The Crew</p><h2 id="crew-title">Howdy, fellas. <em>Meet the crew.</em></h2><p class="chapter-intro">Greenroots Collective is an organisation built by students. These are the six members presenting it at the CAS fair, partners.</p></header>
 <div class="x-crew" data-reveal>
   <figure class="x-crew-card"><img src="images/editorial/m-amgad.webp" width="825" height="1100" alt="Amgad Almoutaz lifting a pallet on the grass" loading="lazy" decoding="async"><figcaption><span class="no" aria-hidden="true">01</span><b>Amgad Almoutaz</b><small>Member and Operations Leader</small></figcaption></figure>
-  <figure class="x-crew-card"><img src="images/editorial/m-tom.webp" width="825" height="1100" alt="Tom Lee standing behind a stack of pallets" loading="lazy" decoding="async"><figcaption><span class="no" aria-hidden="true">02</span><b>Tom Lee</b><small>CAS member</small></figcaption></figure>
+  <figure class="x-crew-card"><img src="images/editorial/m-tom.webp" width="825" height="1100" alt="Tom Lee holding recycling bags in a classroom" loading="lazy" decoding="async"><figcaption><span class="no" aria-hidden="true">02</span><b>Tom Lee</b><small>CAS member</small></figcaption></figure>
   <figure class="x-crew-card star"><img src="images/editorial/m-mazen-zoom.webp" width="690" height="1014" alt="Mazen Choumari smiling behind a stack of salvaged pallets in the school garden" loading="eager" decoding="async"><figcaption><span class="no" aria-hidden="true">03</span><b>Mazen Choumari</b><small>Member and Executive Director</small></figcaption></figure>
   <figure class="x-crew-card"><img src="images/editorial/m-ahmed.webp" width="825" height="1100" alt="Ahmed Almoutaz emptying a bag into a yellow recycling bin" loading="lazy" decoding="async"><figcaption><span class="no" aria-hidden="true">04</span><b>Ahmed Almoutaz</b><small>CAS member</small></figcaption></figure>
   <figure class="x-crew-card"><img src="images/editorial/m-chengji.webp" width="825" height="1100" alt="Chengji Zhao smiling beside a recycling bin" loading="lazy" decoding="async"><figcaption><span class="no" aria-hidden="true">05</span><b>Chengji Zhao</b><small>CAS member</small></figcaption></figure>
@@ -99,18 +100,20 @@
   <div class="wrap gap-grid">
     <div class="x-reel" id="gap-reel" role="group" aria-roledescription="carousel" aria-label="The plot before the build">
       <div class="x-reel-stage">
-        <img class="on" src="images/editorial/untouched-1000.webp" width="960" height="1280" alt="Uncultivated school plot bordered by trees and hedges" data-cap="The plot before work began" decoding="async">
-        <img src="images/editorial/t1-untouched.webp" width="960" height="720" alt="Grass and a hedge beside the coloured fence" data-cap="Grass and hedge beside the coloured fence" loading="lazy" decoding="async">
-        <img src="images/editorial/corner-1000.webp" width="720" height="900" alt="Unused ground beside the school building" data-cap="At the edge of campus" loading="lazy" decoding="async">
-        <img src="images/editorial/b-ivy.webp" width="960" height="1280" alt="A wheelbarrow full of ivy and cut branches" data-cap="Ivy and cuttings come out" loading="lazy" decoding="async">
-        <img src="images/editorial/b-clear.webp" width="960" height="1280" alt="A shovel and wheelbarrow of soil on the plot" data-cap="The first strip cleared" loading="lazy" decoding="async">
-        <img src="images/editorial/r-before5.webp" width="960" height="1280" alt="Bare ground and a green patch below the school building" data-cap="The ground by the school building" loading="lazy" decoding="async">
-        <img src="images/editorial/r-before7.webp" width="960" height="1280" alt="An ivy-covered hedge and a path of bare soil" data-cap="Ivy along the hedge" loading="lazy" decoding="async">
-        <img src="images/editorial/r-before10.webp" width="960" height="1280" alt="Long shadows across the grass with a pallet and tools" data-cap="Long shadows over the grass" loading="lazy" decoding="async">
-        <img src="images/editorial/r-before13.webp" width="960" height="1280" alt="Bare soil, tools and a pile of pallets by the hedge" data-cap="Tools and pallets by the hedge" loading="lazy" decoding="async">
-        <img src="images/editorial/r-before23.webp" width="960" height="1280" alt="A strip of levelled soil with bags and a wheelbarrow at the edge" data-cap="Soil levelled, ready for beds" loading="lazy" decoding="async">
+        <img class="on" src="images/editorial/untouched-1000.webp" width="960" height="1280" alt="Uncultivated school plot bordered by trees and hedges" data-cap="The corner before anyone touched it" decoding="async">
+        <img src="images/editorial/r-before7.webp" width="960" height="1280" alt="An ivy-covered hedge and a path of bare soil" data-cap="Ivy creeping over the hedge" loading="lazy" decoding="async">
+        <img src="images/editorial/corner-1000.webp" width="720" height="900" alt="Unused ground beside the school building" data-cap="Unused ground under the school sign" loading="lazy" decoding="async">
+        <img src="images/editorial/r-before5.webp" width="960" height="1280" alt="Bare ground and a green patch below the school building" data-cap="Bare patches below the building" loading="lazy" decoding="async">
+        <img src="images/editorial/r-before10.webp" width="960" height="1280" alt="Long shadows across the grass with a pallet and tools" data-cap="First tools on the grass" loading="lazy" decoding="async">
+        <img src="images/editorial/b-ivy.webp" width="960" height="1280" alt="A wheelbarrow full of ivy and cut branches" data-cap="Ivy out, one wheelbarrow at a time" loading="lazy" decoding="async">
+        <img src="images/editorial/b-clear.webp" width="960" height="1280" alt="A shovel and wheelbarrow of soil on the plot" data-cap="The first strip dug along the hedge" loading="lazy" decoding="async">
+        <img src="images/editorial/r-before13.webp" width="960" height="1280" alt="Bare soil, tools and a pile of pallets by the hedge" data-cap="Salvaged pallets waiting by the hedge" loading="lazy" decoding="async">
+        <img src="images/editorial/t2-cleared.webp" width="960" height="720" alt="The plot cleared and marked out beside the coloured fence" data-cap="Cleared and marked out" loading="lazy" decoding="async">
+        <img src="images/editorial/b-boards.webp" width="1000" height="750" alt="Pallets taken apart into boards on the plot" data-cap="Pallets taken apart into boards" loading="lazy" decoding="async">
+        <img src="images/editorial/b-soilbarrow.webp" width="960" height="1280" alt="A wheelbarrow with a bag of substrate on bare soil" data-cap="The first bag of substrate arrives" loading="lazy" decoding="async">
+        <img src="images/editorial/r-before23.webp" width="960" height="1280" alt="A strip of levelled soil with bags and a wheelbarrow at the edge" data-cap="Levelled and ready for the beds" loading="lazy" decoding="async">
       </div>
-      <div class="x-reel-foot"><p class="x-reel-cap" id="reel-cap">The plot before work began</p><div class="x-reel-dots" role="group" aria-label="Choose a photo"></div></div>
+      <div class="x-reel-foot"><p class="x-reel-cap" id="reel-cap">The corner before anyone touched it</p><div class="x-ctrl" role="group" aria-label="Photo controls"></div></div>
     </div>
     <div class="gap-story">
       <header class="gap-head">
@@ -133,10 +136,10 @@
     <div class="x-log" id="founding-log">
       <div class="x-log-rail" aria-hidden="true"><i></i></div>
       <ol class="x-log-steps">
-        <li><span class="x-no">01</span><time>October 2024</time><h3>The idea</h3><p>Mazen Choumari started Greenroots to make sustainability something that could be practised every day at school.</p></li>
-        <li><span class="x-no">02</span><time>Proposals and meetings</time><h3>Make the case</h3><p>The plan took shape through proposals, site mapping and meetings with teachers and school leadership.</p></li>
-        <li><span class="x-no">03</span><time>Clearing and building</time><h3>Make the space</h3><p>The ground was cleared and levelled, and salvaged pallets were turned into raised beds and work areas.</p></li>
-        <li><span class="x-no">04</span><time>Week after week</time><h3>Make it last</h3><p>Weekly club sessions, student roles and written handovers gave the garden a life beyond construction.</p></li>
+        <li><figure class="x-log-ph"><img src="images/editorial/corner-1000.webp" alt="The unused corner beside the school building" loading="lazy" decoding="async"></figure><span class="x-no">01</span><time>October 2024</time><h3>The idea</h3><p>Mazen Choumari started Greenroots to make sustainability something that could be practised every day at school.</p></li>
+        <li><figure class="x-log-ph"><img src="images/editorial/p-poster.webp" alt="A Join Us poster with a QR code" loading="lazy" decoding="async"></figure><span class="x-no">02</span><time>Proposals and meetings</time><h3>Make the case</h3><p>The plan took shape through proposals, site mapping and meetings with teachers and school leadership.</p></li>
+        <li><figure class="x-log-ph"><img src="images/editorial/b-boards.webp" alt="Pallets taken apart into boards on the plot" loading="lazy" decoding="async"></figure><span class="x-no">03</span><time>Clearing and building</time><h3>Make the space</h3><p>The ground was cleared and levelled, and salvaged pallets were turned into raised beds and work areas.</p></li>
+        <li><figure class="x-log-ph"><img src="images/editorial/c-circle2.webp" alt="Younger students sitting in a circle on the grass" loading="lazy" decoding="async"></figure><span class="x-no">04</span><time>Week after week</time><h3>Make it last</h3><p>Weekly club sessions, student roles and written handovers gave the garden a life beyond construction.</p></li>
       </ol>
     </div>
     <p class="x-log-hint" aria-hidden="true">Scroll to follow the story</p>
@@ -147,37 +150,44 @@
   <div class="build-story">
     <div class="build-index" role="group" aria-label="Build stages" hidden><button class="stage" type="button" data-select="0" aria-pressed="true" aria-controls="build-stage-0"><b>01</b>Plan</button><button class="stage" type="button" data-select="1" aria-pressed="false" aria-controls="build-stage-1"><b>02</b>Prepare</button><button class="stage" type="button" data-select="2" aria-pressed="false" aria-controls="build-stage-2"><b>03</b>Clear</button><button class="stage" type="button" data-select="3" aria-pressed="false" aria-controls="build-stage-3"><b>04</b>Build</button><button class="stage" type="button" data-select="4" aria-pressed="false" aria-controls="build-stage-4"><b>05</b>Fill & plant</button></div>
     <div class="build-panels">
-      <section id="build-stage-0" class="build-stage"><h3>Plan the plot</h3><p>The site was measured and working paths, beds and gathering places were drawn. The notebook sketch beside this log is the plan the team worked from.</p><div class="stage-photos n2"><figure class="lead"><img src="images/editorial/b-materials.webp" alt="Seed bags and printed materials on a school shelf" loading="lazy" decoding="async"><figcaption>Seed bags and printed materials set out for the team</figcaption></figure><figure><img src="images/editorial/p-papers.webp" alt="Printed team member agreements laid out beside a laptop" loading="lazy" decoding="async"><figcaption>Team Member Agreements printed beside a laptop</figcaption></figure></div></section>
-      <section id="build-stage-1" class="build-stage"><h3>Prepare and make it safe</h3><p>Before any digging, the plot needed warning signs and the right equipment, so the work could be done safely.</p><div class="stage-photos n3"><figure class="lead"><img src="images/editorial/b-signs.webp" alt="Printed caution and do-not-enter signs lying on bare soil" loading="lazy" decoding="async"><figcaption>Safety signs printed for the plot</figcaption></figure><figure><img src="images/editorial/p-fence.webp" alt="A Scan here sign on the garden fence and a caution sign on the grass" loading="lazy" decoding="async"><figcaption>Signs set out along the fence</figcaption></figure><figure><img src="images/editorial/p-flyers.webp" alt="A stack of Scan here and caution notices" loading="lazy" decoding="async"><figcaption>Notices printed for the garden</figcaption></figure></div></section>
-      <section id="build-stage-2" class="build-stage"><h3>Clear the ground</h3><p>Remove weeds, ivy and rubbish, level the soil and keep the paths clear for the future beds.</p><div class="stage-photos n2"><figure><img src="images/editorial/b-clear.webp" alt="A shovel and wheelbarrow of soil on the plot" loading="lazy" decoding="async"><figcaption>Spade and wheelbarrow on the cleared strip</figcaption></figure><figure><img src="images/editorial/b-ivy.webp" alt="A wheelbarrow full of ivy and cut branches" loading="lazy" decoding="async"><figcaption>Ivy and cuttings taken out in the wheelbarrow</figcaption></figure></div></section>
-      <section id="build-stage-3" class="build-stage"><h3>Turn pallets into beds</h3><p>Cut, sand and assemble salvaged pallets. The dossier estimates €306.59 in pilot build costs.</p><div class="stage-photos n5"><figure class="lead"><img src="images/editorial/b-boards.webp" alt="Pallet boards and a stack of pallets on the plot" loading="lazy" decoding="async"><figcaption>Pallet boards laid out for cutting</figcaption></figure><figure><img src="images/editorial/m-amgad.webp" alt="Amgad Almoutaz lifting a pallet from a pile on the grass" loading="lazy" decoding="async"><figcaption>Amgad Almoutaz sorting salvaged pallets</figcaption></figure><figure><img src="images/editorial/m-tom.webp" alt="Tom Lee standing behind a stack of pallets" loading="lazy" decoding="async"><figcaption>Tom Lee with a stack ready to cut</figcaption></figure><figure><img src="images/editorial/b-palletbin.webp" alt="A compost bin made of pallets" loading="lazy" decoding="async"><figcaption>A pallet compost bin built on site</figcaption></figure><figure><img src="images/editorial/b-frames.webp" alt="Looking down at wooden pallet frames and a pair of feet" loading="lazy" decoding="async"><figcaption>Frames taking shape beside the path</figcaption></figure></div></section>
-      <section id="build-stage-4" class="build-stage"><h3>Fill the beds and plant</h3><p>Fill the beds with soil, sow seeds and set up routines for watering, composting and care.</p><div class="stage-photos n3"><figure class="lead"><img src="images/editorial/b-seedlings.webp" alt="Young seedlings in a raised bed" loading="lazy" decoding="async"><figcaption>Seedlings in a filled bed</figcaption></figure><figure><img src="images/editorial/b-soil.webp" alt="A gloved hand pushing a wheelbarrow of soil bags" loading="lazy" decoding="async"><figcaption>Soil bags on the wheelbarrow</figcaption></figure><figure><img src="images/editorial/b-soilbarrow.webp" alt="A wheelbarrow with a bag of substrate on bare soil" loading="lazy" decoding="async"><figcaption>A bag of substrate on the cleared ground</figcaption></figure></div></section>
+      <section id="build-stage-0" class="build-stage"><h3>Plan the plot</h3><p>The site was measured and working paths, beds and gathering places were drawn. The notebook sketch beside this log is the plan the team worked from.</p><div class="stage-photos n2"><figure class="lead"><img src="images/editorial/b-materials.webp" alt="Seed bags and printed materials on a school shelf" loading="lazy" decoding="async"><figcaption>Seed bags and Greenroots booklets on the club trolley</figcaption></figure><figure><img src="images/editorial/p-papers.webp" alt="Printed team member agreements laid out beside a laptop" loading="lazy" decoding="async"><figcaption>Team Member Agreements, printed next to the Greenroots website</figcaption></figure></div></section>
+      <section id="build-stage-1" class="build-stage"><h3>Prepare and make it safe</h3><p>Before any digging, the plot needed warning signs and the right equipment, so the work could be done safely.</p><div class="stage-photos n3"><figure class="lead"><img src="images/editorial/b-signs.webp" alt="Printed caution and do-not-enter signs lying on bare soil" loading="lazy" decoding="async"><figcaption>Caution and Do Not Enter signs, printed before any digging</figcaption></figure><figure><img src="images/editorial/p-fence.webp" alt="A Scan here sign on the garden fence and a caution sign on the grass" loading="lazy" decoding="async"><figcaption>A Scan Here sign tied to the garden fence</figcaption></figure><figure><img src="images/editorial/p-flyers.webp" alt="A stack of Scan here and caution notices" loading="lazy" decoding="async"><figcaption>QR join flyers and caution notices, fresh off the printer</figcaption></figure></div></section>
+      <section id="build-stage-2" class="build-stage"><h3>Clear the ground</h3><p>Remove weeds, ivy and rubbish, level the soil and keep the paths clear for the future beds.</p><div class="stage-photos n2"><figure><img src="images/editorial/b-clear.webp" alt="A shovel and wheelbarrow of soil on the plot" loading="lazy" decoding="async"><figcaption>The first strip dug out along the hedge</figcaption></figure><figure><img src="images/editorial/b-ivy.webp" alt="A wheelbarrow full of ivy and cut branches" loading="lazy" decoding="async"><figcaption>Ivy pulled from the hedge, one wheelbarrow at a time</figcaption></figure></div></section>
+      <section id="build-stage-3" class="build-stage"><h3>Turn pallets into beds</h3><p>Cut, sand and assemble salvaged pallets. The dossier estimates €306.59 in pilot build costs.</p><div class="stage-photos n5"><figure class="lead"><img src="images/editorial/b-boards.webp" alt="Pallet boards and a stack of pallets on the plot" loading="lazy" decoding="async"><figcaption>Salvaged pallets taken apart into boards</figcaption></figure><figure><img src="images/editorial/m-amgad.webp" alt="Amgad Almoutaz lifting a pallet from a pile on the grass" loading="lazy" decoding="async"><figcaption>Amgad Almoutaz hauling pallets across the grass</figcaption></figure><figure><img src="images/editorial/m-mazen.webp" alt="Mazen Choumari with a stack of pallets on the grass" loading="lazy" decoding="async"><figcaption>Mazen Choumari stacking pallets for the beds</figcaption></figure><figure><img src="images/editorial/b-palletbin.webp" alt="A compost bin made of pallets" loading="lazy" decoding="async"><figcaption>The compost bin, built from four pallets</figcaption></figure><figure><img src="images/editorial/b-frames.webp" alt="Looking down at wooden pallet frames and a pair of feet" loading="lazy" decoding="async"><figcaption>A new frame going together beside the first beds</figcaption></figure></div></section>
+      <section id="build-stage-4" class="build-stage"><h3>Fill the beds and plant</h3><p>Fill the beds with soil, sow seeds and set up routines for watering, composting and care.</p><div class="stage-photos n3"><figure class="lead"><img src="images/editorial/b-seedlings.webp" alt="Young seedlings in a raised bed" loading="lazy" decoding="async"><figcaption>First seedlings in the long side bed</figcaption></figure><figure><img src="images/editorial/b-soil.webp" alt="A gloved hand pushing a wheelbarrow of soil bags" loading="lazy" decoding="async"><figcaption>Bags of substrate wheeled in from the entrance</figcaption></figure><figure><img src="images/editorial/b-soilbarrow.webp" alt="A wheelbarrow with a bag of substrate on bare soil" loading="lazy" decoding="async"><figcaption>Substrate tipped onto the levelled ground</figcaption></figure></div></section>
     </div>
   </div>
   <div class="drafting"><div class="x-sheet">
     <p class="eyebrow">Planning evidence</p>
     <h3>The original sketch</h3>
     <figure id="original-plan" class="build-sketch"><img src="images/editorial/p-sketch.webp" width="865" height="1200" alt="Hand-drawn plan of the plot, about 6 m by 12 m, with a long bed on the right, a central bed, ten small beds, compost, two tables and a water pipe" loading="lazy" decoding="async"><figcaption>Notebook plan · ≈ 6 m × ≈ 12 m · water pipe marked bottom right</figcaption></figure>
-    <div class="x-measure" aria-label="Where the sketch and the dossier differ">
-      <p class="x-measure-title">Sketch vs dossier</p>
-      <p class="x-legend"><span class="k sk">Notebook sketch</span><span class="k ds">Dossier v2.2</span></p>
-      <div class="x-m-row"><span class="x-m-label">Long bed</span>
-        <div class="x-m-bar sk"><i style="--w:100%"></i><b>≈ 11.4 m · one bed</b></div>
-        <div class="x-m-bar ds"><i style="--w:48.5%"></i><i style="--w:48.5%"></i><b>5.6 m + 5.8 m · two beds</b></div></div>
-      <div class="x-m-row"><span class="x-m-label">Long-bed width</span>
-        <div class="x-m-bar sk"><i style="--w:100%"></i><b>90 cm</b></div>
-        <div class="x-m-bar ds"><i style="--w:77.7%"></i><b>almost 70 cm</b></div></div>
-      <div class="x-m-row"><span class="x-m-label">Central bed</span>
-        <div class="x-m-bar sk"><i style="--w:93%"></i><b>4 m</b></div>
-        <div class="x-m-bar ds"><i style="--w:100%"></i><b>4.3 m</b></div></div>
-      <div class="x-m-row"><span class="x-m-label">Bed count</span>
-        <div class="x-m-dots sk" aria-label="12 beds drawn in the sketch"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b>12 drawn</b></div>
-        <div class="x-m-dots ds" aria-label="13 beds in the dossier"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b>13 beds</b></div></div>
+    <div class="x-spec" aria-label="The build in numbers">
+      <p class="x-spec-title">The build in numbers</p>
+      <div class="x-spec-top">
+        <p><b>13</b><span>raised beds</span></p>
+        <p><b>6 × 12<small> m</small></b><span>plot, about</span></p>
+        <p><b>€307</b><span>pilot budget</span></p>
+      </div>
+      <table class="x-spec-table">
+        <thead><tr><th scope="col">Bed</th><th scope="col">No.</th><th scope="col">Size</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Central bed</th><td>1</td><td>4.3 m × 60 cm</td></tr>
+          <tr><th scope="row">Long side beds</th><td>2</td><td>5.6 m and 5.8 m × 70 cm</td></tr>
+          <tr><th scope="row">Small beds</th><td>10</td><td>1.2 m × 60 cm</td></tr>
+          <tr><th scope="row">Bed height</th><td>13</td><td>15 cm</td></tr>
+        </tbody>
+      </table>
+      <ul class="x-spec-more">
+        <li><b>Compost</b>one heavy-duty bin</li>
+        <li><b>Workshop</b>two tables with shelves</li>
+        <li><b>Timber</b>salvaged pallet wood</li>
+      </ul>
     </div>
     <a class="chapter-link" href="#garden-plan">Explore the traced plan <span aria-hidden="true">↗</span></a>
   </div></div>
 </div></div></section>
 <section id="garden" class="chapter garden" aria-labelledby="garden-title"><div class="x-glow" aria-hidden="true"></div><div class="wrap"><header class="chapter-head" data-reveal><p class="eyebrow">The Finished Garden</p><h2 id="garden-title">Same corner. <em>A living classroom.</em></h2><p class="chapter-intro">Start with the untouched plot, then wipe from cleared ground to planted beds.</p></header>
+<div class="x-garden-row">
 <div class="compare" data-reveal>
   <div class="compare-view" id="compare-view" data-stage="0">
     <img class="cmp-cleared" src="images/editorial/t2-cleared.webp" width="960" height="720" alt="The plot cleared and marked out, with the school sign, coloured fence and a wheelbarrow in view" decoding="async">
@@ -189,6 +199,19 @@
   <div class="compare-footer"><div class="stage-tabs" role="group" aria-label="Garden stage"><button type="button" data-stage="0" aria-pressed="true"><b>1</b>Untouched</button><button type="button" data-stage="1" aria-pressed="false"><b>2</b>Cleared</button><button type="button" data-stage="2" aria-pressed="false"><b>3</b>Planted</button></div>
   <p id="compare-caption" aria-live="polite"></p></div>
   <p class="fine compare-note">Three views of the same plot, photographed from slightly different positions.</p>
+</div>
+  <figure class="x-peak" id="garden-peak" data-reveal aria-label="The garden at its peak">
+    <div class="x-peak-stage">
+      <img class="on" src="images/editorial/g19.webp" width="960" height="1280" alt="Courgette leaves spilling over a raised bed" data-cap="Courgette leaves taking over" decoding="async">
+      <img src="images/editorial/g21.webp" width="960" height="1280" alt="A long bed of courgettes between two paths" data-cap="The long bed in full leaf" loading="lazy" decoding="async">
+      <img src="images/editorial/w-tomatoes.webp" width="960" height="1280" alt="Tomato plants climbing their stakes" data-cap="Tomatoes up their stakes" loading="lazy" decoding="async">
+      <img src="images/editorial/g22.webp" width="960" height="1280" alt="Raised beds full of green beside the path" data-cap="Every bed filled" loading="lazy" decoding="async">
+      <img src="images/editorial/g20.webp" width="960" height="1280" alt="A small bed of young plants under the trees" data-cap="Shade-side beds" loading="lazy" decoding="async">
+      <img src="images/editorial/g24.webp" width="960" height="1280" alt="Tall leafy plants by the hedge" data-cap="Tall growth by the hedge" loading="lazy" decoding="async">
+      <img src="images/editorial/g27.webp" width="960" height="1280" alt="A young plant opening up in a raised bed" data-cap="New leaves every week" loading="lazy" decoding="async">
+    </div>
+    <figcaption class="x-peak-foot"><span><small>At its peak</small><b class="x-peak-cap">Courgette leaves taking over</b></span><span class="x-ctrl" role="group" aria-label="Photo controls"></span></figcaption>
+  </figure>
 </div>
 <div id="garden-plan" class="x-plan" data-reveal>
   <figure class="x-plan-paper">
