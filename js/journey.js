@@ -16,22 +16,22 @@
 
   // Act cards: the story in five parts
   const acts = [
-    ['gap', 'I', 'Why it started', 'A bare corner of campus, and an idea that students could <em>do something</em> with it.', '03–04', 'untouched-1000'],
-    ['build', 'II', 'The making', 'A notebook sketch, salvaged pallets and a lot of soil, then <em>a garden.</em>', '05–06', 'b-boards'],
-    ['team', 'III', 'The people', 'Leaders, pathways and a weekly club where <em>older students teach younger ones.</em>', '07–10', 'club-path'],
-    ['impact', 'IV', 'The proof', 'What the garden made possible, and the CAS evidence <em>behind it.</em>', '11–12', 'g17'],
-    ['next', 'V', 'What grows next', 'A second school, a closer look, the documents, and <em>how to join.</em>', '13–17', 'garden-path-960']
+    ['gap', 'I', 'Why it started', 'A bare corner of campus, and an idea that students could <em>do something</em> with it.', '02–03'],
+    ['build', 'II', 'The making', 'A notebook sketch, salvaged pallets and a lot of soil, then <em>a garden.</em>', '04–05'],
+    ['team', 'III', 'The people', 'Leaders, pathways and a weekly club where <em>older students teach younger ones.</em>', '06–09'],
+    ['impact', 'IV', 'The proof', 'What the garden made possible, and the CAS evidence <em>behind it.</em>', '10–11'],
+    ['next', 'V', 'What grows next', 'A second school, a closer look, the documents, and <em>how to join.</em>', '12–15']
   ];
   const reveal = new IntersectionObserver((entries, o) => entries.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add('visible'); o.unobserve(e.target); }
   }), { threshold: .25 });
-  acts.forEach(([id, no, title, copy, range, photo], k) => {
+  acts.forEach(([id, no, title, copy, range]) => {
     const section = document.getElementById(id);
     if (!section) return;
     const card = document.createElement('div');
     card.className = 'act-card';
     card.setAttribute('aria-hidden', 'true');
-    card.innerHTML = `<div class="leaf-layer" aria-hidden="true"></div><div class="wrap"><span class="act-no">${no}</span><div><span class="act-range">Act ${no} of V <i aria-hidden="true"></i> Chapters ${range}</span><h2>${title}</h2><p>${copy}</p><span class="act-dots" aria-hidden="true">${acts.map((_, j) => `<i${j <= k ? ' class="on"' : ''}></i>`).join('')}</span></div></div>`;
+    card.innerHTML = `<div class="leaf-layer" aria-hidden="true"></div><div class="wrap"><span class="act-no">${no}</span><div><span class="act-range">Act ${no} · Chapters ${range}</span><h2>${title}</h2><p>${copy}</p></div></div>`;
     section.before(card);
     reveal.observe(card);
   });
@@ -74,25 +74,15 @@
   addEventListener('resize', queue);
   frame();
 
-  // Smooth pointer depth on the hero (desktop only): the target is eased every frame, never jumped to
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce.matches) {
-    let tx = 0, ty = 0, cx = 0, cy = 0, running = false, inside = false;
-    const loop = () => {
-      cx += (tx - cx) * .055;
-      cy += (ty - cy) * .055;
-      hero.style.setProperty('--mx', cx.toFixed(4));
-      hero.style.setProperty('--my', cy.toFixed(4));
-      if (Math.abs(tx - cx) > .0008 || Math.abs(ty - cy) > .0008) requestAnimationFrame(loop);
-      else running = false;
-    };
-    const kick = () => { if (!running) { running = true; requestAnimationFrame(loop); } };
+  // Gentle pointer depth on the hero (desktop only)
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     hero.addEventListener('pointermove', (e) => {
+      if (reduce.matches) return;
       const r = hero.getBoundingClientRect();
-      tx = (e.clientX - r.left) / r.width - .5;
-      ty = (e.clientY - r.top) / r.height - .5;
-      inside = true; kick();
+      hero.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5).toFixed(3));
+      hero.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(3));
     });
-    hero.addEventListener('pointerleave', () => { tx = 0; ty = 0; inside = false; kick(); });
+    hero.addEventListener('pointerleave', () => { hero.style.setProperty('--mx', 0); hero.style.setProperty('--my', 0); });
   }
 
   // Drawer: stagger order + current chapter
