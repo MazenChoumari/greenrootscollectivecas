@@ -30,6 +30,8 @@
 
   const peak = $('#garden-peak');
   if (peak) fade(peak, { stage: '.x-peak-stage', caption: '.x-peak-cap', every: 4800 });
+  const nextShow = $('#next-show');
+  if (nextShow) fade(nextShow, { stage: '.x-next-stage', caption: '.x-next-cap', every: 4600 });
   window.GRC_fade = fade;
 
   // Fine line arrows in place of the text glyphs (↗ ↘ ↓ → ←) on buttons and links.

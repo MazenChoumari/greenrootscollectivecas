@@ -179,46 +179,106 @@ $$('[data-tally]').forEach((metric) => metricObserver.observe(metric));
 const soundtrack = $('#soundtrack');
 const musicButton = $('#music');
 const musicStatus = $('#music-status');
+const player = $('#player');
+
+// Playlist: the original track first, then 2 to 5, then round again.
+const playlist = ['audio/soundtrack.mp3', 'audio/soundtrack-2.mp3', 'audio/soundtrack-3.mp3', 'audio/soundtrack-4.mp3', 'audio/soundtrack-5.mp3'];
+const BASE_VOL = .45, PEAK_VOL = .95;
+const store = {
+  read() { try { return JSON.parse(localStorage.getItem('grc-music')) || {}; } catch { return {}; } },
+  write(o) { try { localStorage.setItem('grc-music', JSON.stringify(o)); } catch { /* private mode */ } }
+};
+const saved = store.read();
+let trackIndex = Number.isInteger(saved.i) && saved.i >= 0 && saved.i < playlist.length ? saved.i : 0;
+let resumeAt = typeof saved.t === 'number' ? saved.t : 0;
+let userPaused = false, rampId = 0, target = BASE_VOL;
+soundtrack.preload = 'metadata';
+soundtrack.src = playlist[trackIndex];
+soundtrack.volume = BASE_VOL;
+
+const save = () => store.write({ i: trackIndex, t: soundtrack.currentTime || resumeAt || 0, on: !soundtrack.paused });
 
 function syncMusicButton() {
-  musicButton.setAttribute('aria-pressed', String(!soundtrack.paused));
-  const label = soundtrack.paused ? 'Play music' : 'Pause music';
-  $('#mtxt').textContent = label;
+  const on = !soundtrack.paused;
+  musicButton.setAttribute('aria-pressed', String(on));
+  const label = on ? 'Pause music' : 'Play music';
+  $('#mtxt').textContent = on ? `Song ${trackIndex + 1} of ${playlist.length}` : 'Play music';
   musicButton.setAttribute('aria-label', label);
   musicButton.title = label;
+  if (player) player.dataset.state = on ? 'on' : (soundtrack.currentTime > 0 || resumeAt > 0 ? 'paused' : 'off');
 }
 
-soundtrack.addEventListener('play', syncMusicButton);
-soundtrack.addEventListener('pause', syncMusicButton);
-musicButton.addEventListener('click', async () => {
-  if (!soundtrack.paused) {
-    soundtrack.pause();
-    return;
-  }
-  if (!soundtrack.getAttribute('src')) {
-    musicStatus.hidden = false;
-    musicStatus.textContent = 'The soundtrack is coming soon.';
-    return;
-  }
+function ramp(to, ms) {
+  target = to;
+  const from = soundtrack.volume, t0 = performance.now(), id = ++rampId;
+  const step = (now) => {
+    if (id !== rampId) return;
+    const k = Math.min(1, (now - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+    soundtrack.volume = Math.max(0, Math.min(1, from + (to - from) * e));
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+async function start(fromVolume) {
   musicStatus.hidden = true;
-  try {
-    await soundtrack.play();
-  } catch {
-    musicStatus.hidden = false;
-    musicStatus.textContent = 'The soundtrack could not play. Try again.';
-    syncMusicButton();
+  if (resumeAt) {
+    const seek = () => { try { soundtrack.currentTime = resumeAt; } catch { /* not seekable yet */ } resumeAt = 0; };
+    if (soundtrack.readyState >= 1) seek(); else soundtrack.addEventListener('loadedmetadata', seek, { once: true });
   }
-});
-// Playlist: the original track first, then 2, 3 and 4 in order, then round again from the start.
-const playlist = ['audio/soundtrack.mp3', 'audio/soundtrack-2.mp3', 'audio/soundtrack-3.mp3', 'audio/soundtrack-4.mp3', 'audio/soundtrack-5.mp3'];
-let trackIndex = 0;
-soundtrack.addEventListener('ended', () => {
-  trackIndex = (trackIndex + 1) % playlist.length;
+  if (typeof fromVolume === 'number') soundtrack.volume = fromVolume;
+  try { await soundtrack.play(); return true; }
+  catch { musicStatus.hidden = false; musicStatus.textContent = 'The soundtrack could not play. Try again.'; syncMusicButton(); return false; }
+}
+
+function load(k, play) {
+  trackIndex = (k + playlist.length) % playlist.length;
+  resumeAt = 0;
   soundtrack.src = playlist[trackIndex];
-  soundtrack.play().catch(syncMusicButton);
-});
+  save();
+  if (play) start(); else syncMusicButton();
+}
+
+soundtrack.addEventListener('play', () => { syncMusicButton(); save(); });
+soundtrack.addEventListener('pause', () => { syncMusicButton(); save(); });
+soundtrack.addEventListener('timeupdate', () => { if (Math.floor(soundtrack.currentTime) % 2 === 0) save(); });
+addEventListener('pagehide', save);
+soundtrack.addEventListener('ended', () => load(trackIndex + 1, true));
 soundtrack.addEventListener('error', () => {
   musicStatus.hidden = false;
   musicStatus.textContent = 'The soundtrack could not be loaded.';
   syncMusicButton();
-}, true);
+});
+
+musicButton.addEventListener('click', () => {
+  if (!soundtrack.paused) { userPaused = true; soundtrack.pause(); return; }
+  userPaused = false;
+  start(target);
+});
+$('#music-prev')?.addEventListener('click', () => {
+  // Like any player: early in a song, go back one; otherwise restart this one.
+  if (soundtrack.currentTime > 4) { soundtrack.currentTime = 0; return; }
+  load(trackIndex - 1, !soundtrack.paused);
+});
+$('#music-next')?.addEventListener('click', () => load(trackIndex + 1, !soundtrack.paused));
+
+// Picked up where it was left: if the music was on before a reload, it comes back on the first click or key press.
+if (saved.on) {
+  const resume = () => { if (soundtrack.paused && !userPaused) start(target); };
+  addEventListener('pointerdown', resume, { once: true, capture: true });
+  addEventListener('keydown', resume, { once: true, capture: true });
+}
+syncMusicButton();
+
+// The ending: reaching the memorial raises the music, starting it softly if it was off.
+const memory = $('#memory');
+if (memory) {
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) {
+      memory.classList.add('in');
+      if (soundtrack.paused) {
+        if (!userPaused) start(0).then((ok) => { if (ok) ramp(PEAK_VOL, 5000); });
+      } else ramp(PEAK_VOL, 3800);
+    } else if (!soundtrack.paused && target === PEAK_VOL) ramp(BASE_VOL, 2600);
+  }, { threshold: .45 }).observe(memory);
+}
