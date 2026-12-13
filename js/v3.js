@@ -100,7 +100,7 @@
   const pin = (key, x, y) => `<circle class="plan-pin" cx="${x}" cy="${y}" r="8"/><text class="plan-pin-number" x="${x}" y="${y}" dy=".35em" text-anchor="middle">${keys.indexOf(key) + 1}</text>`;
   const group = (key, shapes, extra = '') => `<g class="plan-feature" data-key="${key}" tabindex="0" role="button" aria-label="${features[key][0]}">${shapes}${extra}</g>`;
   const small = Array.from({ length: 10 }, (_, k) => rect(60 + (k % 2) * 43, 155 + Math.floor(k / 2) * 31, 38, 21)).join('');
-  $('#garden-diagram').innerHTML = `<svg viewBox="0 0 300 350" role="img" aria-label="Traced garden plan, about six metres wide and twelve metres long. Use the list beside it to explore each feature.">
+  $('#garden-diagram').innerHTML = `<svg viewBox="0 0 300 350" role="img" aria-label="Traced garden plan, about six meters wide and twelve meters long. Use the list beside it to explore each feature.">
     <g class="plan-dimensions" fill="none"><path d="M47 24V14M47 19H232M232 24V14M240 36H250M245 36V310M240 310H250"/></g>
     <text class="plan-label" x="139" y="12" text-anchor="middle">≈ 6 m</text>
     <text class="plan-label" x="260" y="173" text-anchor="middle" transform="rotate(90 260 173)">≈ 12 m</text>
@@ -164,7 +164,7 @@
     paths.innerHTML = `<div class="x-path-cards">${data.pathways.map(([title, tag, , , img, alt], k) =>
       `<button type="button" class="x-path" data-route="${k}" aria-pressed="false"><img src="${IMG}${img}.webp" alt="" loading="lazy" decoding="async"><span class="n">0${k + 1}</span><span class="t"><em>${tag}</em><strong>${title}</strong></span></button>`).join('')}</div>
     <div class="x-path-detail" aria-live="polite"></div>
-    <div class="x-path-pills"><span>Not sure where you fit?</span>${[['Shaping the programme', 0], ['Ready to lead sessions', 1], ['An older student volunteering', 2], ['A primary class visit', 3]].map(([l, k]) => `<button type="button" data-pill="${k}">${l}</button>`).join('')}</div>`;
+    <div class="x-path-pills"><span>Not sure where you fit?</span>${[['Shaping the program', 0], ['Ready to lead sessions', 1], ['An older student volunteering', 2], ['A primary class visit', 3]].map(([l, k]) => `<button type="button" data-pill="${k}">${l}</button>`).join('')}</div>`;
     const cards = $$('.x-path', paths);
     const detail = $('.x-path-detail', paths);
     const open = (k) => {

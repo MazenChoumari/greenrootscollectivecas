@@ -34,6 +34,20 @@
   if (nextShow) fade(nextShow, { stage: '.x-next-stage', caption: '.x-next-cap', every: 4600 });
   window.GRC_fade = fade;
 
+  // A soft light that drifts slowly across the dark green chapters.
+  ['crew', 'origin', 'garden', 'pathways', 'gallery'].forEach((id) => {
+    const sec = document.getElementById(id);
+    if (sec && !sec.querySelector(':scope > .x-shine')) sec.insertAdjacentHTML('afterbegin', '<i class="x-shine" aria-hidden="true"></i>');
+  });
+
+  // Epilogue: the closing line changes every few seconds while the quote stays.
+  const say = $$('#memory .x-epi-say span');
+  if (say.length > 1) {
+    let k = 0, t = 0;
+    const tick = () => { say[k].classList.remove('on'); k = (k + 1) % say.length; say[k].classList.add('on'); };
+    new IntersectionObserver(([e]) => { clearInterval(t); if (e.isIntersecting) t = setInterval(tick, 4200); }, { threshold: .1 }).observe($('#memory'));
+  }
+
   // Fine line arrows in place of the text glyphs (↗ ↘ ↓ → ←) on buttons and links.
   const paths = {
     '↗': 'M4 12 12 4M5.5 4H12v6.5', '↘': 'M4 4l8 8M12 5.5V12H5.5', '↓': 'M8 2.5v11M3.5 9 8 13.5 12.5 9',

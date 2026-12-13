@@ -98,8 +98,8 @@ const slider = $('#compare');
 const view = $('#compare-view');
 const stageTabs = $$('.stage-tabs button');
 const captions = [
-  'Untouched: grass and hedge beside the coloured fence, before any work.',
-  'Cleared: ground levelled, beds marked out and pallet edging laid.',
+  'Untouched: grass and hedge beside the colored fence, before any work.',
+  'Cleared: ground leveled, beds marked out and pallet edging laid.',
   'Planted: the same plot with raised beds filling in.'
 ];
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

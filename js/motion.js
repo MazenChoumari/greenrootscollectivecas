@@ -40,8 +40,9 @@
   populate($('.hero .leaf-layer'), phone ? 4 : 9, phone ? 8 : 16);
   populate($('.origin .leaf-layer'), phone ? 3 : 7, phone ? 6 : 12);
   $$('.act-card .leaf-layer').forEach((layer) => populate(layer, phone ? 3 : 8, phone ? 6 : 14));
+  populate($('#memory .leaf-layer'), phone ? 5 : 11, phone ? 8 : 18);
   const leafy = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => target.classList.toggle('leaf-visible', isIntersecting)));
-  $$('.act-card, .origin').forEach((el) => leafy.observe(el));
+  $$('.act-card, .origin, #memory').forEach((el) => el && leafy.observe(el));
 
   /* ---- headline word reveal ---- */
   function splitWords(node, counter) {
