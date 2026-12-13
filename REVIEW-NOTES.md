@@ -67,3 +67,8 @@ Open items for Mazen to confirm before launch. Public pages avoid "to be confirm
 ### Round 8
 - The pink cast came from a gold glow laid over dark green. Gold glows removed from the poster, crew and footer gradients, so the greens now stay green.
 - Posters: smaller "What is CAS?" title with larger CAS cards, dash line removed, and the Agora logo replaced by a clean text lockup.
+
+## Round 9: website polish
+- Home hero keeps its photograph; every other chapter is photo-free (living green gradients, cream and paper only). Hero stat boxes removed for a cleaner look.
+- Menu numbers match chapter counters; new player (prev/next, saved position); In Loving Memory is its own 17th chapter with a smooth music swell.
+- Crew, Founding Log, Garden, Pathways, Club, Impact, CAS, What's Next, Photo Wall, Library, Visit & Join restyled in brand colours only; Build Log now shows real bed data.
