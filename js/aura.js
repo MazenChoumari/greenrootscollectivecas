@@ -88,27 +88,20 @@
   const a = mem && mem.querySelector('.x-mem-a');
   const b = mem && mem.querySelector('.x-mem-b');
   if (!a || !b) return;
-  const dots = document.createElement('div');
-  dots.className = 'x-mem-dots';
-  dots.innerHTML = '<button type="button" aria-pressed="true" aria-label="Show Mazen Choumari"></button><button type="button" aria-pressed="false" aria-label="Show Michael Jackson"></button>';
-  mem.appendChild(dots);
-  const [d0, d1] = dots.children;
-  const MAZEN = 5200, MJ = 6200;
+  const MAZEN = 10000, MJ = 7000;
   let timer = 0, undraw = 0, on = false, seen = false;
   const show = (mj) => {
     on = mj;
     clearTimeout(undraw);
     mem.classList.toggle('mj-on', mj);
     if (mj) mem.classList.add('mj-draw');
-    else undraw = setTimeout(() => mem.classList.remove('mj-draw'), 1300);
+    else undraw = setTimeout(() => mem.classList.remove('mj-draw'), 1900);
     a.setAttribute('aria-hidden', String(mj));
     b.setAttribute('aria-hidden', String(!mj));
-    d0.setAttribute('aria-pressed', String(!mj));
-    d1.setAttribute('aria-pressed', String(mj));
   };
   const loop = (first) => {
     clearTimeout(timer);
-    timer = setTimeout(() => { show(!on); loop(); }, on ? MJ : (first ? MAZEN + 800 : MAZEN));
+    timer = setTimeout(() => { show(!on); loop(); }, on ? MJ : (first ? MAZEN + 1000 : MAZEN));
   };
   let visible = false;
   new IntersectionObserver(([e]) => {
@@ -118,6 +111,11 @@
     else show(false);
   }, { threshold: .35 }).observe(mem);
   document.addEventListener('visibilitychange', () => { clearTimeout(timer); if (!document.hidden && visible) loop(); });
-  d0.addEventListener('click', () => { show(false); if (visible) loop(); });
-  d1.addEventListener('click', () => { show(true); if (visible) loop(); });
+})();
+
+/* Behind the scenes: the six photos are dealt onto the table when the row comes into view. */
+(() => {
+  const row = document.querySelector('.x-bs-row');
+  if (!row) return;
+  new IntersectionObserver((list, io) => list.forEach((e) => { if (e.isIntersecting) { row.classList.add('is-in'); io.disconnect(); } }), { threshold: .15 }).observe(row);
 })();

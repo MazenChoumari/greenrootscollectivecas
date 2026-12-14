@@ -1,7 +1,7 @@
 @font-face{font-family:Baskervville;src:url(../fonts/baskervville.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:Instrument Sans;src:url(../fonts/instrumentsans.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{
-  --forest:#123a12;--canopy:#0a2213;--leaf:#2f6b34;--gold:#eacb8a;--stone:#f6f2e8;--earth:#252821;
+  --forest:#123a12;--canopy:#0a2213;--leaf:#123a12;--gold:#eacb8a;--stone:#f6f2e8;--earth:#252821;
   --display:Baskervville,Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif;
   --gutter:clamp(16px,5vw,82px);--mast:70px;--rule:#647455;
   color:var(--earth);background:var(--canopy);font-family:var(--sans);font-size:17px;line-height:1.55;
