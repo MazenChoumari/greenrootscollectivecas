@@ -184,7 +184,7 @@ const player = $('#player');
 // Playlist: the original track first, then 2 to 5, then round again.
 const playlist = ['audio/soundtrack.mp3', 'audio/soundtrack-2.mp3', 'audio/soundtrack-3.mp3', 'audio/soundtrack-4.mp3', 'audio/soundtrack-5.mp3'];
 // Levels are gains: .5 while browsing, 1.4 at the ending (a real swell, kept clean by a soft limiter).
-const BASE_VOL = .5, PEAK_VOL = 1.4;
+const BASE_VOL = .5, PEAK_VOL = 1.9;
 const store = {
   read() { try { return JSON.parse(localStorage.getItem('grc-music')) || {}; } catch { return {}; } },
   write(o) { try { localStorage.setItem('grc-music', JSON.stringify(o)); } catch { /* private mode */ } }
@@ -207,7 +207,7 @@ function graph() {
     ctx = new AC();
     gainNode = ctx.createGain();
     const limiter = ctx.createDynamicsCompressor();
-    limiter.threshold.value = -9; limiter.knee.value = 9; limiter.ratio.value = 3; limiter.attack.value = .01; limiter.release.value = .35;
+    limiter.threshold.value = -6; limiter.knee.value = 8; limiter.ratio.value = 4; limiter.attack.value = .01; limiter.release.value = .35;
     ctx.createMediaElementSource(soundtrack).connect(gainNode).connect(limiter).connect(ctx.destination);
     gainNode.gain.value = soundtrack.volume;
     soundtrack.volume = 1;

@@ -69,7 +69,7 @@
   let ci = 0;
   $$('#memory h2 > span').forEach((part) => {
     part.setAttribute('aria-hidden', 'true');
-    part.innerHTML = [...part.textContent].map((ch) => `<span class="ch" style="--i:${ci++}">${ch}</span>`).join('');
+    part.innerHTML = [...part.textContent].map((ch) => `<span class="ch" data-c="${ch}" style="--i:${ci++}">${ch}</span>`).join('');
   });
   const q = $('#memory blockquote p');
   if (q) q.innerHTML = q.textContent.split(' ').map((w, k) => `<span class="w" style="--i:${k}">${w}</span>`).join(' ');
@@ -79,7 +79,7 @@
   if (say.length > 1) {
     let k = 0, t = 0;
     const tick = () => { say[k].classList.remove('on'); k = (k + 1) % say.length; say[k].classList.add('on'); };
-    new IntersectionObserver(([e]) => { clearInterval(t); if (e.isIntersecting) t = setInterval(tick, 3600); }, { threshold: .1 }).observe($('#memory'));
+    new IntersectionObserver(([e]) => { clearInterval(t); if (e.isIntersecting) t = setInterval(tick, 4800); }, { threshold: .1 }).observe($('#memory'));
   }
 
   // Fine line arrows in place of the text glyphs (↗ ↘ ↓ → ←) on buttons and links.
