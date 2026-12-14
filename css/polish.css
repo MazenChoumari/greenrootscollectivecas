@@ -316,14 +316,32 @@ main>#next{background:radial-gradient(70% 70% at 100% 0,rgba(255,244,214,.55),tr
 #menu .drawer-footer a:not(.button){font-size:.9rem;text-decoration:none;border-bottom:1px solid rgba(234,203,138,.4);padding-bottom:1px}
 #menu .drawer-footer a:not(.button):hover{border-color:var(--gold)}
 
-/* ---------- Soft shine on the green chapters ---------- */
-.x-shine{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.x-shine::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 55% at 22% 0%,rgba(255,241,196,.10),transparent 62%),radial-gradient(50% 45% at 92% 100%,rgba(255,241,196,.05),transparent 70%)}
-.x-shine::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:45%;transform:skewX(-14deg);
-  background:linear-gradient(90deg,transparent,rgba(255,241,196,.045) 35%,rgba(255,246,220,.085) 50%,rgba(255,241,196,.045) 65%,transparent);filter:blur(18px)}
-@media all{.x-shine::after{animation:x-shine 16s ease-in-out infinite}}
-@keyframes x-shine{0%,18%{left:-60%}72%,100%{left:120%}}
-main>:is(#crew,#origin,#garden,#pathways,#gallery){isolation:isolate}
+/* ---------- Living light on the green chapters (transform-only, so it stays smooth) ---------- */
+.x-shine{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;contain:strict}
+.x-shine::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(55% 45% at 12% -4%,rgba(255,232,170,.22),transparent 62%),
+             radial-gradient(45% 40% at 96% 104%,rgba(120,180,90,.20),transparent 70%),
+             linear-gradient(180deg,rgba(255,240,200,.05),transparent 30%)}
+.x-shine b{position:absolute;left:-10%;top:-30%;width:70%;height:90%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(234,203,138,.20),rgba(234,203,138,.07) 55%,transparent);will-change:transform}
+.x-shine::after{content:"";position:absolute;top:-30%;left:0;width:38%;height:160%;
+  background:linear-gradient(100deg,transparent 0%,rgba(255,244,214,.05) 30%,rgba(255,246,222,.16) 50%,rgba(255,244,214,.05) 70%,transparent 100%);
+  transform:translateX(-110%) skewX(-14deg);will-change:transform}
+.x-live .x-shine::after{animation:x-sweep 9s cubic-bezier(.45,.05,.25,1) infinite}
+.x-live .x-shine b{animation:x-drift 18s ease-in-out infinite alternate}
+@keyframes x-sweep{0%,22%{transform:translateX(-110%) skewX(-14deg)}78%,100%{transform:translateX(300%) skewX(-14deg)}}
+@keyframes x-drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(85%,40%,0) scale(1.25)}}
+main>:is(#crew,#origin,#garden,#pathways,#gallery),.site-footer{isolation:isolate}
+
+/* ---------- Performance: no live filters or blend modes on big or moving layers ---------- */
+.leaf-layer .drift i{filter:none!important}
+.leaf-layer .drift,.leaf-layer .mote{will-change:transform,opacity}
+.masthead.scrolled{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgb(18 58 18 / .985)!important}
+.impact .impact-stage .metrics{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(12,36,18,.95)!important}
+.x-log-steps li{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.hero-foliage{mix-blend-mode:normal!important;opacity:.3!important}
+main>#crew::after,main>#garden::after,main>#origin::after,.x-epilogue::after{mix-blend-mode:normal!important;opacity:.035!important}
+.x-epilogue.in h2{animation:none!important}
 
 /* ---------- Impact: readable SDG titles ---------- */
 #impact .x-sdg-card h3,#impact .x-sdg-card h4{color:#fff6dc!important;text-shadow:0 2px 18px rgba(0,0,0,.45)}
@@ -431,3 +449,4 @@ main .chapter-head .chapter-intro{transition:opacity .9s .45s var(--ease-out,eas
 html.x-rv-ready .x-rv[data-reveal]{animation:none!important}
 @media (max-width:860px){.gap .gap-grid{grid-template-columns:1fr}}
 .x-epi-say span{text-wrap:balance}
+.hero-photo{will-change:transform}

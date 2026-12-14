@@ -59,10 +59,11 @@
   }
 
   // A soft light that drifts slowly across the dark green chapters.
-  ['crew', 'origin', 'garden', 'pathways', 'gallery'].forEach((id) => {
-    const sec = document.getElementById(id);
-    if (sec && !sec.querySelector(':scope > .x-shine')) sec.insertAdjacentHTML('afterbegin', '<i class="x-shine" aria-hidden="true"></i>');
-  });
+  const lit = ['crew', 'origin', 'garden', 'pathways', 'gallery'].map((id) => document.getElementById(id)).concat($('.site-footer')).filter(Boolean);
+  lit.forEach((sec) => { if (!sec.querySelector(':scope > .x-shine')) sec.insertAdjacentHTML('afterbegin', '<i class="x-shine" aria-hidden="true"><b></b></i>'); });
+  // Only animate the light while the section is on screen.
+  const live = new IntersectionObserver((list) => list.forEach((e) => e.target.classList.toggle('x-live', e.isIntersecting)));
+  lit.forEach((sec) => live.observe(sec));
 
   // Epilogue: the name arrives letter by letter, the quote word by word.
   let ci = 0;

@@ -37,10 +37,10 @@
     }
   }
   const phone = small.matches;
-  populate($('.hero .leaf-layer'), phone ? 4 : 9, phone ? 8 : 16);
+  populate($('.hero .leaf-layer'), phone ? 3 : 7, phone ? 6 : 12);
   populate($('.origin .leaf-layer'), phone ? 3 : 7, phone ? 6 : 12);
-  $$('.act-card .leaf-layer').forEach((layer) => populate(layer, phone ? 3 : 8, phone ? 6 : 14));
-  populate($('#memory .leaf-layer'), phone ? 5 : 11, phone ? 8 : 18);
+  $$('.act-card .leaf-layer').forEach((layer) => populate(layer, phone ? 2 : 5, phone ? 4 : 9));
+  populate($('#memory .leaf-layer'), phone ? 4 : 9, phone ? 6 : 14);
   const leafy = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => target.classList.toggle('leaf-visible', isIntersecting)));
   $$('.act-card, .origin, #memory').forEach((el) => el && leafy.observe(el));
 
