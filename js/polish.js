@@ -59,7 +59,8 @@
   }
 
   // A soft light that drifts slowly across the dark green chapters.
-  const dark = ['crew', 'origin', 'garden', 'pathways', 'gallery', 'memory'].map((id) => document.getElementById(id)).concat($$('main > .act-card')).filter(Boolean);
+  // The leaf chapters (origin, act cards, memorial) keep their leaves; the blurred circles live on the other green chapters.
+  const dark = ['crew', 'garden', 'pathways', 'gallery'].map((id) => document.getElementById(id)).filter(Boolean);
   const light = ['gap', 'build', 'team', 'club', 'systems', 'impact', 'cas', 'library', 'next'].map((id) => document.getElementById(id)).filter(Boolean);
   const lit = dark.concat(light);
   // Soft beige motes, like dust in late sun: each with its own size, place and pace.
