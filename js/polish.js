@@ -59,15 +59,22 @@
   }
 
   // A soft light that drifts slowly across the dark green chapters.
-  const dark = ['crew', 'origin', 'garden', 'pathways', 'gallery'].map((id) => document.getElementById(id)).concat($('.site-footer')).filter(Boolean);
+  const dark = ['crew', 'origin', 'garden', 'pathways', 'gallery', 'memory'].map((id) => document.getElementById(id)).concat($$('main > .act-card'), $('.site-footer')).filter(Boolean);
   const light = ['gap', 'build', 'team', 'club', 'systems', 'impact', 'cas', 'library', 'next'].map((id) => document.getElementById(id)).filter(Boolean);
   const lit = dark.concat(light);
   // Soft beige motes, like dust in late sun: each with its own size, place and pace.
   const rnd = (a, b) => a + Math.random() * (b - a);
-  const motes = (n) => Array.from({ length: n }, () => `<s style="--x:${rnd(2, 92).toFixed(1)}%;--y:${rnd(4, 88).toFixed(1)}%;--s:${Math.round(rnd(70, 230))}px;--d:${rnd(16, 30).toFixed(1)}s;--dl:${(-rnd(0, 30)).toFixed(1)}s;--dx:${Math.round(rnd(-160, 160))}px;--dy:${Math.round(rnd(-110, 110))}px;--o:${rnd(.45, 1).toFixed(2)}"></s>`).join('');
+  // Three kinds: small bright specks, medium soft circles, and a few big faint ones.
+  const motes = (n) => Array.from({ length: n }, (_, k) => {
+    const kind = k % 5 === 0 ? 'big' : k % 2 ? 'mid' : 'dot';
+    const size = kind === 'big' ? rnd(220, 340) : kind === 'mid' ? rnd(70, 170) : rnd(14, 42);
+    const o = kind === 'big' ? rnd(.35, .6) : kind === 'mid' ? rnd(.5, .9) : rnd(.6, 1);
+    const reach = kind === 'dot' ? 220 : 150;
+    return `<s class="m-${kind}" style="--x:${rnd(2, 96).toFixed(1)}%;--y:${rnd(4, 92).toFixed(1)}%;--s:${Math.round(size)}px;--d:${rnd(kind === 'dot' ? 11 : 17, kind === 'dot' ? 22 : 32).toFixed(1)}s;--dl:${(-rnd(0, 30)).toFixed(1)}s;--dx:${Math.round(rnd(-reach, reach))}px;--dy:${Math.round(rnd(-reach * .7, reach * .7))}px;--o:${o.toFixed(2)}"></s>`;
+  }).join('');
   lit.forEach((sec) => {
     if (sec.querySelector(':scope > .x-shine')) return;
-    const n = innerWidth < 700 ? 4 : 8;
+    const n = light.includes(sec) ? (innerWidth < 700 ? 4 : 8) : (innerWidth < 700 ? 6 : 13);
     sec.insertAdjacentHTML('afterbegin', `<i class="x-shine${light.includes(sec) ? ' x-shine-light' : ''}" aria-hidden="true"><b></b>${motes(n)}</i>`);
   });
   // Only animate the light while the section is on screen.
