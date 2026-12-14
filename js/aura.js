@@ -94,10 +94,13 @@
   mem.appendChild(dots);
   const [d0, d1] = dots.children;
   const MAZEN = 5200, MJ = 6200;
-  let timer = 0, on = false, seen = false;
+  let timer = 0, undraw = 0, on = false, seen = false;
   const show = (mj) => {
     on = mj;
+    clearTimeout(undraw);
     mem.classList.toggle('mj-on', mj);
+    if (mj) mem.classList.add('mj-draw');
+    else undraw = setTimeout(() => mem.classList.remove('mj-draw'), 1300);
     a.setAttribute('aria-hidden', String(mj));
     b.setAttribute('aria-hidden', String(!mj));
     d0.setAttribute('aria-pressed', String(!mj));

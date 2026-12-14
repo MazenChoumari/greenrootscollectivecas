@@ -725,12 +725,12 @@ main>#gallery{background:radial-gradient(120% 90% at 50% 50%,transparent 55%,rgb
 .x-mj-flour{fill:none;stroke:url(#mjg);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900}
 .x-mj-pen{transform-box:fill-box;transform:translateX(-100%)}
 .x-mj-nib{fill:#fff6dc;opacity:0;filter:drop-shadow(0 0 6px #ffe9b0) drop-shadow(0 0 16px rgba(234,203,138,.9))}
-#memory.mj-on .x-mj-pen{animation:mj-pen 2.4s .5s cubic-bezier(.45,.05,.4,1) forwards}
-#memory.mj-on .x-mj-line{animation:mj-line 2.7s .5s cubic-bezier(.5,0,.4,1) forwards}
-#memory.mj-on .x-mj-ink{animation:mj-ink 1.3s 1.7s ease forwards}
-#memory.mj-on .x-mj-flour{animation:mj-flour .9s 2.55s cubic-bezier(.6,0,.3,1) forwards}
-#memory.mj-on .x-mj-nib{animation:mj-nib 2.4s .5s cubic-bezier(.45,.05,.4,1) forwards}
-#memory.mj-on .x-mj-svg{animation:mj-glow 3.2s 3s ease-in-out infinite alternate}
+#memory.mj-draw .x-mj-pen{animation:mj-pen 2.4s .5s cubic-bezier(.45,.05,.4,1) forwards}
+#memory.mj-draw .x-mj-line{animation:mj-line 2.7s .5s cubic-bezier(.5,0,.4,1) forwards}
+#memory.mj-draw .x-mj-ink{animation:mj-ink 1.3s 1.7s ease forwards}
+#memory.mj-draw .x-mj-flour{animation:mj-flour .9s 2.55s cubic-bezier(.6,0,.3,1) forwards}
+#memory.mj-draw .x-mj-nib{animation:mj-nib 2.4s .5s cubic-bezier(.45,.05,.4,1) forwards}
+#memory.mj-draw .x-mj-svg{animation:mj-glow 3.2s 3s ease-in-out infinite alternate}
 @keyframes mj-pen{to{transform:none}}
 @keyframes mj-line{70%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:.35}}
 @keyframes mj-ink{to{opacity:1}}
