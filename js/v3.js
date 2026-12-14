@@ -5,7 +5,7 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const data = window.GRC;
   const IMG = 'images/editorial/';
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduce = ({ matches: false });
   const clamp = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n));
   const visibleOnce = (el, fn, threshold = .2) => {
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { fn(); io.disconnect(); } }, { threshold });
@@ -18,36 +18,41 @@
   const press = (buttons, active) => buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === active)));
   const ext = (href) => /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : '';
 
+  /* shared photo controls: previous / counter / next (photos still play on their own) */
+  const chev = (d) => `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="${d > 0 ? 'M6 3.5 10.5 8 6 12.5' : 'M10 3.5 5.5 8 10 12.5'}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  window.GRC_ctrl = (box, total, step) => {
+    if (!box) return () => {};
+    const pad = (n) => String(n).padStart(2, '0');
+    box.innerHTML = `<button type="button" class="x-ctrl-btn" aria-label="Previous photo">${chev(-1)}</button><span class="x-ctrl-count"><b>01</b><i>/</i>${pad(total)}</span><button type="button" class="x-ctrl-btn" aria-label="Next photo">${chev(1)}</button>`;
+    const [prev, next] = $$('button', box);
+    prev.addEventListener('click', () => step(-1));
+    next.addEventListener('click', () => step(1));
+    const num = $('b', box);
+    return (k) => { num.textContent = pad(k + 1); };
+  };
+
   /* ---------- gap: rotating photographs ---------- */
   const reel = $('#gap-reel');
   if (reel) {
     const imgs = $$('.x-reel-stage img', reel);
-    const dots = $('.x-reel-dots', reel);
+    const ctrl = $('.x-ctrl', reel);
     const cap = $('#reel-cap');
-    let i = 0, timer = 0, held = false, seen = false;
-    imgs.forEach((_, k) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.setAttribute('aria-label', `Show photo ${k + 1} of ${imgs.length}`);
-      b.addEventListener('click', () => { go(k); restart(); });
-      dots.appendChild(b);
-    });
+    let i = 0, timer = 0, seen = false;
+    const count = window.GRC_ctrl(ctrl, imgs.length, (d) => { go(i + d); restart(); });
     function go(k) {
       imgs[i].classList.remove('on');
       i = (k + imgs.length) % imgs.length;
       imgs[i].classList.add('on');
       cap.textContent = imgs[i].dataset.cap;
-      $$('button', dots).forEach((d, j) => d.setAttribute('aria-current', String(j === i)));
+      count(i);
     }
     function restart() {
       clearInterval(timer);
-      if (reduce.matches || held || !seen) return;
+      if (!seen) return;
       timer = setInterval(() => go(i + 1), 5200);
     }
     go(0);
-    ['pointerenter', 'focusin'].forEach((t) => reel.addEventListener(t, () => { held = true; restart(); }));
-    ['pointerleave', 'focusout'].forEach((t) => reel.addEventListener(t, () => { held = false; restart(); }));
-    whileVisible(reel, (on) => { seen = on; restart(); }, .3);
+    whileVisible(reel, (on) => { seen = on; restart(); }, .12);
   }
 
   /* ---------- founding log: the page holds still while the bar fills ---------- */
@@ -95,7 +100,7 @@
   const pin = (key, x, y) => `<circle class="plan-pin" cx="${x}" cy="${y}" r="8"/><text class="plan-pin-number" x="${x}" y="${y}" dy=".35em" text-anchor="middle">${keys.indexOf(key) + 1}</text>`;
   const group = (key, shapes, extra = '') => `<g class="plan-feature" data-key="${key}" tabindex="0" role="button" aria-label="${features[key][0]}">${shapes}${extra}</g>`;
   const small = Array.from({ length: 10 }, (_, k) => rect(60 + (k % 2) * 43, 155 + Math.floor(k / 2) * 31, 38, 21)).join('');
-  $('#garden-diagram').innerHTML = `<svg viewBox="0 0 300 350" role="img" aria-label="Traced garden plan, about six metres wide and twelve metres long. Use the list beside it to explore each feature.">
+  $('#garden-diagram').innerHTML = `<svg viewBox="0 0 300 350" role="img" aria-label="Traced garden plan, about six meters wide and twelve meters long. Use the list beside it to explore each feature.">
     <g class="plan-dimensions" fill="none"><path d="M47 24V14M47 19H232M232 24V14M240 36H250M245 36V310M240 310H250"/></g>
     <text class="plan-label" x="139" y="12" text-anchor="middle">≈ 6 m</text>
     <text class="plan-label" x="260" y="173" text-anchor="middle" transform="rotate(90 260 173)">≈ 12 m</text>
@@ -133,7 +138,7 @@
     });
     let n = 0;
     team.innerHTML = `<div class="x-team-list">${Array.from(tiers, ([tier, roles]) =>
-      `<div class="x-tier"><p class="eyebrow">${tier}</p>${roles.map(([key, r]) => { n += 1; return `<button type="button" data-role="${key}" aria-pressed="false"><span class="n">${String(n).padStart(2, '0')}</span><strong>${r[1]}</strong><i aria-hidden="true">→</i></button>`; }).join('')}</div>`).join('')}</div>
+      `<div class="x-tier"><p class="eyebrow">${tier}</p>${roles.map(([key, r]) => { n += 1; return `<button type="button" data-role="${key}" aria-pressed="false"><span class="n">${String(n).padStart(2, '0')}</span><strong>${r[1]}</strong><i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>`; }).join('')}</div>`).join('')}</div>
     <div class="x-team-stage">
       <div class="x-team-photos">${Object.entries(data.roles).map(([key, r]) =>
         `<figure data-role="${key}"><img src="${IMG}${r[4]}.webp" alt="${r[5]}" loading="lazy" decoding="async"><figcaption>${r[6]}</figcaption></figure>`).join('')}</div>
@@ -159,7 +164,7 @@
     paths.innerHTML = `<div class="x-path-cards">${data.pathways.map(([title, tag, , , img, alt], k) =>
       `<button type="button" class="x-path" data-route="${k}" aria-pressed="false"><img src="${IMG}${img}.webp" alt="" loading="lazy" decoding="async"><span class="n">0${k + 1}</span><span class="t"><em>${tag}</em><strong>${title}</strong></span></button>`).join('')}</div>
     <div class="x-path-detail" aria-live="polite"></div>
-    <div class="x-path-pills"><span>Not sure where you fit?</span>${[['Shaping the programme', 0], ['Ready to lead sessions', 1], ['An older student volunteering', 2], ['A primary class visit', 3]].map(([l, k]) => `<button type="button" data-pill="${k}">${l}</button>`).join('')}</div>`;
+    <div class="x-path-pills"><span>Not sure where you fit?</span>${[['Shaping the program', 0], ['Ready to lead sessions', 1], ['An older student volunteering', 2], ['A primary class visit', 3]].map(([l, k]) => `<button type="button" data-pill="${k}">${l}</button>`).join('')}</div>`;
     const cards = $$('.x-path', paths);
     const detail = $('.x-path-detail', paths);
     const open = (k) => {
@@ -182,7 +187,7 @@
       <div class="x-step-panel" aria-live="polite"></div>`;
     const btns = $$('[data-step]', session);
     const panel = $('.x-step-panel', session);
-    let at = 0, timer = 0, touched = false, seen = false;
+    let at = 0, timer = 0, seen = false;
     const show = (k) => {
       at = k;
       press(btns, btns[k]);
@@ -192,11 +197,11 @@
     };
     const cycle = () => {
       clearInterval(timer);
-      if (reduce.matches || touched || !seen) return;
+      if (!seen) return;
       timer = setInterval(() => show((at + 1) % data.session.length), 4600);
     };
-    btns.forEach((b, k) => b.addEventListener('click', () => { touched = true; clearInterval(timer); show(k); }));
-    whileVisible(session, (on) => { seen = on; cycle(); }, .4);
+    btns.forEach((b, k) => b.addEventListener('click', () => { show(k); cycle(); }));
+    whileVisible(session, (on) => { seen = on; cycle(); }, .12);
     show(0);
   }
 
@@ -230,7 +235,7 @@
   if (wall) {
     const originals = $$('.gallery-photo', wall);
     originals.forEach((el, k) => { el.dataset.i = k; });
-    if (!reduce.matches) {
+    {
       $$('.x-wall-track', wall).forEach((trackEl) => {
         $$('.gallery-photo', trackEl).forEach((el) => {
           const c = el.cloneNode(true);

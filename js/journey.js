@@ -3,12 +3,12 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduce = ({ matches: false });
   const chapters = $$('main > section.chapter');
 
   // Chapter counters ("04 / 15", with Home as 01)
   chapters.forEach((section, i) => {
-    const eyebrow = $('.chapter-head .eyebrow', section);
+    const eyebrow = $('.chapter-head .eyebrow, .gap-head .eyebrow', section);
     if (!eyebrow || $('.chapter-count', eyebrow)) return;
     const n = String(i + 2).padStart(2, '0');
     eyebrow.insertAdjacentHTML('afterbegin', `<span class="chapter-count" aria-hidden="true">${n} / ${chapters.length + 1}</span>`);
@@ -25,13 +25,17 @@
   const reveal = new IntersectionObserver((entries, o) => entries.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add('visible'); o.unobserve(e.target); }
   }), { threshold: .25 });
-  acts.forEach(([id, no, title, copy, range]) => {
+  const numberOf = (id) => chapters.findIndex((c) => c.id === id) + 2;
+  acts.forEach(([id, no, title, copy], k) => {
     const section = document.getElementById(id);
     if (!section) return;
+    const nextAct = acts[k + 1] && numberOf(acts[k + 1][0]);
+    const first = numberOf(id), last = nextAct ? nextAct - 1 : chapters.length + 1;
+    const range = String(first).padStart(2, '0') + '–' + String(last).padStart(2, '0');
     const card = document.createElement('div');
     card.className = 'act-card';
     card.setAttribute('aria-hidden', 'true');
-    card.innerHTML = `<div class="leaf-layer" aria-hidden="true"></div><div class="wrap"><span class="act-no">${no}</span><div><span class="act-range">Act ${no} · Chapters ${range}</span><h2>${title}</h2><p>${copy}</p></div></div>`;
+    card.innerHTML = `<div class="leaf-layer" aria-hidden="true"></div><div class="wrap"><span class="act-no">${no}</span><div><span class="act-range"><i class="act-rule" aria-hidden="true"></i>Act ${no} · Chapters ${range}</span><h2>${title}</h2><p>${copy}</p></div></div>`;
     section.before(card);
     reveal.observe(card);
   });
@@ -74,15 +78,22 @@
   addEventListener('resize', queue);
   frame();
 
-  // Gentle pointer depth on the hero (desktop only)
+  // Gentle pointer depth on the hero (desktop only): eased, so the photo drifts instead of jumping
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let tx = 0, ty = 0, cx = 0, cy = 0, running = false;
+    const step = () => {
+      cx += (tx - cx) * .045; cy += (ty - cy) * .045;
+      hero.style.setProperty('--mx', cx.toFixed(4));
+      hero.style.setProperty('--my', cy.toFixed(4));
+      if (Math.abs(tx - cx) > .0005 || Math.abs(ty - cy) > .0005) requestAnimationFrame(step); else running = false;
+    };
+    const go = () => { if (!running) { running = true; requestAnimationFrame(step); } };
     hero.addEventListener('pointermove', (e) => {
       if (reduce.matches) return;
       const r = hero.getBoundingClientRect();
-      hero.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5).toFixed(3));
-      hero.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(3));
+      tx = (e.clientX - r.left) / r.width - .5; ty = (e.clientY - r.top) / r.height - .5; go();
     });
-    hero.addEventListener('pointerleave', () => { hero.style.setProperty('--mx', 0); hero.style.setProperty('--my', 0); });
+    hero.addEventListener('pointerleave', () => { tx = 0; ty = 0; go(); });
   }
 
   // Drawer: stagger order + current chapter

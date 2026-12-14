@@ -32,21 +32,21 @@
 @keyframes drift-sway{from{transform:translateX(calc(var(--amp)*-1)) rotate(calc(var(--rot)*-1)) rotateY(-30deg)}to{transform:translateX(var(--amp)) rotate(var(--rot)) rotateY(30deg)}}
 .leaf-layer .mote{position:absolute;left:var(--x);bottom:var(--y);width:var(--size);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff3c4 0%,#f1cf7a 38%,rgba(241,207,122,0) 70%);opacity:0;animation:mote-rise var(--dur) var(--delay) ease-in-out infinite;animation-play-state:paused}
 @keyframes mote-rise{0%{opacity:0;transform:translate(0,0) scale(.6)}25%{opacity:var(--o)}60%{opacity:calc(var(--o)*.5)}100%{opacity:0;transform:translate(var(--shift),-170px) scale(1.15)}}
-@media (prefers-reduced-motion:reduce){.leaf-layer .drift,.leaf-layer .mote{display:none}}
+@media (max-width:0px){.leaf-layer .drift,.leaf-layer .mote{display:none}}
 
 /* ---------- word-by-word headline reveal ---------- */
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .14em .16em .06em;margin:0 -.14em -.16em -.06em}
 .w>span{display:inline-block;transform:translateY(108%);transition:transform 1s var(--ease-out);transition-delay:calc(var(--wi)*65ms)}
 .head-in .w>span{transform:none}
-@media (prefers-reduced-motion:reduce){.w>span{transform:none;transition:none}}
+@media (max-width:0px){.w>span{transform:none;transition:none}}
 
 /* ---------- generic staggered entrance ---------- */
 .stagger-item{opacity:0;transform:translateY(34px) scale(.985);transition:opacity .85s var(--ease-out),transform .85s var(--ease-out);transition-delay:calc(var(--si,0)*85ms)}
 .stagger-in .stagger-item{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.stagger-item{opacity:1;transform:none;transition:none}}
+@media (max-width:0px){.stagger-item{opacity:1;transform:none;transition:none}}
 
 /* ---------- gap: curtain reveal on the lead photograph ---------- */
-@media (prefers-reduced-motion:no-preference){
+@media all{
   .gap-feature img,.gap-detail img{clip-path:inset(0 0 100% 0);transition:clip-path 1.4s var(--ease-out)}
   .gap-feature.visible img,.gap-detail.visible img,.in-view img{clip-path:inset(0 0 0 0)}
 }
@@ -60,10 +60,10 @@
 .next .draw .timeline::before,.next.draw .timeline::before{transform:scaleY(1)}
 .next .timeline li{position:relative;counter-increment:step;border-top:0;padding:.4rem 0 1.5rem}
 .next .timeline li::before{content:counter(step);position:absolute;left:-2.4rem;top:.35rem;width:1.5rem;height:1.5rem;border-radius:50%;display:grid;place-items:center;background:var(--forest);color:var(--gold);font:700 .72rem var(--sans)}
-@media (prefers-reduced-motion:reduce){.origin-log .timeline::before,.next .timeline::before{transform:none;transition:none}}
+@media (max-width:0px){.origin-log .timeline::before,.next .timeline::before{transform:none;transition:none}}
 
 /* ---------- build: stage change + sketch scan ---------- */
-@media (prefers-reduced-motion:no-preference){
+@media all{
   .build-stage:not([hidden]){animation:stage-in .7s var(--ease-out) both}
   @keyframes stage-in{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
   .build-sketch{position:relative;overflow:hidden}
@@ -72,7 +72,7 @@
 }
 
 /* ---------- club: slow camera drift on the photographs ---------- */
-@media (prefers-reduced-motion:no-preference){
+@media all{
   .club-mosaic img{animation:kenburns 20s ease-in-out infinite alternate;transform-origin:50% 60%}
   .club-mosaic figure:nth-child(even) img{animation-duration:26s;transform-origin:40% 40%}
   @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.12) translateY(-1.5%)}}
@@ -139,7 +139,7 @@
 a.doc:hover,a.doc:focus-visible{transform:translateY(-14px) rotate(-1.6deg);box-shadow:0 30px 44px -14px rgba(4,18,10,.55)}
 a.doc:hover .doc-go{transform:rotate(45deg);background:currentColor}
 a.doc:hover .doc-go{color:inherit}
-@media (prefers-reduced-motion:no-preference){
+@media all{
   .doc{animation:doc-bob 6.5s ease-in-out infinite;animation-delay:calc(var(--i)*-1.3s)}
   @keyframes doc-bob{0%,100%{translate:0 0}50%{translate:0 -9px}}
 }
@@ -154,7 +154,7 @@ a.doc:hover .doc-go{color:inherit}
 .contact .campaign h3{font:400 clamp(2rem,3.6vw,3.2rem)/1.05 var(--display)}
 .contact-actions .button{min-height:56px;padding:.9rem 1.7rem;font-size:1rem;position:relative;overflow:hidden}
 .contact-actions .button:not(.secondary)::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%)}
-@media (prefers-reduced-motion:no-preference){
+@media all{
   .contact-actions .button:not(.secondary)::after{animation:shine 4.5s 1.5s ease-in-out infinite}
   @keyframes shine{0%{transform:translateX(-120%)}35%,100%{transform:translateX(120%)}}
   .contact .poster{animation:poster-float 7s ease-in-out infinite alternate;transform:rotate(2.2deg)}
@@ -163,7 +163,7 @@ a.doc:hover .doc-go{color:inherit}
 .contact .poster img{box-shadow:0 30px 60px rgba(4,18,10,.5);border-radius:4px}
 
 /* ---------- footer wordmark rises ---------- */
-@media (prefers-reduced-motion:no-preference){
+@media all{
   .footer-wordmark{transition:transform 1.4s var(--ease-out),opacity 1.4s ease;transform:translateY(40%);opacity:0}
   .footer-wordmark.in{transform:none;opacity:1}
 }
