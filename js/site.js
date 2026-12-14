@@ -185,9 +185,11 @@ const player = $('#player');
 const playlist = ['audio/soundtrack.mp3', 'audio/soundtrack-2.mp3', 'audio/soundtrack-3.mp3', 'audio/soundtrack-4.mp3', 'audio/soundtrack-5.mp3'];
 // Levels are gains: .5 while browsing, 1.4 at the ending (a real swell, kept clean by a soft limiter).
 const BASE_VOL = .5, PEAK_VOL = 1.9;
+// The music state only lives for this visit (a reload keeps it); a new visit always starts again at song 1.
+try { localStorage.removeItem('grc-music'); } catch { /* private mode */ }
 const store = {
-  read() { try { return JSON.parse(localStorage.getItem('grc-music')) || {}; } catch { return {}; } },
-  write(o) { try { localStorage.setItem('grc-music', JSON.stringify(o)); } catch { /* private mode */ } }
+  read() { try { return JSON.parse(sessionStorage.getItem('grc-music')) || {}; } catch { return {}; } },
+  write(o) { try { sessionStorage.setItem('grc-music', JSON.stringify(o)); } catch { /* private mode */ } }
 };
 const saved = store.read();
 let trackIndex = Number.isInteger(saved.i) && saved.i >= 0 && saved.i < playlist.length ? saved.i : 0;
@@ -306,6 +308,33 @@ if (saved.on) {
   addEventListener('keydown', resume, { once: true, capture: true });
 }
 syncMusicButton();
+
+// Song position: a slim bar under the player that shows on hover; drag or click to jump.
+const seek = $('#music-seek');
+if (seek) {
+  const fmt = (t) => { t = Math.max(0, Math.floor(t || 0)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
+  const now = $('.x-pl-now'), dur = $('.x-pl-dur');
+  let dragging = false;
+  const paint = () => {
+    const d = soundtrack.duration;
+    const t = soundtrack.currentTime || resumeAt || 0;
+    if (!dragging) seek.value = d ? Math.round((t / d) * 1000) : 0;
+    seek.style.setProperty('--p', (seek.value / 10) + '%');
+    now.textContent = fmt(dragging && d ? (seek.value / 1000) * d : t);
+    dur.textContent = d ? fmt(d) : '0:00';
+  };
+  let raf = 0;
+  const loop = () => { paint(); raf = soundtrack.paused ? 0 : requestAnimationFrame(loop); };
+  soundtrack.addEventListener('play', () => { if (!raf) raf = requestAnimationFrame(loop); });
+  ['pause', 'loadedmetadata', 'durationchange', 'seeked', 'emptied'].forEach((ev) => soundtrack.addEventListener(ev, paint));
+  seek.addEventListener('input', () => { dragging = true; paint(); });
+  seek.addEventListener('change', () => {
+    dragging = false;
+    if (soundtrack.duration) { try { soundtrack.currentTime = (seek.value / 1000) * soundtrack.duration; } catch { /* not seekable yet */ } }
+    paint();
+  });
+  paint();
+}
 
 // The ending: reaching the memorial swells the music like a final scene; if it was off, it fades in from silence.
 const memory = $('#memory');

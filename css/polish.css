@@ -601,3 +601,107 @@ main>#gallery{background:radial-gradient(120% 90% at 50% 50%,transparent 55%,rgb
   35%{transform:translate3d(calc(var(--dx) * .45),calc(var(--dy) * -.35),0) scale(1);opacity:var(--o)}
   70%{transform:translate3d(calc(var(--dx) * .8),calc(var(--dy) * .55),0) scale(1.1);opacity:calc(var(--o) * .8)}
   100%{transform:translate3d(var(--dx),var(--dy),0) scale(1.18);opacity:calc(var(--o) * .5)}}
+
+/* =================== Round 15: living light, finale, tribute =================== */
+@font-face{font-family:"Great Vibes";src:url(../fonts/greatvibes.woff2) format("woff2");font-display:swap}
+
+/* ---- Aura: moving light on every green chapter ---- */
+.x-has-aura{position:relative;isolation:isolate}
+.x-aura{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict}
+.x-aura u,.x-aura s{position:absolute;display:block;pointer-events:none;will-change:transform,opacity;text-decoration:none}
+.x-aura u{mix-blend-mode:screen}
+.x-aura .p-emerald{background:radial-gradient(closest-side,rgba(88,176,96,.52),rgba(58,146,68,.22) 46%,rgba(40,120,50,0) 100%)}
+.x-aura .p-mint{background:radial-gradient(closest-side,rgba(176,224,166,.2),rgba(120,190,120,.07) 50%,transparent)}
+.x-aura .p-gold{background:radial-gradient(closest-side,rgba(248,224,166,.22),rgba(240,210,140,.07) 52%,transparent)}
+.x-aura .p-deep{mix-blend-mode:multiply;background:radial-gradient(closest-side,rgba(2,18,5,.6),rgba(2,18,5,.22) 52%,transparent)}
+.x-aura s{mix-blend-mode:screen;background:radial-gradient(closest-side,rgba(var(--tone),1) 0%,rgba(var(--tone),.78) 42%,rgba(var(--tone),.22) 78%,rgba(var(--tone),0) 100%)}
+.x-aura s.b-speck,.x-aura s.b-small{background:radial-gradient(closest-side,rgba(var(--tone),1) 0%,rgba(var(--tone),.9) 60%,rgba(var(--tone),0) 100%)}
+.x-crew-glow,.crew .x-glow,.garden .x-glow,.pathways .x-glow{opacity:.5}
+
+/* a slow gleam across the gold words on the green chapters */
+.x-has-aura .chapter-head h2 em,.act-card h2 em{background:linear-gradient(100deg,#e2bd72 0%,#e8c57f 38%,#fff2cc 50%,#e8c57f 62%,#e2bd72 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:x-gleam 11s ease-in-out infinite}
+@keyframes x-gleam{0%,55%{background-position:100% 0}85%,100%{background-position:0 0}}
+
+/* ---- Music: song position under the player ---- */
+.masthead .actions .x-player{position:relative}
+.x-pl-seek{position:absolute;left:50%;top:calc(100% + 10px);transform:translate(-50%,-6px);width:250px;display:flex;align-items:center;gap:.6rem;padding:.6rem .9rem;border-radius:999px;background:rgba(9,38,12,.94);border:1px solid rgba(234,203,138,.35);box-shadow:0 14px 34px -14px rgba(0,0,0,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .35s ease,transform .35s ease,visibility .35s;font:650 .7rem/1 var(--sans);color:#eacb8a;font-variant-numeric:tabular-nums;z-index:5}
+.x-pl-seek::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.x-player:not([data-state="off"]):hover .x-pl-seek,.x-player:not([data-state="off"]):focus-within .x-pl-seek{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.x-pl-seek input{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:4px;margin:0;border-radius:99px;cursor:pointer;background:linear-gradient(to right,#eacb8a var(--p,0%),rgba(234,203,138,.22) var(--p,0%));outline-offset:4px}
+.x-pl-seek input::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#fff1c4;box-shadow:0 0 0 3px rgba(234,203,138,.35);transition:transform .2s}
+.x-pl-seek input::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#fff1c4}
+.x-pl-seek input:hover::-webkit-slider-thumb{transform:scale(1.2)}
+
+/* ---- Club: more photos, drifting ---- */
+.x-club-more{margin-top:clamp(3rem,6vw,5rem)}
+.x-club-more-head{max-width:46rem}
+.x-club-more-head h3{font:400 clamp(1.8rem,3.2vw,2.7rem)/1.1 Baskervville,serif;color:#123a12;margin:.3rem 0 .5rem}
+.x-club-more-head h3 em{color:#2e6b2c}
+.x-club-more-head p:last-child{color:#3d4a3a;max-width:40rem}
+.x-club-reel{margin-top:1.6rem;overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent)}
+.x-club-track{display:flex;gap:16px;width:max-content;animation:club-roll 64s linear infinite}
+.x-club-reel:hover .x-club-track{animation-play-state:paused}
+.x-club-track figure{position:relative;flex:none;height:clamp(230px,25vw,330px);margin:0;border-radius:14px;overflow:hidden;box-shadow:0 22px 40px -26px rgba(60,48,20,.45),0 18px 56px -20px rgba(214,174,100,.35)}
+.x-club-track img{display:block;height:100%;width:auto;max-width:none;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.x-club-track figure:hover img{transform:scale(1.05)}
+.x-club-track figcaption{position:absolute;left:0;right:0;bottom:0;padding:2rem .9rem .75rem;font:650 .8rem/1.3 var(--sans);color:#fff8e6;background:linear-gradient(to top,rgba(6,24,9,.85),transparent)}
+@keyframes club-roll{to{transform:translateX(calc(-50% - 8px))}}
+
+/* ---- What's Next: the bigger plan ---- */
+.x-road{position:relative;margin-top:clamp(3rem,6vw,5rem);padding:clamp(1.6rem,3.4vw,3rem);border-radius:24px;color:#f6f1e4;overflow:hidden;background:radial-gradient(120% 90% at 85% 0%,rgba(88,176,96,.35),transparent 60%),radial-gradient(90% 80% at 0% 100%,rgba(246,222,160,.14),transparent 60%),linear-gradient(165deg,#114016,#0f3a13 50%,#0a2a0d);box-shadow:0 30px 60px -34px rgba(10,42,13,.7)}
+.x-road-head{max-width:48rem}
+.x-road-head .eyebrow{color:#eacb8a}
+.x-road-head h3{font:400 clamp(2rem,3.8vw,3.2rem)/1.05 Baskervville,serif;color:#f6f1e4;margin:.35rem 0 .7rem}
+.x-road-head h3 em{color:#eacb8a}
+.x-road-head p{color:rgba(246,241,228,.82);max-width:44rem}
+.x-road-steps{list-style:none;margin:2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.x-road-steps li{position:relative;padding:1.3rem 1.2rem 1.4rem;border-radius:18px;background:rgba(246,241,228,.05);border:1px solid rgba(234,203,138,.22);transition:transform .4s,background .4s}
+.x-road-steps li:hover{transform:translateY(-4px);background:rgba(246,241,228,.09)}
+.x-road-steps h4{font:400 1.35rem/1.15 Baskervville,serif;color:#f6f1e4;margin:.9rem 0 .4rem}
+.x-road-steps p{font-size:.9rem;line-height:1.5;color:rgba(246,241,228,.78);margin:0}
+.x-road-tag{display:inline-block;padding:.3rem .7rem;border-radius:999px;font:700 .66rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#eacb8a;border:1px solid rgba(234,203,138,.55)}
+.x-road-steps li.is-done{background:rgba(234,203,138,.12);border-color:rgba(234,203,138,.5)}
+.x-road-steps li.is-done .x-road-tag{background:#eacb8a;color:#0f3a13;border-color:#eacb8a}
+.x-road-steps li.is-vision .x-road-tag{color:#f6f1e4;border-color:rgba(246,241,228,.6)}
+@media (max-width:1000px){.x-road-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.x-road-steps{grid-template-columns:1fr}}
+
+/* ---- Visit & Join: the finale ---- */
+#contact.x-finale{background:linear-gradient(165deg,#114016,#0f3a13 45%,#0a2a0d)!important;color:#f6f1e4}
+#contact.x-finale::before,#contact.x-finale::after{display:none!important}
+#contact.x-finale .chapter-head .eyebrow,#contact.x-finale .x-num{color:#eacb8a!important}
+#contact.x-finale .chapter-head h2{color:#f6f1e4!important}
+#contact.x-finale .chapter-head .chapter-intro{color:rgba(246,241,228,.84)!important}
+#contact.x-finale .x-contact-copy{background:#f6f1e4!important;color:#123a12!important;border:0!important;box-shadow:0 30px 60px -30px rgba(0,0,0,.6),0 18px 64px -18px rgba(240,222,180,.3)!important}
+#contact.x-finale .x-contact-copy h3{color:#123a12!important}
+#contact.x-finale .x-contact-copy p{color:#2f3d2c!important}
+#contact.x-finale .x-contact-copy .button.secondary{color:#123a12!important;border-color:#123a12!important;background:transparent!important}
+#contact.x-finale .x-contact-copy .button.secondary:hover{background:#123a12!important;color:#f6f1e4!important}
+#contact.x-finale .x-contact-links a{color:#1d5a21!important}
+#contact.x-finale .x-posters figure{background:#fbf7ec!important;box-shadow:0 26px 44px -24px rgba(0,0,0,.7)!important}
+.x-finale-line{margin:clamp(3.5rem,7vw,6rem) auto 0;text-align:center;font:400 clamp(2rem,4.6vw,3.8rem)/1.1 Baskervville,serif;color:#f6f1e4;max-width:22ch;text-wrap:balance}
+.x-finale-line em{display:block;color:#eacb8a}
+
+/* ---- Memorial: deeper night green so the finale and the farewell read apart ---- */
+#memory.x-epilogue{background:radial-gradient(90% 60% at 50% 110%,rgba(246,222,160,.10),transparent 60%),linear-gradient(180deg,#081f0a,#0b2a0e 45%,#061806)!important}
+
+/* ---- Tribute to the voice behind the music ---- */
+.x-mj{position:relative;z-index:1;text-align:center;padding:clamp(3.5rem,8vw,7rem) 0 clamp(3.5rem,7vw,6rem)}
+.x-mj-kicker{margin:0 auto;max-width:44ch;font:650 .76rem/1.6 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#eacb8a}
+.x-mj-name{position:relative;margin:.9rem 0 .3rem;font:400 clamp(3.6rem,10vw,8rem)/1.15 "Great Vibes",cursive}
+.x-mj-sig{position:relative;display:inline-block;padding:0 .2em;background:linear-gradient(100deg,#c99a4e 0%,#ecd08e 28%,#fff6dc 47%,#ecd08e 64%,#c99a4e 100%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:mj-shine 8s ease-in-out infinite;filter:drop-shadow(0 0 22px rgba(240,210,140,.28))}
+.x-mj-sig::before,.x-mj-sig::after{content:attr(data-text);position:absolute;inset:0;padding:0 .2em;-webkit-text-fill-color:rgba(240,214,150,.5);background:none;pointer-events:none;animation:mj-echo 6s cubic-bezier(.2,.6,.3,1) infinite}
+.x-mj-sig::after{animation-delay:3s}
+@keyframes mj-shine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+@keyframes mj-echo{0%{transform:scale(1);opacity:.55;filter:blur(0)}100%{transform:scale(1.32);opacity:0;filter:blur(6px)}}
+.x-mj-full{margin:0;font:600 .8rem/1.6 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:rgba(246,241,228,.82)}
+.x-mj-full b{color:#eacb8a;font-weight:400;margin:0 .5em}
+.x-mj-note{max-width:44ch;margin:1.3rem auto 0;font:italic 400 clamp(1.05rem,1.6vw,1.25rem)/1.6 Baskervville,serif;color:rgba(246,241,228,.84);text-wrap:balance}
+.x-mj p{margin-left:auto!important;margin-right:auto!important;text-align:center!important;max-width:none}
+.x-mj .x-mj-kicker{max-width:44ch}
+.x-mj .x-mj-note{max-width:44ch}
+.x-mj-name{line-height:1.4;padding-bottom:.1em}
+.x-mj-sig{padding:0 .25em .18em}
+.x-mj-sig::before,.x-mj-sig::after{padding:0 .25em .18em}
+.x-finale-line{max-width:30ch}
+@media (max-width:600px){.x-mj-full{letter-spacing:.16em;font-size:.72rem}.x-mj-kicker{letter-spacing:.16em}.x-pl-seek{width:220px}}

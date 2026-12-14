@@ -22,6 +22,7 @@
 <script src="js/motion.js" defer></script>
 <script src="js/polish.js" defer></script>
 <script src="js/present.js" defer></script>
+<script src="js/aura.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -37,7 +38,7 @@
       <a href="#club">The club</a><a href="#cas">CAS</a><a href="#gallery">Photos</a>
     </nav>
     <div class="actions">
-      <div id="player" class="x-player" data-state="off"><button type="button" class="x-pl-skip" id="music-prev" aria-label="Previous song" title="Previous song"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 3v10M13 3.5 6 8l7 4.5z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></button><button id="music" type="button" aria-pressed="false" aria-label="Play music" title="Play music"><span class="x-pl-icon" aria-hidden="true"><svg class="x-pl-note" viewBox="0 0 16 16" width="14" height="14"><path d="M6 12.2V3.6l7-1.6v8.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="4.4" cy="12.3" r="1.9" fill="currentColor"/><circle cx="11.4" cy="10.7" r="1.9" fill="currentColor"/></svg><span class="x-pl-bars"><i></i><i></i><i></i></span></span><span id="mtxt">Play music</span></button><button type="button" class="x-pl-skip" id="music-next" aria-label="Next song" title="Next song"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M12 3v10M3 3.5 10 8l-7 4.5z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></button></div>
+      <div id="player" class="x-player" data-state="off"><button type="button" class="x-pl-skip" id="music-prev" aria-label="Previous song" title="Previous song"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 3v10M13 3.5 6 8l7 4.5z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></button><button id="music" type="button" aria-pressed="false" aria-label="Play music" title="Play music"><span class="x-pl-icon" aria-hidden="true"><svg class="x-pl-note" viewBox="0 0 16 16" width="14" height="14"><path d="M6 12.2V3.6l7-1.6v8.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="4.4" cy="12.3" r="1.9" fill="currentColor"/><circle cx="11.4" cy="10.7" r="1.9" fill="currentColor"/></svg><span class="x-pl-bars"><i></i><i></i><i></i></span></span><span id="mtxt">Play music</span></button><button type="button" class="x-pl-skip" id="music-next" aria-label="Next song" title="Next song"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M12 3v10M3 3.5 10 8l-7 4.5z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></button><div class="x-pl-seek"><span class="x-pl-now">0:00</span><input id="music-seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Song position"><span class="x-pl-dur">0:00</span></div></div>
       <button type="button" id="menu-open" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false"><i class="menu-icon" aria-hidden="true"></i><span>Menu</span></button>
     </div>
   </div>
@@ -245,6 +246,10 @@
 <figure class="m4"><img src="images/editorial/c-queue.webp" width="1000" height="1172" alt="A line of younger students walking toward the garden work area, seen from behind" loading="lazy" decoding="async"><figcaption><b>4 · Garden work</b>Groups move between stations.</figcaption></figure>
 <figure class="m5"><img src="images/editorial/c-mazen-circle.webp" width="825" height="1100" alt="Mazen Choumari seated in a circle of younger students on the grass beside the colored fence, their faces blurred" loading="lazy" decoding="async"><figcaption><b>5 · Wrap up</b>Back to the circle, then tools away.</figcaption></figure>
 </div>
+<div class="x-club-more" data-reveal>
+  <div class="x-club-more-head"><p class="eyebrow">More from club days</p><h3>Every week looks <em>a little different.</em></h3><p>Games, lessons, groups at the board and plenty of time outside. Hover to pause.</p></div>
+  <div class="x-club-reel"><div class="x-club-track"><figure><img src="images/editorial/c-chairs.webp" width="1280" height="960" alt="Younger students laughing through a game of musical chairs in a classroom, faces blurred" loading="lazy" decoding="async"><figcaption>Musical chairs to open the session</figcaption></figure><figure><img src="images/editorial/c-board.webp" width="1280" height="960" alt="Younger students gathered at the classroom screen where groups G1 to G6 are written, faces blurred" loading="lazy" decoding="async"><figcaption>Picking groups at the board</figcaption></figure><figure><img src="images/editorial/c-lesson.webp" width="1280" height="960" alt="Older students presenting The Magic of Plants to a younger class, faces blurred" loading="lazy" decoding="async"><figcaption>The Magic of Plants, taught by older students</figcaption></figure><figure><img src="images/editorial/c-yard.webp" width="1280" height="960" alt="A class sitting along the playground steps in the autumn sun while a game starts, faces blurred" loading="lazy" decoding="async"><figcaption>Games out in the autumn sun</figcaption></figure><figure><img src="images/editorial/c-table.webp" width="960" height="1280" alt="Younger students and an older student working at the pallet table under the vines, faces blurred" loading="lazy" decoding="async"><figcaption>Hands busy under the vines</figcaption></figure><figure><img src="images/editorial/c-bed.webp" width="690" height="1280" alt="Small children in blue shirts walking to a freshly planted bed, faces blurred" loading="lazy" decoding="async"><figcaption>The little ones meet a new bed</figcaption></figure><figure><img src="images/editorial/c-circle2.webp" width="900" height="1200" alt="Younger students sitting in a circle on the grass by the colored fence, faces blurred" loading="lazy" decoding="async"><figcaption>Circle time by the colored fence</figcaption></figure></div></div>
+</div>
 <div class="x-session" data-reveal>
   <div class="x-session-head"><p class="eyebrow">How the club works</p><p>A session runs 40–50 minutes. Older students lead practical garden work and a creative activity; teachers help schedule and supervise the rotating groups.</p></div>
   <div class="x-stepper" id="session-app"></div>
@@ -350,8 +355,17 @@
     </ol>
     <details><summary>January 2026 proposal figures</summary><p>The dossier proposed a €475 Essential Kit, a 20% commission model and a €15/month network license. These figures describe the dated proposal.</p></details>
   </div>
+</div>
+<div class="x-road" data-reveal>
+  <div class="x-road-head"><p class="eyebrow">The bigger plan</p><h3>From one garden <em>to a network.</em></h3><p>Greenroots was set up like a small NGO from day one: an Executive Director, a management team, an operations crew and members, each with written roles and agreements. The January 2026 dossier maps where that structure is meant to grow next.</p></div>
+  <ol class="x-road-steps">
+    <li class="is-done"><span class="x-road-tag">Done</span><h4>The pilot garden</h4><p>Thirteen beds at Agora Madrid, a weekly club and 600+ reported interactions.</p></li>
+    <li><span class="x-road-tag">Planned</span><h4>The Starter Kit</h4><p>Garden blueprints, contracts, session plans and playbooks, packaged so another school can start on day one.</p></li>
+    <li><span class="x-road-tag">Planned</span><h4>Partner schools</h4><p>The dossier proposes three Globe Educate partner schools, each with its own trained student team.</p></li>
+    <li class="is-vision"><span class="x-road-tag">The vision</span><h4>A student-led network</h4><p>Working alongside NGOs, local councils and schools, so any student can turn a bare corner into a living classroom.</p></li>
+  </ol>
 </div></div></div></div></section>
-<section id="contact" class="chapter contact" aria-labelledby="contact-title"><div class="wrap"><header class="chapter-head" data-reveal><p class="eyebrow">Visit & Join</p><h2 id="contact-title">See what’s growing. <em>Come dig in, partners.</em></h2><p class="chapter-intro">Howdy, partners. Arrange a visit, ask about bringing a class, or find out how to volunteer.</p></header>
+<section id="contact" class="chapter contact x-finale" aria-labelledby="contact-title"><div class="wrap"><header class="chapter-head" data-reveal><p class="eyebrow">Visit & Join</p><h2 id="contact-title">See what’s growing. <em>Come dig in, partners.</em></h2><p class="chapter-intro">Howdy, partners. Arrange a visit, ask about bringing a class, or find out how to volunteer.</p></header>
 <div class="x-contact" data-reveal>
   <div class="x-contact-copy">
     <h3>At Agora Madrid International School</h3>
@@ -364,7 +378,9 @@
     <figure class="pz2"><img src="images/editorial/c-circle2.webp" width="900" height="1200" alt="Younger students sitting in a circle on the grass by the colored fence, faces blurred" loading="lazy" decoding="async"><figcaption>Every week, the club</figcaption></figure>
     <figure class="pz3"><img src="images/editorial/p-join.webp" width="410" height="466" alt="The Greenroots Join Us poster with a QR code" loading="lazy" decoding="async"><figcaption>Scan to join</figcaption></figure>
   </div>
-</div></div></section>
+</div>
+<p class="x-finale-line" data-reveal>The trail ends here, partners. <em>The garden doesn’t.</em></p>
+</div></section>
 <section id="memory" class="x-epilogue" aria-labelledby="memory-title">
   <div class="leaf-layer" aria-hidden="true"></div>
   <div class="x-epi-sun" aria-hidden="true"></div>
@@ -379,7 +395,13 @@
       <p class="x-epi-sign">Greenroots Collective <b aria-hidden="true">✦</b> Est. 2024 <b aria-hidden="true">✦</b> Madrid</p>
     </div>
   </div>
-  <div class="wrap x-epi-band"><p class="x-epi-say" aria-live="polite"><span class="on">Howdy, partner. Thanks for walking the garden with us.</span><span>Every bed out there started as one stubborn idea and a pile of pallets.</span><span>Older students teaching younger ones, week after week. That’s the legacy.</span><span>Right now a seedling is pushing through the soil. That’s the point.</span><span>Keep it growing, fellas. The garden’s in good hands.</span><span>Walk past that corner someday and say howdy to the beds for us.</span><span>Plant something, partner. It doesn’t have to be big to matter.</span><span>Tip your hat on the way out. See y’all in the garden.</span></p></div>
+  <div class="wrap x-epi-band"><p class="x-epi-say" aria-live="polite"><span class="on">Howdy, partner. Thanks for walking the garden with us.</span><span>Every bed out there started as one stubborn idea and a pile of pallets.</span><span>Respect every living thing, fellas. That’s where it all starts.</span><span>Older students teaching younger ones, week after week. That’s the legacy.</span><span>The Creator made this earth with love. The least we can do is look after it.</span><span>Right now a seedling is pushing through the soil. That’s the point.</span><span>Not empty promises, partner. Real hands, real soil, real change.</span><span>Peace grows slow, like a garden. Tend it a little every day.</span><span>Care for the soil and it’ll care for you right back.</span><span>Every plant out there is alive. Treat it that way.</span><span>Love the living world, and it’ll teach you everything worth knowing.</span><span>Kindness to the earth is kindness to each other.</span><span>One kid’s dirt patch became the blueprint. Yours could be next.</span><span>Small hands, big hearts. That’s how a garden grows.</span><span>Keep it growing, fellas. The garden’s in good hands.</span><span>Plant something, partner. It doesn’t have to be big to matter.</span><span>Give thanks for every seed. None of it was ours to begin with.</span><span>Tip your hat on the way out. See y’all in the garden.</span></p></div>
+  <div class="wrap x-mj" data-reveal>
+    <p class="x-mj-kicker">And in loving memory of the voice of the voiceless, playing in the background</p>
+    <p class="x-mj-name" aria-label="Michael Joseph Jackson"><span class="x-mj-sig" data-text="Michael Jackson" aria-hidden="true">Michael Jackson</span></p>
+    <p class="x-mj-full">Michael Joseph Jackson <b aria-hidden="true">✦</b> 1958 – 2009</p>
+    <p class="x-mj-note">He inspired the music on this website. All love and full credit to him, for using his voice for the earth, for children and for everyone who was never heard.</p>
+  </div>
 </section>
 </main>
 <a class="mobile-cta" href="#contact" aria-label="Visit and join Greenroots">Visit &amp; join <span aria-hidden="true">↗</span></a>

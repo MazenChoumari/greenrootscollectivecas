@@ -60,7 +60,7 @@
 
   // A soft light that drifts slowly across the dark green chapters.
   // The leaf chapters (origin, act cards, memorial) keep their leaves; the blurred circles live on the other green chapters.
-  const dark = ['crew', 'garden', 'pathways', 'gallery'].map((id) => document.getElementById(id)).filter(Boolean);
+  const dark = []; // green chapters now use the aura layer (js/aura.js)
   const light = ['gap', 'build', 'team', 'club', 'systems', 'impact', 'cas', 'library', 'next'].map((id) => document.getElementById(id)).filter(Boolean);
   const lit = dark.concat(light);
   // Soft beige motes, like dust in late sun: each with its own size, place and pace.
