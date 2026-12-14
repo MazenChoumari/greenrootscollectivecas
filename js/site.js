@@ -200,7 +200,7 @@ soundtrack.src = playlist[trackIndex];
 soundtrack.volume = BASE_VOL;
 
 // Route the music through a gain stage once the visitor has interacted, so the ending can swell past normal volume.
-let ctx = null, gainNode = null;
+let ctx = null, gainNode = null, analyser = null;
 function graph() {
   if (ctx) return true;
   const AC = window.AudioContext || window.webkitAudioContext;
@@ -210,10 +210,13 @@ function graph() {
     gainNode = ctx.createGain();
     const limiter = ctx.createDynamicsCompressor();
     limiter.threshold.value = -6; limiter.knee.value = 8; limiter.ratio.value = 4; limiter.attack.value = .01; limiter.release.value = .35;
-    ctx.createMediaElementSource(soundtrack).connect(gainNode).connect(limiter).connect(ctx.destination);
+    // The analyser reads the song before the volume stage, so the player's bars move the same at any volume.
+    analyser = ctx.createAnalyser();
+    analyser.fftSize = 256; analyser.smoothingTimeConstant = .7;
+    ctx.createMediaElementSource(soundtrack).connect(analyser).connect(gainNode).connect(limiter).connect(ctx.destination);
     gainNode.gain.value = soundtrack.volume;
     soundtrack.volume = 1;
-  } catch { ctx = null; gainNode = null; return false; }
+  } catch { ctx = null; gainNode = null; analyser = null; return false; }
   return true;
 }
 ['pointerdown', 'keydown', 'touchend'].forEach((t) => addEventListener(t, graph, { capture: true, once: true }));
@@ -336,6 +339,34 @@ if (seek) {
   paint();
 }
 
+// The player's bars move with the song: four frequency bands read from the analyser every frame.
+const eqBars = player ? [...player.querySelectorAll('.x-pl-bars i')] : [];
+if (eqBars.length) {
+  let bins = null, raf = 0;
+  const bands = [[0, 3], [3, 9], [9, 18], [18, 40]];
+  const peak = bands.map(() => 20); // each band scales to its own recent loudest moment
+  const draw = () => {
+    raf = 0;
+    if (!analyser || soundtrack.paused) { eqBars.forEach((b) => (b.style.transform = '')); player.classList.remove('x-eq-live'); return; }
+    if (!bins) bins = new Uint8Array(analyser.frequencyBinCount);
+    analyser.getByteFrequencyData(bins);
+    player.classList.add('x-eq-live');
+    eqBars.forEach((bar, k) => {
+      const [a, z] = bands[k % bands.length];
+      let sum = 0; for (let i = a; i < z; i++) sum += bins[i];
+      const avg = sum / (z - a);
+      peak[k] = Math.max(avg, peak[k] * .99, 6);
+      const v = Math.min(1, Math.pow(avg / peak[k], 1.6));
+      bar.style.transform = `scaleY(${(.14 + v * .86).toFixed(3)})`;
+    });
+    raf = requestAnimationFrame(draw);
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };
+  soundtrack.addEventListener('play', kick);
+  soundtrack.addEventListener('playing', kick);
+  soundtrack.addEventListener('pause', kick);
+}
+
 // The ending: reaching the memorial swells the music like a final scene; if it was off, it fades in from silence.
 const memory = $('#memory');
 if (memory) {
@@ -365,3 +396,13 @@ if (memory) {
     }
   }, { threshold: .3 }).observe(memory);
 }
+
+// Phones: the song's time bar sits just under the header, whatever height the header has.
+(() => {
+  const head = document.querySelector('.masthead');
+  if (!head) return;
+  const set = () => document.documentElement.style.setProperty('--x-head-h', `${Math.round(head.getBoundingClientRect().bottom)}px`);
+  set();
+  addEventListener('resize', set, { passive: true });
+  addEventListener('scroll', set, { passive: true });
+})();

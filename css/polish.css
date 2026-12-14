@@ -906,3 +906,23 @@ html.x-rv-ready .x-rv.x-rv-in{filter:none;transition:opacity 1s var(--ease-out,e
 #memory.mj-draw .x-mj-svg{animation:mj-glow2 5s 3.2s ease-in-out infinite alternate}
 @keyframes mj-glow2{from{filter:drop-shadow(0 0 6px rgba(240,210,140,.15))}to{filter:drop-shadow(0 0 26px rgba(240,210,140,.45))}}
 .x-mj-glint{stroke:url(#mjs);stroke-width:2.4;paint-order:stroke;filter:drop-shadow(0 0 8px rgba(255,246,214,.85)) drop-shadow(0 0 22px rgba(240,210,140,.6))}
+
+/* ---------- Round 19 ---------- */
+/* Player: the bars follow the real song; the time bar stays out while music is playing or paused */
+.x-pl-bars{gap:2px;height:13px}
+.x-pl-bars i{width:2.5px;will-change:transform}
+.x-player.x-eq-live .x-pl-bars i{animation:none!important;transition:transform .07s linear}
+.x-player:not([data-state="off"]) .x-pl-seek{opacity:1!important;visibility:visible!important;transform:translate(-50%,0)!important}
+/* Signature, rewritten: the ink itself flows in left to right behind a soft pen edge, no outline pass */
+.x-mj-line{display:none}
+.x-mj-ink{opacity:1}
+#memory.mj-draw .x-mj-ink{animation:none}
+#memory.mj-draw .x-mj-pen{animation:mj-pen 3.6s .7s cubic-bezier(.55,.1,.35,1) forwards}
+#memory.mj-draw .x-mj-flour{animation:mj-flour 1.3s 3.9s cubic-bezier(.45,0,.2,1) forwards}
+#memory.mj-draw .x-mj-glint{animation:mj-ink .9s 5.2s ease forwards}
+#memory.mj-draw .x-mj-svg{animation:mj-glow2 5s 4.8s ease-in-out infinite alternate}
+#memory.mj-on .x-mem-b .x-mj-full{transition-delay:4.3s}
+#memory.mj-on .x-mem-b .x-mj-note{transition-delay:4.8s}
+@media (max-width:760px){
+  .x-player:not([data-state="off"]) .x-pl-seek{position:fixed;left:auto;right:12px;top:calc(var(--x-head-h,116px) + 8px);width:min(240px,calc(100vw - 24px));transform:none!important}
+}
