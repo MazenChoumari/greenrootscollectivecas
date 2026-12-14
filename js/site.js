@@ -183,6 +183,8 @@ const player = $('#player');
 
 // Playlist: the original track first, then 2 to 5, then round again.
 const playlist = ['audio/soundtrack.mp3', 'audio/soundtrack-2.mp3', 'audio/soundtrack-3.mp3', 'audio/soundtrack-4.mp3', 'audio/soundtrack-5.mp3'];
+// Where each song's sound really begins (seconds): the silent lead-ins are skipped so music is heard the moment it starts.
+const songStart = [5.2, 0.9, 0, 1.8, 0];
 // Levels are gains: .5 while browsing, 1.4 at the ending (a real swell, kept clean by a soft limiter).
 const BASE_VOL = .5, PEAK_VOL = 1.9;
 // The music state only lives for this visit (a reload keeps it); a new visit always starts again at song 1.
@@ -196,11 +198,15 @@ let trackIndex = Number.isInteger(saved.i) && saved.i >= 0 && saved.i < playlist
 let resumeAt = typeof saved.t === 'number' ? saved.t : 0;
 let userPaused = false, rampId = 0, target = BASE_VOL;
 soundtrack.preload = 'metadata';
+// As soon as the visitor shows any interest, buffer the whole song so pressing play starts it at once.
+const warm = () => { if (soundtrack.preload !== 'auto') soundtrack.preload = 'auto'; };
+['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach((t) => addEventListener(t, warm, { capture: true, once: true, passive: true }));
+['pointerenter', 'focusin', 'touchstart'].forEach((t) => $('#player')?.addEventListener(t, warm, { once: true, passive: true }));
 soundtrack.src = playlist[trackIndex];
 soundtrack.volume = BASE_VOL;
 
 // Route the music through a gain stage once the visitor has interacted, so the ending can swell past normal volume.
-let ctx = null, gainNode = null;
+let ctx = null, gainNode = null, analyser = null;
 function graph() {
   if (ctx) return true;
   const AC = window.AudioContext || window.webkitAudioContext;
@@ -210,10 +216,13 @@ function graph() {
     gainNode = ctx.createGain();
     const limiter = ctx.createDynamicsCompressor();
     limiter.threshold.value = -6; limiter.knee.value = 8; limiter.ratio.value = 4; limiter.attack.value = .01; limiter.release.value = .35;
-    ctx.createMediaElementSource(soundtrack).connect(gainNode).connect(limiter).connect(ctx.destination);
+    // The analyser reads the song before the volume stage, so the player's bars move the same at any volume.
+    analyser = ctx.createAnalyser();
+    analyser.fftSize = 256; analyser.smoothingTimeConstant = .7;
+    ctx.createMediaElementSource(soundtrack).connect(analyser).connect(gainNode).connect(limiter).connect(ctx.destination);
     gainNode.gain.value = soundtrack.volume;
     soundtrack.volume = 1;
-  } catch { ctx = null; gainNode = null; return false; }
+  } catch { ctx = null; gainNode = null; analyser = null; return false; }
   return true;
 }
 ['pointerdown', 'keydown', 'touchend'].forEach((t) => addEventListener(t, graph, { capture: true, once: true }));
@@ -239,7 +248,7 @@ function syncMusicButton() {
 function ramp(to, ms) {
   target = to;
   const from = level(), fadeIn = from < .05;
-  const ease = (k) => (fadeIn ? k * k : k * k * (3 - 2 * k));
+  const ease = (k) => (fadeIn ? 1 - (1 - k) * (1 - k) : k * k * (3 - 2 * k)); // fade-ins are heard at once, then settle
   const id = ++rampId;
   if (gainNode) {
     const g = gainNode.gain, t = ctx.currentTime, n = 128, curve = new Float32Array(n);
@@ -265,8 +274,14 @@ async function start(fromVolume, quiet) {
     const seek = () => { try { soundtrack.currentTime = resumeAt; } catch { /* not seekable yet */ } resumeAt = 0; };
     if (soundtrack.readyState >= 1) seek(); else soundtrack.addEventListener('loadedmetadata', seek, { once: true });
   }
+  if (!resumeAt) {
+    const lead = songStart[trackIndex] || 0;
+    const skip = () => { if (soundtrack.currentTime < lead - .05) { try { soundtrack.currentTime = lead; } catch { /* not seekable yet */ } } };
+    if (soundtrack.readyState >= 1) skip(); else soundtrack.addEventListener('loadedmetadata', skip, { once: true });
+  }
   if (typeof fromVolume === 'number') setLevel(fromVolume);
-  try { if (ctx && ctx.state === 'suspended') await ctx.resume(); await soundtrack.play(); return true; }
+  // Ask for playback first and wake the audio engine alongside it, so the first note is never held back.
+  try { const playing = soundtrack.play(); if (ctx && ctx.state === 'suspended') ctx.resume(); await playing; return true; }
   catch { if (!quiet) { musicStatus.hidden = false; musicStatus.textContent = 'The soundtrack could not play. Try again.'; } syncMusicButton(); return false; }
 }
 
@@ -336,12 +351,40 @@ if (seek) {
   paint();
 }
 
+// The player's bars move with the song: four frequency bands read from the analyser every frame.
+const eqBars = player ? [...player.querySelectorAll('.x-pl-bars i')] : [];
+if (eqBars.length) {
+  let bins = null, raf = 0;
+  const bands = [[0, 3], [3, 9], [9, 18], [18, 40]];
+  const peak = bands.map(() => 20); // each band scales to its own recent loudest moment
+  const draw = () => {
+    raf = 0;
+    if (!analyser || soundtrack.paused) { eqBars.forEach((b) => (b.style.transform = '')); player.classList.remove('x-eq-live'); return; }
+    if (!bins) bins = new Uint8Array(analyser.frequencyBinCount);
+    analyser.getByteFrequencyData(bins);
+    player.classList.add('x-eq-live');
+    eqBars.forEach((bar, k) => {
+      const [a, z] = bands[k % bands.length];
+      let sum = 0; for (let i = a; i < z; i++) sum += bins[i];
+      const avg = sum / (z - a);
+      peak[k] = Math.max(avg, peak[k] * .99, 6);
+      const v = Math.min(1, Math.pow(avg / peak[k], 1.6));
+      bar.style.transform = `scaleY(${(.14 + v * .86).toFixed(3)})`;
+    });
+    raf = requestAnimationFrame(draw);
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };
+  soundtrack.addEventListener('play', kick);
+  soundtrack.addEventListener('playing', kick);
+  soundtrack.addEventListener('pause', kick);
+}
+
 // The ending: reaching the memorial swells the music like a final scene; if it was off, it fades in from silence.
 const memory = $('#memory');
 if (memory) {
   let waiting = false;
   const fadeIn = () => start(0, true).then((ok) => {
-    if (ok) { ramp(PEAK_VOL, 7000); return; }
+    if (ok) { ramp(PEAK_VOL, 3500); return; }
     // Browsers only allow sound after a click or key press: bring it in on the next one.
     if (waiting) return;
     waiting = true;
@@ -350,7 +393,7 @@ if (memory) {
     const go = () => {
       ['pointerdown', 'keydown', 'touchend'].forEach((t) => removeEventListener(t, go, true));
       waiting = false; musicStatus.hidden = true;
-      if (soundtrack.paused && !userPaused) { graph(); start(0, true).then((ok) => ok && ramp(memory.classList.contains('in') ? PEAK_VOL : BASE_VOL, 6000)); }
+      if (soundtrack.paused && !userPaused) { graph(); start(0, true).then((ok) => ok && ramp(memory.classList.contains('in') ? PEAK_VOL : BASE_VOL, 3000)); }
     };
     ['pointerdown', 'keydown', 'touchend'].forEach((t) => addEventListener(t, go, true));
   });
@@ -365,3 +408,13 @@ if (memory) {
     }
   }, { threshold: .3 }).observe(memory);
 }
+
+// Phones: the song's time bar sits just under the header, whatever height the header has.
+(() => {
+  const head = document.querySelector('.masthead');
+  if (!head) return;
+  const set = () => document.documentElement.style.setProperty('--x-head-h', `${Math.round(head.getBoundingClientRect().bottom)}px`);
+  set();
+  addEventListener('resize', set, { passive: true });
+  addEventListener('scroll', set, { passive: true });
+})();
