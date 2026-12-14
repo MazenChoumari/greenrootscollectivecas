@@ -512,3 +512,11 @@ main>#pathways{background:
 @keyframes x-glint{0%,100%{opacity:0}6%{opacity:.85}14%{opacity:0}}
 .x-epi-band .x-epi-say{grid-template-columns:minmax(0,1fr);max-width:none!important;width:100%;font-size:clamp(1.3rem,2.3vw,2.1rem)}
 @media (min-width:861px){.x-epi-band .x-epi-say span{white-space:normal;text-wrap:balance}}
+
+/* ---------- Green chapters: a smooth, low beige glow warms the green ---------- */
+.x-shine::before{background:
+  radial-gradient(70% 60% at 82% 18%,rgba(240,226,190,.15),rgba(240,226,190,.05) 45%,transparent 72%),
+  radial-gradient(60% 55% at 8% 96%,rgba(234,214,170,.10),transparent 70%),
+  linear-gradient(180deg,rgba(255,238,196,.06),transparent 22%),
+  radial-gradient(55% 50% at 100% 105%,rgba(38,112,46,.30),transparent 70%)!important}
+.x-shine b{background:radial-gradient(closest-side,rgba(240,226,190,.16),rgba(64,150,72,.30) 35%,rgba(40,118,50,.14) 62%,transparent)!important}
