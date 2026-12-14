@@ -59,8 +59,17 @@
   }
 
   // A soft light that drifts slowly across the dark green chapters.
-  const lit = ['crew', 'origin', 'garden', 'pathways', 'gallery'].map((id) => document.getElementById(id)).concat($('.site-footer')).filter(Boolean);
-  lit.forEach((sec) => { if (!sec.querySelector(':scope > .x-shine')) sec.insertAdjacentHTML('afterbegin', '<i class="x-shine" aria-hidden="true"><b></b></i>'); });
+  const dark = ['crew', 'origin', 'garden', 'pathways', 'gallery'].map((id) => document.getElementById(id)).concat($('.site-footer')).filter(Boolean);
+  const light = ['gap', 'build', 'team', 'club', 'systems', 'impact', 'cas', 'library', 'next'].map((id) => document.getElementById(id)).filter(Boolean);
+  const lit = dark.concat(light);
+  // Soft beige motes, like dust in late sun: each with its own size, place and pace.
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const motes = (n) => Array.from({ length: n }, () => `<s style="--x:${rnd(2, 92).toFixed(1)}%;--y:${rnd(4, 88).toFixed(1)}%;--s:${Math.round(rnd(70, 230))}px;--d:${rnd(16, 30).toFixed(1)}s;--dl:${(-rnd(0, 30)).toFixed(1)}s;--dx:${Math.round(rnd(-160, 160))}px;--dy:${Math.round(rnd(-110, 110))}px;--o:${rnd(.45, 1).toFixed(2)}"></s>`).join('');
+  lit.forEach((sec) => {
+    if (sec.querySelector(':scope > .x-shine')) return;
+    const n = innerWidth < 700 ? 4 : 8;
+    sec.insertAdjacentHTML('afterbegin', `<i class="x-shine${light.includes(sec) ? ' x-shine-light' : ''}" aria-hidden="true"><b></b>${motes(n)}</i>`);
+  });
   // Only animate the light while the section is on screen.
   const live = new IntersectionObserver((list) => list.forEach((e) => e.target.classList.toggle('x-live', e.isIntersecting)));
   lit.forEach((sec) => live.observe(sec));
@@ -69,7 +78,7 @@
   let ci = 0;
   $$('#memory h2 > span').forEach((part) => {
     part.setAttribute('aria-hidden', 'true');
-    part.innerHTML = [...part.textContent].map((ch) => `<span class="ch" style="--i:${ci++}">${ch}</span>`).join('');
+    part.innerHTML = [...part.textContent].map((ch) => `<span class="ch" data-c="${ch}" style="--i:${ci++}">${ch}</span>`).join('');
   });
   const q = $('#memory blockquote p');
   if (q) q.innerHTML = q.textContent.split(' ').map((w, k) => `<span class="w" style="--i:${k}">${w}</span>`).join(' ');
@@ -79,7 +88,7 @@
   if (say.length > 1) {
     let k = 0, t = 0;
     const tick = () => { say[k].classList.remove('on'); k = (k + 1) % say.length; say[k].classList.add('on'); };
-    new IntersectionObserver(([e]) => { clearInterval(t); if (e.isIntersecting) t = setInterval(tick, 3600); }, { threshold: .1 }).observe($('#memory'));
+    new IntersectionObserver(([e]) => { clearInterval(t); if (e.isIntersecting) t = setInterval(tick, 4800); }, { threshold: .1 }).observe($('#memory'));
   }
 
   // Fine line arrows in place of the text glyphs (↗ ↘ ↓ → ←) on buttons and links.
