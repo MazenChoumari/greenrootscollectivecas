@@ -19,8 +19,8 @@
     ['gap', 'I', 'Why it started', 'A bare corner of campus, and an idea that students could <em>do something</em> with it.', '02–03'],
     ['build', 'II', 'The making', 'A notebook sketch, salvaged pallets and a lot of soil, then <em>a garden.</em>', '04–05'],
     ['team', 'III', 'The people', 'Leaders, pathways and a weekly club where <em>older students teach younger ones.</em>', '06–09'],
-    ['impact', 'IV', 'The proof', 'What the garden made possible, and the CAS evidence <em>behind it.</em>', '10–11'],
-    ['next', 'V', 'What grows next', 'A second school, a closer look, the documents, and <em>how to join.</em>', '12–15']
+    ['impact', 'IV', 'The proof', 'What the garden made possible, the CAS evidence, the photos and <em>the documents behind it.</em>', '10–11'],
+    ['next', 'V', 'What grows next', 'A model for a second school, and <em>how to join the crew.</em>', '12–15']
   ];
   const reveal = new IntersectionObserver((entries, o) => entries.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add('visible'); o.unobserve(e.target); }
