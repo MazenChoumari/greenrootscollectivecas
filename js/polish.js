@@ -59,22 +59,23 @@
   }
 
   // A soft light that drifts slowly across the dark green chapters.
-  const dark = ['crew', 'origin', 'garden', 'pathways', 'gallery', 'memory'].map((id) => document.getElementById(id)).concat($$('main > .act-card'), $('.site-footer')).filter(Boolean);
+  const dark = ['crew', 'origin', 'garden', 'pathways', 'gallery', 'memory'].map((id) => document.getElementById(id)).concat($$('main > .act-card')).filter(Boolean);
   const light = ['gap', 'build', 'team', 'club', 'systems', 'impact', 'cas', 'library', 'next'].map((id) => document.getElementById(id)).filter(Boolean);
   const lit = dark.concat(light);
   // Soft beige motes, like dust in late sun: each with its own size, place and pace.
   const rnd = (a, b) => a + Math.random() * (b - a);
   // Three kinds: small bright specks, medium soft circles, and a few big faint ones.
   const motes = (n) => Array.from({ length: n }, (_, k) => {
-    const kind = k % 5 === 0 ? 'big' : k % 2 ? 'mid' : 'dot';
-    const size = kind === 'big' ? rnd(220, 340) : kind === 'mid' ? rnd(70, 170) : rnd(14, 42);
-    const o = kind === 'big' ? rnd(.35, .6) : kind === 'mid' ? rnd(.5, .9) : rnd(.6, 1);
-    const reach = kind === 'dot' ? 220 : 150;
-    return `<s class="m-${kind}" style="--x:${rnd(2, 96).toFixed(1)}%;--y:${rnd(4, 92).toFixed(1)}%;--s:${Math.round(size)}px;--d:${rnd(kind === 'dot' ? 11 : 17, kind === 'dot' ? 22 : 32).toFixed(1)}s;--dl:${(-rnd(0, 30)).toFixed(1)}s;--dx:${Math.round(rnd(-reach, reach))}px;--dy:${Math.round(rnd(-reach * .7, reach * .7))}px;--o:${o.toFixed(2)}"></s>`;
+    const kind = k % 6 === 0 ? 'big' : k % 3 === 1 ? 'mid' : k % 3 === 2 ? 'small' : 'dot';
+    const size = { big: rnd(240, 380), mid: rnd(90, 190), small: rnd(40, 80), dot: rnd(10, 30) }[kind];
+    const o = { big: rnd(.35, .6), mid: rnd(.5, .9), small: rnd(.55, .95), dot: rnd(.6, 1) }[kind];
+    const core = Math.round(rnd(0, kind === 'big' ? 20 : 52));
+    const reach = kind === 'big' ? 200 : 340;
+    return `<s class="m-${kind}" style="--x:${rnd(2, 96).toFixed(1)}%;--y:${rnd(4, 92).toFixed(1)}%;--s:${Math.round(size)}px;--core:${core}%;--d:${rnd(10, 22).toFixed(1)}s;--dl:${(-rnd(0, 22)).toFixed(1)}s;--dx:${Math.round(rnd(-reach, reach))}px;--dy:${Math.round(rnd(-reach * .6, reach * .6))}px;--o:${o.toFixed(2)}"></s>`;
   }).join('');
   lit.forEach((sec) => {
     if (sec.querySelector(':scope > .x-shine')) return;
-    const n = light.includes(sec) ? (innerWidth < 700 ? 4 : 8) : (innerWidth < 700 ? 6 : 13);
+    const n = light.includes(sec) ? (innerWidth < 700 ? 4 : 8) : (innerWidth < 700 ? 8 : 18);
     sec.insertAdjacentHTML('afterbegin', `<i class="x-shine${light.includes(sec) ? ' x-shine-light' : ''}" aria-hidden="true"><b></b>${motes(n)}</i>`);
   });
   // Only animate the light while the section is on screen.
