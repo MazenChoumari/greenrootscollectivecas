@@ -926,3 +926,7 @@ html.x-rv-ready .x-rv.x-rv-in{filter:none;transition:opacity 1s var(--ease-out,e
 @media (max-width:760px){
   .x-player:not([data-state="off"]) .x-pl-seek{position:fixed;left:auto;right:12px;top:calc(var(--x-head-h,116px) + 8px);width:min(240px,calc(100vw - 24px));transform:none!important}
 }
+/* The line above the signature: the site's serif, large and calm, one line on a laptop */
+#memory .x-mem-b .x-mj-kicker{font-family:var(--display)!important;font-size:clamp(1.35rem,2.3vw,2.05rem)!important;font-weight:400!important;font-style:normal;letter-spacing:-.01em!important;text-transform:none!important;line-height:1.25;color:#f6ecce!important;max-width:none!important;text-wrap:balance}
+#memory .x-mem-b .x-mj-kicker em{font-style:italic;color:#eacb8a}
+#memory .x-mj-name{margin-top:.2rem!important}
