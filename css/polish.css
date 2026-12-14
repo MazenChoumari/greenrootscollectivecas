@@ -558,3 +558,29 @@ main :is(#crew .x-crew-card,#pathways .x-path,#pathways .x-path-detail,#origin .
 /* On the cream chapters: a golden glow that settles behind and below */
 main :is(#gap .x-reel-stage,#build .stage-photos figure,#build .x-spec-top p,#build .build-sketch,#team .x-team-stage,#team .x-team-card,#club .x-learn-grid article,#club .x-session figure,#club .x-cas-band,#systems .x-sys-list li,#systems .x-sys-cover,#impact .x-sdg-card,#impact .impact-stage .metrics,#cas .x-cas3 a,#cas .x-out-stage,#library .doc,#library .x-lib-feature,#library .x-handbooks a,#next .x-next-stage,#next .x-next-steps li,#contact .x-posters figure){
   box-shadow:0 22px 40px -26px rgba(60,48,20,.35),0 18px 56px -20px rgba(214,174,100,.42)!important}
+
+/* ---------- Every green chapter: the same rich forest, no stray light greens ---------- */
+.site-footer{border-top:0!important;
+  background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(3,16,6,.5) 100%),linear-gradient(165deg,#114016 0%,#0f3a13 45%,#0a2a0d 100%)!important}
+.site-footer .x-foot-glow{background:radial-gradient(ellipse 50% 60% at 12% 0,rgba(240,222,180,.14),transparent 70%)!important}
+main>#gallery{background:radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(3,16,6,.5) 100%),linear-gradient(165deg,#114016 0%,#0f3a13 45%,#0a2a0d 100%)!important}
+.act-card{background:radial-gradient(120% 120% at 50% 50%,transparent 50%,rgba(3,16,6,.5) 100%),linear-gradient(165deg,#114016 0%,#0f3a13 50%,#0a2a0d 100%)!important;isolation:isolate}
+.act-card>.wrap{position:relative;z-index:1}
+
+/* ---------- Beige circles of every size: specks, soft rounds and big faint glows ---------- */
+.x-shine s.m-dot{background:radial-gradient(circle,rgba(252,238,204,.75) 0%,rgba(246,226,184,.35) 35%,transparent 70%)}
+.x-shine s.m-mid{background:radial-gradient(circle,rgba(246,230,190,.34) 0%,rgba(240,220,175,.15) 34%,rgba(240,220,175,.04) 58%,transparent 70%)}
+.x-shine s.m-big{background:radial-gradient(circle,rgba(246,230,190,.18) 0%,rgba(240,220,175,.08) 40%,transparent 70%)}
+.x-shine-light s.m-dot{background:radial-gradient(circle,rgba(214,172,96,.45) 0%,rgba(214,172,96,.18) 35%,transparent 70%)}
+.x-shine-light s.m-mid{background:radial-gradient(circle,rgba(214,172,96,.20) 0%,rgba(214,172,96,.09) 32%,transparent 70%)}
+.x-shine-light s.m-big{background:radial-gradient(circle,rgba(214,172,96,.12) 0%,rgba(214,172,96,.05) 40%,transparent 70%)}
+.x-epilogue .x-shine{z-index:0}
+
+/* Memorial into footer: warm cream light instead of a gold that turns brown, one continuous green */
+.x-epilogue{background:radial-gradient(90% 55% at 50% 112%,rgba(246,232,196,.12),transparent 60%),radial-gradient(70% 70% at 20% 40%,rgba(47,107,52,.40),transparent 70%),radial-gradient(130% 100% at 50% 40%,transparent 50%,rgba(3,16,6,.55) 100%),linear-gradient(175deg,#0f3a13 0%,#0c3010 60%,#0a2a0d 100%)!important}
+.x-epi-sun{background:radial-gradient(circle,rgba(250,238,206,.14),rgba(240,222,180,.05) 38%,transparent 62%)!important}
+.site-footer{background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(3,16,6,.45) 100%),linear-gradient(180deg,#0a2a0d 0%,#0f3a13 30%,#114016 60%,#0a2a0d 100%)!important}
+.site-footer .x-foot-glow{background:linear-gradient(180deg,rgba(8,34,11,.9) 0,rgba(8,34,11,.35) 90px,transparent 200px)!important}
+.x-epilogue{background-color:#0a2a0d}
+.x-epilogue{background:radial-gradient(70% 70% at 20% 40%,rgba(47,107,52,.40),transparent 70%),radial-gradient(130% 100% at 50% 40%,transparent 50%,rgba(3,16,6,.45) 100%),linear-gradient(175deg,#0f3a13 0%,#0c3010 60%,#0a2a0d 100%)!important}
+.x-epi-sun{bottom:-55vh!important;background:radial-gradient(circle,rgba(250,238,206,.10),rgba(240,222,180,.035) 38%,transparent 60%)!important}
