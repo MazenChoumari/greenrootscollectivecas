@@ -520,3 +520,33 @@ main>#pathways{background:
   linear-gradient(180deg,rgba(255,238,196,.06),transparent 22%),
   radial-gradient(55% 50% at 100% 105%,rgba(38,112,46,.30),transparent 70%)!important}
 .x-shine b{background:radial-gradient(closest-side,rgba(240,226,190,.16),rgba(64,150,72,.30) 35%,rgba(40,118,50,.14) 62%,transparent)!important}
+
+/* ---------- Beige dust: soft motes of light drifting behind every chapter ---------- */
+.x-shine s{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);border-radius:50%;
+  background:radial-gradient(circle,rgba(246,230,190,.30) 0%,rgba(240,220,175,.14) 32%,rgba(240,220,175,.04) 58%,transparent 70%);
+  opacity:var(--o);will-change:transform;text-decoration:none}
+.x-live .x-shine s{animation:x-mote var(--d) ease-in-out var(--dl) infinite alternate}
+@keyframes x-mote{
+  0%{transform:translate3d(0,0,0) scale(.85);opacity:calc(var(--o) * .35)}
+  50%{opacity:var(--o)}
+  100%{transform:translate3d(var(--dx),var(--dy),0) scale(1.15);opacity:calc(var(--o) * .5)}}
+
+/* Light chapters: the same idea in warm gold and soft white, so cream never looks flat */
+main>:is(#gap,#build,#team,#club,#systems,#impact,#cas,#library,#next){position:relative;isolation:isolate}
+.x-shine-light::before{background:
+  radial-gradient(60% 55% at 88% 8%,rgba(255,253,246,.75),rgba(255,251,240,.25) 45%,transparent 72%),
+  radial-gradient(55% 50% at 4% 96%,rgba(214,176,104,.16),transparent 70%)!important}
+.x-shine-light b{background:radial-gradient(closest-side,rgba(255,252,242,.55),rgba(232,200,130,.12) 55%,transparent)!important}
+.x-shine-light::after{background:radial-gradient(closest-side,rgba(255,253,246,.45),rgba(255,250,236,.15) 45%,transparent 72%)!important}
+.x-shine-light s{background:radial-gradient(circle,rgba(214,172,96,.20) 0%,rgba(214,172,96,.09) 32%,rgba(214,172,96,.025) 58%,transparent 70%)}
+
+/* A beige halo behind the cards on the green chapters */
+#crew .x-crew-card{box-shadow:0 26px 44px -26px rgba(0,0,0,.8),0 0 70px -18px rgba(240,220,175,.28)}
+#pathways .x-path-cards .x-path{box-shadow:0 0 60px -20px rgba(240,220,175,.25)}
+
+/* ---------- Impact: forest accents like every other light chapter, neutral beige instead of yellow ---------- */
+#impact .chapter-head h2 em{color:#123a12}
+main>:is(#build,#club,#impact,#next){background-color:#efe9dc}
+main>#next{background:radial-gradient(60% 70% at 100% 0,rgba(234,203,138,.22),transparent 62%),#efe9dc}
+.x-rail b{background:#efe9dc}
+.x-handbooks{background:#efe9dc}
