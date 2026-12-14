@@ -88,10 +88,12 @@
   const a = mem && mem.querySelector('.x-mem-a');
   const b = mem && mem.querySelector('.x-mem-b');
   if (!a || !b) return;
-  const MAZEN = 10000, MJ = 7000;
-  let timer = 0, undraw = 0, on = false, seen = false;
+  // Mazen's view stays for three closing lines, then Michael Jackson's for eight seconds.
+  const LINE = 4600, LINES = 3, MJ = 8000, FIRST_EXTRA = 2200;
+  let timers = [], undraw = 0, visible = false, first = true;
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  const stop = () => { timers.forEach(clearTimeout); timers = []; };
   const show = (mj) => {
-    on = mj;
     clearTimeout(undraw);
     mem.classList.toggle('mj-on', mj);
     if (mj) mem.classList.add('mj-draw');
@@ -99,18 +101,22 @@
     a.setAttribute('aria-hidden', String(mj));
     b.setAttribute('aria-hidden', String(!mj));
   };
-  const loop = (first) => {
-    clearTimeout(timer);
-    timer = setTimeout(() => { show(!on); loop(); }, on ? MJ : (first ? MAZEN + 1000 : MAZEN));
+  const next = () => window.GRC_sayNext && window.GRC_sayNext();
+  const mazen = (fresh) => {
+    stop();
+    show(false);
+    const lead = fresh ? FIRST_EXTRA : 0;
+    if (!fresh) later(next, 900);
+    for (let i = 1; i < LINES; i++) later(next, lead + 900 * !fresh + LINE * i);
+    later(michael, lead + 900 * !fresh + LINE * LINES);
   };
-  let visible = false;
+  const michael = () => { stop(); show(true); later(() => mazen(false), MJ); };
   new IntersectionObserver(([e]) => {
+    if (e.isIntersecting === visible) return;
     visible = e.isIntersecting;
-    clearTimeout(timer);
-    if (visible) loop(!seen), seen = true;
-    else show(false);
+    if (visible) { mazen(first); first = false; } else { stop(); show(false); }
   }, { threshold: .35 }).observe(mem);
-  document.addEventListener('visibilitychange', () => { clearTimeout(timer); if (!document.hidden && visible) loop(); });
+  document.addEventListener('visibilitychange', () => { if (!visible) return; if (document.hidden) stop(); else mazen(false); });
 })();
 
 /* Behind the scenes: the six photos are dealt onto the table when the row comes into view. */

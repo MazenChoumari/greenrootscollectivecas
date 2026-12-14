@@ -95,9 +95,10 @@
   // Epilogue: the closing line changes every few seconds while the quote stays.
   const say = $$('#memory .x-epi-say span');
   if (say.length > 1) {
-    let k = 0, t = 0;
+    let k = 0;
     const tick = () => { say[k].classList.remove('on'); k = (k + 1) % say.length; say[k].classList.add('on'); };
-    new IntersectionObserver(([e]) => { clearInterval(t); if (e.isIntersecting) t = setInterval(tick, 4800); }, { threshold: .1 }).observe($('#memory'));
+    // js/aura.js decides when the next line shows, so the memorial keeps one steady rhythm.
+    window.GRC_sayNext = tick;
   }
 
   // Fine line arrows in place of the text glyphs (↗ ↘ ↓ → ←) on buttons and links.

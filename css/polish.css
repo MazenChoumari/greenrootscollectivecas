@@ -888,3 +888,21 @@ html.x-rv-ready .x-rv:not(.x-rv-in){opacity:0;transform:translateY(70px) scale(.
 html.x-rv-ready .x-rv.x-rv-in{filter:none;transition:opacity 1s var(--ease-out,ease),transform 1.35s cubic-bezier(.16,.84,.24,1),filter 1s ease;transition-delay:calc(var(--rv,0) * 120ms)}
 @media (prefers-reduced-motion:reduce){html.x-rv-ready .x-rv:not(.x-rv-in),html.x-rv-ready .x-bs-row figure{opacity:1;transform:none;filter:none}}
 .x-bs-row .bs6 img{object-position:50% 12%}.x-bs-row .bs4 img{object-position:50% 30%}
+
+/* ---------- Round 18 ---------- */
+/* Every small uppercase label on the site: one face, one size, one spacing */
+:is(main .eyebrow,.chapter-count,.act-range,.x-tag,.x-log-hint,.x-spec-title,.x-road-tag,.x-fin-reach span,.x-lib-badge,.x-epi-kicker,.x-epi-role,.x-epilogue blockquote>span,.x-mj-kicker,.x-mj-full,.x-bs-kick,#origin time){
+  font-family:var(--sans)!important;font-size:.72rem!important;font-weight:700!important;letter-spacing:.14em!important;text-transform:uppercase}
+.x-epi-role,.x-mj-full{color:#d8cfa8!important}
+.x-mj-full{margin-top:.4rem!important}
+/* The separator: a small gold diamond drawn in CSS, so it never falls back to another font */
+.x-dia{display:inline-block;width:.42em;height:.42em;margin:0 .85em;vertical-align:.18em;background:currentColor;color:#eacb8a;transform:rotate(45deg);opacity:.85;font-size:inherit}
+.x-dia::before,.x-dia::after{content:none!important}
+.x-epi-sign .x-dia,.x-epi-kicker .x-dia,.x-mj-full .x-dia{margin:0 .9em}
+
+/* Michael Jackson's signature catches the light like Mazen's name */
+.x-mj-glint{fill:url(#mjs);opacity:0;mix-blend-mode:screen}
+#memory.mj-draw .x-mj-glint{animation:mj-ink .8s 3.3s ease forwards}
+#memory.mj-draw .x-mj-svg{animation:mj-glow2 5s 3.2s ease-in-out infinite alternate}
+@keyframes mj-glow2{from{filter:drop-shadow(0 0 6px rgba(240,210,140,.15))}to{filter:drop-shadow(0 0 26px rgba(240,210,140,.45))}}
+.x-mj-glint{stroke:url(#mjs);stroke-width:2.4;paint-order:stroke;filter:drop-shadow(0 0 8px rgba(255,246,214,.85)) drop-shadow(0 0 22px rgba(240,210,140,.6))}
