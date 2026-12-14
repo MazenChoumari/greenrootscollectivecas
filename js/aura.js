@@ -81,3 +81,40 @@
   if (!track) return;
   Array.from(track.children).forEach((f) => { const c = f.cloneNode(true); c.setAttribute('aria-hidden', 'true'); track.appendChild(c); });
 })();
+
+/* Memorial: Mazen's view, then Michael Jackson's signature being written, then back, on a loop. */
+(() => {
+  const mem = document.getElementById('memory');
+  const a = mem && mem.querySelector('.x-mem-a');
+  const b = mem && mem.querySelector('.x-mem-b');
+  if (!a || !b) return;
+  const dots = document.createElement('div');
+  dots.className = 'x-mem-dots';
+  dots.innerHTML = '<button type="button" aria-pressed="true" aria-label="Show Mazen Choumari"></button><button type="button" aria-pressed="false" aria-label="Show Michael Jackson"></button>';
+  mem.appendChild(dots);
+  const [d0, d1] = dots.children;
+  const MAZEN = 5200, MJ = 6200;
+  let timer = 0, on = false, seen = false;
+  const show = (mj) => {
+    on = mj;
+    mem.classList.toggle('mj-on', mj);
+    a.setAttribute('aria-hidden', String(mj));
+    b.setAttribute('aria-hidden', String(!mj));
+    d0.setAttribute('aria-pressed', String(!mj));
+    d1.setAttribute('aria-pressed', String(mj));
+  };
+  const loop = (first) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => { show(!on); loop(); }, on ? MJ : (first ? MAZEN + 800 : MAZEN));
+  };
+  let visible = false;
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    clearTimeout(timer);
+    if (visible) loop(!seen), seen = true;
+    else show(false);
+  }, { threshold: .35 }).observe(mem);
+  document.addEventListener('visibilitychange', () => { clearTimeout(timer); if (!document.hidden && visible) loop(); });
+  d0.addEventListener('click', () => { show(false); if (visible) loop(); });
+  d1.addEventListener('click', () => { show(true); if (visible) loop(); });
+})();
