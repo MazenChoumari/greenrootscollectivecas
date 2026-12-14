@@ -60,7 +60,7 @@
 
   // A soft light that drifts slowly across the dark green chapters.
   // The leaf chapters (origin, act cards, memorial) keep their leaves; the blurred circles live on the other green chapters.
-  const dark = ['crew', 'garden', 'pathways', 'gallery'].map((id) => document.getElementById(id)).filter(Boolean);
+  const dark = []; // green chapters now use the aura layer (js/aura.js)
   const light = ['gap', 'build', 'team', 'club', 'systems', 'impact', 'cas', 'library', 'next'].map((id) => document.getElementById(id)).filter(Boolean);
   const lit = dark.concat(light);
   // Soft beige motes, like dust in late sun: each with its own size, place and pace.
@@ -95,9 +95,10 @@
   // Epilogue: the closing line changes every few seconds while the quote stays.
   const say = $$('#memory .x-epi-say span');
   if (say.length > 1) {
-    let k = 0, t = 0;
+    let k = 0;
     const tick = () => { say[k].classList.remove('on'); k = (k + 1) % say.length; say[k].classList.add('on'); };
-    new IntersectionObserver(([e]) => { clearInterval(t); if (e.isIntersecting) t = setInterval(tick, 4800); }, { threshold: .1 }).observe($('#memory'));
+    // js/aura.js decides when the next line shows, so the memorial keeps one steady rhythm.
+    window.GRC_sayNext = tick;
   }
 
   // Fine line arrows in place of the text glyphs (↗ ↘ ↓ → ←) on buttons and links.
