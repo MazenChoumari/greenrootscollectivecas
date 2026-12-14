@@ -926,7 +926,10 @@ html.x-rv-ready .x-rv.x-rv-in{filter:none;transition:opacity 1s var(--ease-out,e
 @media (max-width:760px){
   .x-player:not([data-state="off"]) .x-pl-seek{position:fixed;left:auto;right:12px;top:calc(var(--x-head-h,116px) + 8px);width:min(240px,calc(100vw - 24px));transform:none!important}
 }
-/* The line above the signature: the site's serif, large and calm, one line on a laptop */
-#memory .x-mem-b .x-mj-kicker{font-family:var(--display)!important;font-size:clamp(1.35rem,2.3vw,2.05rem)!important;font-weight:400!important;font-style:normal;letter-spacing:-.01em!important;text-transform:none!important;line-height:1.25;color:#f6ecce!important;max-width:none!important;text-wrap:balance}
-#memory .x-mem-b .x-mj-kicker em{font-style:italic;color:#eacb8a}
-#memory .x-mj-name{margin-top:.2rem!important}
+/* The Michael Jackson view uses the same type as Mazen's: a small gold label, the name, a role line, then a wide closing line */
+#memory .x-mem-b .x-mj-kicker{max-width:none!important;color:#eacb8a!important}
+#memory .x-mem-b .x-mj-full{color:#d8cfa8!important;margin-top:.6rem!important}
+#memory .x-mem-b .x-mj-note{max-width:min(62ch,100%)!important;margin:clamp(1.6rem,4vh,2.4rem) auto 0!important;font:italic 400 clamp(1.3rem,2.3vw,2.1rem)/1.3 var(--display)!important;letter-spacing:-.005em;color:#fff1c4!important;text-wrap:balance;text-shadow:0 0 28px rgba(234,203,138,.25)}
+#memory .x-mj-name{margin-top:clamp(.6rem,2vh,1.2rem)!important}
+@media (max-width:860px){#memory .x-mem-b .x-mj-note{font-size:1.15rem!important}}
+@media (max-width:600px){#memory .x-mem-b .x-mj-kicker{max-width:88vw!important;letter-spacing:.1em!important;line-height:1.7;text-wrap:balance}}
