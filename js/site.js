@@ -418,3 +418,13 @@ if (memory) {
   addEventListener('resize', set, { passive: true });
   addEventListener('scroll', set, { passive: true });
 })();
+
+// Time bar on touch screens: a tap on the player shows it for a few seconds, then it slips away.
+(() => {
+  const player = document.getElementById('player');
+  if (!player || !window.matchMedia('(hover: none)').matches) return;
+  let t = 0;
+  const show = () => { player.classList.add('x-seek-show'); clearTimeout(t); t = setTimeout(() => player.classList.remove('x-seek-show'), 3500); };
+  player.addEventListener('pointerdown', show);
+  player.addEventListener('input', show);
+})();

@@ -933,3 +933,25 @@ html.x-rv-ready .x-rv.x-rv-in{filter:none;transition:opacity 1s var(--ease-out,e
 #memory .x-mj-name{margin-top:clamp(.6rem,2vh,1.2rem)!important}
 @media (max-width:860px){#memory .x-mem-b .x-mj-note{font-size:1.15rem!important}}
 @media (max-width:600px){#memory .x-mem-b .x-mj-kicker{max-width:88vw!important;letter-spacing:.1em!important;line-height:1.7;text-wrap:balance}}
+
+/* ---------- Round 21 ---------- */
+/* Time bar: only shows while the pointer is on the player (or a tap on phones), then slips away */
+.x-player:not([data-state="off"]) .x-pl-seek{opacity:0!important;visibility:hidden!important;transform:translate(-50%,-6px)!important;transition:opacity .3s ease .45s,transform .3s ease .45s,visibility 0s linear .75s!important}
+.x-player:not([data-state="off"]):hover .x-pl-seek,.x-player:not([data-state="off"]):has(:focus-visible) .x-pl-seek,.x-player.x-seek-show:not([data-state="off"]) .x-pl-seek{opacity:1!important;visibility:visible!important;transform:translate(-50%,0)!important;transition:opacity .25s ease,transform .25s ease,visibility 0s!important}
+@media (max-width:760px){
+  .x-player:not([data-state="off"]) .x-pl-seek,.x-player:not([data-state="off"]):hover .x-pl-seek,.x-player.x-seek-show:not([data-state="off"]) .x-pl-seek{transform:none!important}
+}
+@media (hover:none){.x-player:not([data-state="off"]):not(.x-seek-show) .x-pl-seek{opacity:0!important;visibility:hidden!important}}
+/* Signature underline: one quick confident stroke right as the name finishes */
+.x-mj-flour{stroke-dasharray:1;stroke-dashoffset:1}
+#memory.mj-draw .x-mj-flour{animation:mj-flour .55s 3.75s cubic-bezier(.3,.6,.25,1) forwards}
+/* Recognition and partners */
+#impact .x-recog{margin-top:clamp(2.6rem,6vh,4rem)}
+#impact .x-recog>h3{color:#123a12;margin:0 0 1.2rem}
+#impact .x-recog>h3 em{color:inherit}
+#impact .x-recog-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(.9rem,2vw,1.4rem)}
+#impact .x-recog article{padding:clamp(1.3rem,2.6vw,2rem);border-radius:18px;background:rgba(11,42,15,.9);border:1px solid rgba(234,203,138,.28);box-shadow:0 24px 50px -30px rgba(0,0,0,.7)}
+#impact .x-recog .eyebrow{color:#eacb8a;margin:0 0 .7rem}
+#impact .x-recog h4{font:500 clamp(1.3rem,2vw,1.7rem)/1.15 var(--display);color:#fff6dc;margin:0 0 .6rem}
+#impact .x-recog article p:last-child{color:#efe6cc;margin:0;line-height:1.6}
+@media (max-width:760px){#impact .x-recog-grid{grid-template-columns:1fr}}
