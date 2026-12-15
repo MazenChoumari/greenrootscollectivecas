@@ -89,7 +89,7 @@
   const b = mem && mem.querySelector('.x-mem-b');
   if (!a || !b) return;
   // Mazen's view stays for three closing lines, then Michael Jackson's for thirteen seconds.
-  const LINE = 6500, LINES = 3, MJ = 13000, FIRST_EXTRA = 2200;
+  const LINE = 6500, LINES = 3, MJ = 14500, FIRST_EXTRA = 2200;
   let timers = [], undraw = 0, visible = false, first = true;
   const later = (fn, ms) => timers.push(setTimeout(fn, ms));
   const stop = () => { timers.forEach(clearTimeout); timers = []; };
