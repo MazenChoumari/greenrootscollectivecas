@@ -955,3 +955,16 @@ html.x-rv-ready .x-rv.x-rv-in{filter:none;transition:opacity 1s var(--ease-out,e
 #impact .x-recog h4{font:500 clamp(1.3rem,2vw,1.7rem)/1.15 var(--display);color:#fff6dc;margin:0 0 .6rem}
 #impact .x-recog article p:last-child{color:#efe6cc;margin:0;line-height:1.6}
 @media (max-width:760px){#impact .x-recog-grid{grid-template-columns:1fr}}
+
+/* ---------- Round 22 ---------- */
+/* Signature: the pen edge starts right at the first letter and lifts off right after the last, so nothing waits */
+.x-mj-pen{transform:translateX(-88%)}
+@keyframes mj-pen{from{transform:translateX(-88%)}to{transform:translateX(-12%)}}
+#memory.mj-draw .x-mj-pen{animation:mj-pen 1.8s .15s cubic-bezier(.4,.12,.35,1) forwards}
+#memory.mj-draw .x-mj-flour{animation:mj-flour .5s 1.6s cubic-bezier(.25,.7,.3,1) forwards}
+#memory.mj-draw .x-mj-glint{animation:mj-ink .8s 2s ease forwards}
+/* A warm bloom the moment the name is signed, then the slow breathing glow */
+@keyframes mj-bloom{0%{filter:drop-shadow(0 0 6px rgba(240,210,140,.15)) brightness(1)}30%{filter:drop-shadow(0 0 46px rgba(255,236,186,.85)) brightness(1.3)}100%{filter:drop-shadow(0 0 6px rgba(240,210,140,.15)) brightness(1)}}
+#memory.mj-draw .x-mj-svg{animation:mj-bloom 1.3s 1.95s ease-out both,mj-glow2 5s 3.25s ease-in-out infinite alternate}
+#memory.mj-on .x-mem-b .x-mj-full{transition-delay:2.3s}
+#memory.mj-on .x-mem-b .x-mj-note{transition-delay:2.7s}
