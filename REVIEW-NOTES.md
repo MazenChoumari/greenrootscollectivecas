@@ -26,7 +26,7 @@ Open items for Mazen to confirm before launch. Public pages avoid "to be confirm
 
 ## Round 3 (v3 redesign) – items for review
 - New photos from GRC_CAS.zip: six labelled member portraits show faces (approved); all other people in other photos stay blurred. Zip images not used: Eco-flag group, lanyards with names, two others; the laptop shot is used only as "papers".
-- Chengji's portrait: identity in the three-person photo assumed to be the smiling front person – please confirm.
+- Chengjie's portrait: identity in the three-person photo assumed to be the smiling front person – please confirm.
 - Poster crop (p-join) cut above the email strip; ID-card names cropped.
 - Restricted internal links (mainframe, admin timetable, group-selection form) deliberately not published; handbooks link to the GitHub organisation (licensed access).
 - Dossier has no dimensions for compost/tables, so only central bed, long beds and small beds carry measurements.
@@ -45,7 +45,7 @@ Open items for Mazen to confirm before launch. Public pages avoid "to be confirm
 ## Round 5
 - Crew moved to the top (after the hero), Mazen centred and larger with a zoomed crop; Hugo Torres (image from the lanyard file) added to the Tech Coordinator role.
 - Copy widened from "a garden" to "a collective/organisation built by students" (hero line, intro, meta, crew, footer). Hero line now reads "A garden that grew into a collective, built by students."
-- print/GRC_Participant_Lanyards.pdf: 4 members (Tom, Ahmed, Chengji, Diego), front and back, same layout as the supplied lanyards, title "Club Participant", authorization "Participant Access", footer "Proud Participant of GreenRoots Collective" (no join date shown).
+- print/GRC_Participant_Lanyards.pdf: 4 members (Tom, Ahmed, Chengjie, Diego), front and back, same layout as the supplied lanyards, title "Club Participant", authorization "Participant Access", footer "Proud Participant of GreenRoots Collective" (no join date shown).
 - print/GRC_CAS_Poster.pdf: 2-page A4 poster; QR points to bit.ly/greenrootscollective-amis (same as the supplied poster), contact email is the club address, not the student email. Scan the QR once on a phone before printing.
 
 ## Round 6
